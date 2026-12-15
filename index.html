@@ -45,7 +45,6 @@
       flex-direction: column;
     }
 
-    /* Arka Plan Dokusu */
     body::before {
       content: "";
       position: fixed;
@@ -150,10 +149,6 @@
       filter: brightness(1.06);
     }
 
-    .btn-primary:active {
-      transform: translateY(0);
-    }
-
     .btn-secondary {
       background: rgba(255, 251, 235, 0.1);
       color: var(--text-main);
@@ -165,9 +160,10 @@
       transition: all 0.2s;
     }
 
-    .btn-secondary:hover {
-      background: rgba(245, 158, 11, 0.22);
+    .btn-secondary:hover, .btn-secondary.active-tab {
+      background: rgba(245, 158, 11, 0.28);
       border-color: var(--amber-orange);
+      color: var(--gold-light);
     }
 
     .error-msg {
@@ -285,17 +281,6 @@
       cursor: pointer;
       position: relative;
       overflow: hidden;
-    }
-
-    .game-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 110px;
-      height: 110px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
-      pointer-events: none;
     }
 
     .game-card:hover {
@@ -450,8 +435,7 @@
     /* OYUN 2: Uwufufu Turnuvası */
     .tournament-select {
       display: flex;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -476,7 +460,7 @@
       background: linear-gradient(160deg, rgba(158, 27, 50, 0.55), rgba(28, 7, 14, 0.9));
       border: 2px solid rgba(253, 224, 71, 0.28);
       border-radius: 20px;
-      padding: 36px 24px;
+      padding: 24px 20px;
       text-align: center;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -484,7 +468,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 230px;
+      min-height: 290px;
     }
 
     .contender-card:hover {
@@ -494,13 +478,35 @@
       box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
     }
 
+    .contender-photo-wrap {
+      width: 175px;
+      height: 175px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(253, 224, 71, 0.45);
+      margin-bottom: 16px;
+      background: rgba(15, 3, 7, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+
+    .contender-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
     .contender-emoji {
-      font-size: 3.5rem;
+      font-size: 3.8rem;
       margin-bottom: 14px;
     }
 
     .contender-name {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -635,7 +641,7 @@
           <div>
             <span class="game-icon">🏆</span>
             <h3>Uwufufu Turnuvası</h3>
-            <p>İki seçenek arasında zorlu kararlar ver! Eleme usulü ilerle ve kendi şampiyonunu seçip gruba at.</p>
+            <p>Kasket Takan Ünlüler, Süper Lig Efsaneleri ve Dünya İkonları arasında eleme yapıp şampiyonunu seç.</p>
           </div>
           <button class="btn-primary">Turnuvaya Başla</button>
         </div>
@@ -662,7 +668,6 @@
       </div>
 
       <div class="career-timeline" id="career-timeline"></div>
-
       <div class="hints-box" id="career-hints"></div>
 
       <div class="guess-controls">
@@ -683,8 +688,9 @@
           <p style="color: var(--text-muted); font-size: 0.9rem;" id="uwu-stage-text">Kategori seç ve eleme maçlarını başlat!</p>
         </div>
         <div class="tournament-select">
-          <button class="btn-secondary" onclick="startUwufufu('superlig')">🇹🇷 Süper Lig Efsaneleri (8'li)</button>
-          <button class="btn-secondary" onclick="startUwufufu('world')">🌍 Dünya Futbol İkonları (8'li)</button>
+          <button class="btn-secondary" id="tab-kasket" onclick="startUwufufu('kasket')">🧢 Kasket Takan Ünlüler (8'li)</button>
+          <button class="btn-secondary" id="tab-superlig" onclick="startUwufufu('superlig')">🇹🇷 Süper Lig Efsaneleri</button>
+          <button class="btn-secondary" id="tab-world" onclick="startUwufufu('world')">🌍 Dünya Futbol İkonları</button>
         </div>
       </div>
 
@@ -711,7 +717,7 @@
 
   <script>
     // ==========================================
-    // 1. ŞİFRE AYARI (Buradan şifreyi değiştirebilirsin)
+    // 1. ŞİFRE AYARI
     // ==========================================
     const SITE_PASSWORD = "backoyun2026";
 
@@ -775,14 +781,13 @@
         initCareerGame();
       } else if (gameName === "uwufufu") {
         document.getElementById("game-uwufufu").classList.remove("hidden");
-        startUwufufu("superlig");
+        startUwufufu("kasket");
       } else if (gameName === "quiz") {
         document.getElementById("game-quiz").classList.remove("hidden");
         initQuizGame();
       }
     }
 
-    // Türkçe karakter duyarsız karşılaştırma yardımcısı
     function normalizeText(str) {
       return str
         .toLowerCase()
@@ -1020,9 +1025,83 @@
     });
 
     // ==========================================
-    // 4. OYUN 2: UWUFUFU TURNUVASI
+    // 4. OYUN 2: UWUFUFU TURNUVASI (KASKET TAKAN ÜNLÜLER DAHİL)
     // ==========================================
+    function createCapAvatarSVG(initials, bgHex) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgHex}"/>
+              <stop offset="100%" stop-color="#1A050B"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#g)"/>
+          <!-- Kasket Şapka -->
+          <path d="M52 78 C54 44, 146 44, 148 78 L168 85 C152 93, 95 92, 52 82 Z" fill="#18181B" stroke="#F59E0B" stroke-width="3"/>
+          <path d="M98 83 L172 86 C165 95, 130 96, 98 90 Z" fill="#27272A"/>
+          <!-- Baş Harfler -->
+          <text x="100" y="146" font-family="sans-serif" font-size="48" font-weight="900" fill="#FFFBEB" text-anchor="middle">${initials}</text>
+          <text x="100" y="175" font-family="sans-serif" font-size="13" font-weight="700" fill="#FDE047" text-anchor="middle">KASKET İKONU</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     const uwuDatasets = {
+      kasket: {
+        title: "Kasket Takan Ünlüler",
+        items: [
+          {
+            name: "Mehmet Zeki",
+            image: "zeki.jpg",
+            fallback: createCapAvatarSVG("MZ", "#9E1B32"),
+            desc: "Siyah-beyaz karizma, kasketin gerçek sahibi"
+          },
+          {
+            name: "Çağatay Ulusoy",
+            image: "cagatay.jpg",
+            fallback: createCapAvatarSVG("ÇU", "#B45309"),
+            desc: "Kasketle bambaşka bir havaya bürünen jön"
+          },
+          {
+            name: "Abdullah Avcı",
+            image: "abdullah.jpg",
+            fallback: createCapAvatarSVG("AA", "#7F1D1D"),
+            desc: "Trabzonspor şampiyonluğu ve efsane kasketi"
+          },
+          {
+            name: "Hikmet Karaman",
+            image: "hikmet.jpg",
+            fallback: createCapAvatarSVG("HK", "#9A3412"),
+            desc: "Süper Lig kenar çizgisinin klasik kasketli hocası"
+          },
+          {
+            name: "Kıvanç Tatlıtuğ",
+            image: "kivanc.jpg",
+            fallback: createCapAvatarSVG("KT", "#881337"),
+            desc: "Kuzey Tekinoğlu'ndan beri kasket yakışanı"
+          },
+          {
+            name: "Thomas Shelby",
+            image: "shelby.jpg",
+            fallback: createCapAvatarSVG("TS", "#3F3F46"),
+            desc: "By order of the Peaky Blinders!"
+          },
+          {
+            name: "Robert De Niro",
+            image: "deniro.jpg",
+            fallback: createCapAvatarSVG("RD", "#78350F"),
+            desc: "Sinema tarihinin en ikonik kasketli efsanesi"
+          },
+          {
+            name: "Aras Bulut İynemli",
+            image: "aras.jpg",
+            fallback: createCapAvatarSVG("AB", "#9F1239"),
+            desc: "Yamaç Koçovalı tarzıyla kasket ustası"
+          }
+        ]
+      },
       superlig: {
         title: "Süper Lig Efsaneleri",
         items: [
@@ -1055,14 +1134,33 @@
     let uwuNextRound = [];
     let uwuMatchIndex = 0;
     let uwuCategoryTitle = "";
+    let uwuActiveKey = "kasket";
 
     function startUwufufu(categoryKey) {
+      uwuActiveKey = categoryKey;
+      ["kasket", "superlig", "world"].forEach(k => {
+        const btn = document.getElementById("tab-" + k);
+        if (btn) btn.classList.toggle("active-tab", k === categoryKey);
+      });
+
       const data = uwuDatasets[categoryKey];
       uwuCategoryTitle = data.title;
       uwuCurrentRound = [...data.items].sort(() => Math.random() - 0.5);
       uwuNextRound = [];
       uwuMatchIndex = 0;
       renderUwufufuMatch();
+    }
+
+    function renderContenderVisual(item, isChamp = false) {
+      if (item.image) {
+        const sizeStyle = isChamp ? "width:210px; height:210px; margin:0 auto 16px;" : "";
+        return `
+          <div class="contender-photo-wrap" style="${sizeStyle}">
+            <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.src='${item.fallback}';" />
+          </div>
+        `;
+      }
+      return `<div class="contender-emoji" style="${isChamp ? 'font-size:4.5rem;' : ''}">${item.emoji}</div>`;
     }
 
     function renderUwufufuMatch() {
@@ -1074,12 +1172,12 @@
         stageText.textContent = `${uwuCategoryTitle} — Şampiyon Belli Oldu!`;
         arena.innerHTML = `
           <div class="champion-box">
-            <div style="font-size:4.5rem; margin-bottom:10px;">🏆 ${champ.emoji}</div>
-            <h2 style="font-size:2rem; color:var(--gold-light); margin-bottom:8px;">ŞAMPİYON: ${champ.name}</h2>
+            ${renderContenderVisual(champ, true)}
+            <h2 style="font-size:2rem; color:var(--gold-light); margin-bottom:8px;">🏆 ŞAMPİYON: ${champ.name}</h2>
             <p style="color:var(--text-muted); margin-bottom:24px;">${champ.desc}</p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
               <button class="btn-primary" onclick="copyUwuResult('${champ.name}')">Sonucu Kopyala (Gruba At)</button>
-              <button class="btn-secondary" onclick="startUwufufu('superlig')">Yeni Turnuva</button>
+              <button class="btn-secondary" onclick="startUwufufu('${uwuActiveKey}')">Yeni Turnuva</button>
             </div>
             <div id="copy-toast" style="margin-top:12px; color:#A7F3D0; font-weight:600;"></div>
           </div>
@@ -1099,13 +1197,13 @@
       arena.innerHTML = `
         <div class="arena-vs">
           <div class="contender-card" onclick="pickUwuWinner(0)">
-            <div class="contender-emoji">${left.emoji}</div>
+            ${renderContenderVisual(left)}
             <div class="contender-name">${left.name}</div>
             <div class="contender-desc">${left.desc}</div>
           </div>
           <div class="vs-badge">VS</div>
           <div class="contender-card" onclick="pickUwuWinner(1)">
-            <div class="contender-emoji">${right.emoji}</div>
+            ${renderContenderVisual(right)}
             <div class="contender-name">${right.name}</div>
             <div class="contender-desc">${right.desc}</div>
           </div>
