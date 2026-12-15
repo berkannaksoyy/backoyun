@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BACKOYUN | Özel Oyun Arenası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cherry: #9E1B32;
+      --cherry-deep: #6B0F22;
+      --cherry-bright: #C81D3B;
+      --amber-orange: #F59E0B;
+      --amber-warm: #EA580C;
+      --gold-light: #FDE047;
+      --glass-bg: rgba(24, 6, 12, 0.72);
+      --glass-card: rgba(38, 10, 19, 0.78);
+      --glass-border: rgba(251, 191, 36, 0.28);
+      --text-main: #FFFBEB;
+      --text-muted: #FDE68A;
+      --success: #10B981;
+      --danger: #EF4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      background-color: var(--cherry-deep);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.85) 0%, rgba(234, 88, 12, 0.45) 28%, transparent 62%),
+        radial-gradient(circle at 88% 82%, rgba(251, 191, 36, 0.75) 0%, rgba(217, 119, 6, 0.4) 30%, transparent 65%),
+        radial-gradient(circle at 50% 50%, rgba(158, 27, 50, 0.92) 0%, rgba(92, 10, 26, 0.98) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Arka Plan Dokusu */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 251, 235, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Kilit Ekranı */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(18px);
+      background: rgba(35, 5, 14, 0.65);
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 30px rgba(245, 158, 11, 0.2);
+      animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .brand-logo {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #FFFBEB 10%, #FDE047 50%, #F59E0B 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .lock-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      opacity: 0.9;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      background: rgba(15, 3, 7, 0.7);
+      color: #FFFBEB;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    input:focus {
+      border-color: var(--amber-orange);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber-orange), var(--amber-warm));
+      color: #1F050B;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 251, 235, 0.1);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-orange);
+    }
+
+    .error-msg {
+      color: #FCA5A5;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    /* Ana Uygulama Alanı */
+    #app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      padding: 16px 26px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .header-logo {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, #FFFBEB, #F59E0B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-vip {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Ana Menü Kartları */
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-banner h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .game-card {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--amber-orange);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 20px rgba(245, 158, 11, 0.22);
+    }
+
+    .game-icon {
+      font-size: 2.6rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .game-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #FFFBEB;
+    }
+
+    .game-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    /* Oyun Alanları Ortak Panel */
+    .game-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.3s ease;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(253, 224, 71, 0.15);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .score-pill {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(158, 27, 50, 0.6));
+      border: 1px solid var(--amber-orange);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* OYUN 1: Kariyerden Futbolcu Tahmin */
+    .career-timeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      padding: 20px;
+      background: rgba(15, 3, 7, 0.55);
+      border-radius: 16px;
+      border: 1px solid rgba(253, 224, 71, 0.15);
+    }
+
+    .club-step {
+      background: linear-gradient(135deg, var(--cherry), var(--cherry-deep));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 125px;
+      text-align: center;
+    }
+
+    .club-years {
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .club-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .timeline-arrow {
+      color: var(--amber-orange);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .hints-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .hint-tag {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px dashed var(--amber-orange);
+      color: #FDE68A;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .guess-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .guess-controls input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .feedback-success {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--success);
+      color: #A7F3D0;
+    }
+
+    .feedback-error {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid var(--danger);
+      color: #FECACA;
+    }
+
+    /* OYUN 2: Uwufufu Turnuvası */
+    .tournament-select {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .arena-vs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .arena-vs {
+        grid-template-columns: 1fr;
+      }
+      .vs-badge {
+        margin: 0 auto;
+      }
+    }
+
+    .contender-card {
+      background: linear-gradient(160deg, rgba(158, 27, 50, 0.55), rgba(28, 7, 14, 0.9));
+      border: 2px solid rgba(253, 224, 71, 0.28);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+    }
+
+    .contender-card:hover {
+      transform: scale(1.03);
+      border-color: var(--amber-orange);
+      background: linear-gradient(160deg, rgba(234, 88, 12, 0.45), rgba(158, 27, 50, 0.85));
+      box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
+    }
+
+    .contender-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 14px;
+    }
+
+    .contender-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .contender-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .vs-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber-orange), var(--cherry-bright));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #FFFBEB;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+    }
+
+    .champion-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+      border-radius: 20px;
+      border: 1px solid var(--amber-orange);
+    }
+
+    /* OYUN 3: Quiz */
+    .quiz-question {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .quiz-opt-btn {
+      background: rgba(255, 251, 235, 0.07);
+      border: 1px solid rgba(253, 224, 71, 0.25);
+      color: #FFFBEB;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-orange);
+      transform: translateX(4px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.35);
+      border-color: var(--success);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.35);
+      border-color: var(--danger);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      opacity: 0.75;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ŞİFRE EKRANI -->
+  <div id="lock-screen">
+    <div class="lock-box" id="lock-box">
+      <div class="brand-logo">BACKOYUN</div>
+      <p class="lock-subtitle">Özel arkadaş grubu oyun platformu. Devam etmek için giriş şifresini gir.</p>
+      <form id="login-form" class="input-group">
+        <input type="password" id="password-input" placeholder="Giriş şifresi..." autocomplete="off" required />
+        <button type="submit" class="btn-primary">ARENAYA GİR</button>
+      </form>
+      <div class="error-msg" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ANA UYGULAMA -->
+  <div id="app-container" class="hidden">
+    <header>
+      <div class="header-left" onclick="showMenu()">
+        <span class="header-logo">BACKOYUN</span>
+        <span class="badge-vip">ÖZEL ERİŞİM</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary hidden" id="back-menu-btn" onclick="showMenu()">← Oyunlara Dön</button>
+        <button class="btn-secondary" onclick="logout()">Çıkış</button>
+      </div>
+    </header>
+
+    <!-- ANA MENÜ -->
+    <main id="menu-view">
+      <div class="hero-banner">
+        <h1>Hoş Geldin! Modunu Seç</h1>
+        <p>Kariyer geçmişinden futbolcu tahmin et, Uwufufu turnuvalarında şampiyonunu belirle veya bilgi yarışmasında kapış.</p>
+      </div>
+
+      <div class="games-grid">
+        <div class="game-card" onclick="openGame('career')">
+          <div>
+            <span class="game-icon">⚽</span>
+            <h3>Kariyerden Futbolcu Bul</h3>
+            <p>Oynadığı kulüpleri ve yılları incele, ipuçlarını kullan ve gizli futbolcuyu en az hamlede tahmin et.</p>
+          </div>
+          <button class="btn-primary">Oyna</button>
+        </div>
+
+        <div class="game-card" onclick="openGame('uwufufu')">
+          <div>
+            <span class="game-icon">🏆</span>
+            <h3>Uwufufu Turnuvası</h3>
+            <p>İki seçenek arasında zorlu kararlar ver! Eleme usulü ilerle ve kendi şampiyonunu seçip gruba at.</p>
+          </div>
+          <button class="btn-primary">Turnuvaya Başla</button>
+        </div>
+
+        <div class="game-card" onclick="openGame('quiz')">
+          <div>
+            <span class="game-icon">🧠</span>
+            <h3>Süper Futbol Quizi</h3>
+            <p>Süper Lig tarihi, derbiler ve dünya futbolu hakkında 10 soruluk hızlı bilgi testi.</p>
+          </div>
+          <button class="btn-primary">Quize Gir</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- OYUN 1: KARİYERDEN FUTBOLCU BUL -->
+    <section id="game-career" class="game-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>⚽ Kariyerden Futbolcu Bul</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Kronolojik kulüp geçmişine bakarak oyuncuyu tahmin et.</p>
+        </div>
+        <div class="score-pill">Skor: <span id="career-score">0</span> | Tur: <span id="career-round">1</span>/<span id="career-total">0</span></div>
+      </div>
+
+      <div class="career-timeline" id="career-timeline"></div>
+
+      <div class="hints-box" id="career-hints"></div>
+
+      <div class="guess-controls">
+        <input type="text" id="career-input" placeholder="Futbolcunun adını yaz (örn: Arda Güler)..." autocomplete="off" />
+        <button class="btn-primary" onclick="checkCareerGuess()">Tahmin Et</button>
+        <button class="btn-secondary" id="hint-btn" onclick="revealCareerHint()">İpucu Al (-2 Puan)</button>
+        <button class="btn-secondary" onclick="skipCareerPlayer()">Pas Geç</button>
+      </div>
+
+      <div id="career-feedback"></div>
+    </section>
+
+    <!-- OYUN 2: UWUFUFU TURNUVASI -->
+    <section id="game-uwufufu" class="game-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>🏆 Uwufufu Turnuvası</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;" id="uwu-stage-text">Kategori seç ve eleme maçlarını başlat!</p>
+        </div>
+        <div class="tournament-select">
+          <button class="btn-secondary" onclick="startUwufufu('superlig')">🇹🇷 Süper Lig Efsaneleri (8'li)</button>
+          <button class="btn-secondary" onclick="startUwufufu('world')">🌍 Dünya Futbol İkonları (8'li)</button>
+        </div>
+      </div>
+
+      <div id="uwu-arena"></div>
+    </section>
+
+    <!-- OYUN 3: QUIZ -->
+    <section id="game-quiz" class="game-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>🧠 Süper Futbol Quizi</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Doğru şıkkı seçerek en yüksek puanı topla.</p>
+        </div>
+        <div class="score-pill">Soru: <span id="quiz-progress">1/10</span> | Puan: <span id="quiz-score">0</span></div>
+      </div>
+
+      <div id="quiz-body"></div>
+    </section>
+  </div>
+
+  <footer>
+    BACKOYUN &copy; 2026 — Sadece Davetli Oyuncular İçin Tasarlandı
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. ŞİFRE AYARI (Buradan şifreyi değiştirebilirsin)
+    // ==========================================
+    const SITE_PASSWORD = "backoyun2026";
+
+    const lockScreen = document.getElementById("lock-screen");
+    const appContainer = document.getElementById("app-container");
+    const loginForm = document.getElementById("login-form");
+    const passwordInput = document.getElementById("password-input");
+    const loginError = document.getElementById("login-error");
+    const lockBox = document.getElementById("lock-box");
+
+    function checkAuth() {
+      if (sessionStorage.getItem("backoyun_auth") === "true") {
+        lockScreen.classList.add("hidden");
+        appContainer.classList.remove("hidden");
+      }
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passwordInput.value.trim() === SITE_PASSWORD) {
+        sessionStorage.setItem("backoyun_auth", "true");
+        loginError.textContent = "";
+        lockScreen.classList.add("hidden");
+        appContainer.classList.remove("hidden");
+      } else {
+        loginError.textContent = "Hatalı şifre! Tekrar dene.";
+        lockBox.classList.remove("shake");
+        void lockBox.offsetWidth;
+        lockBox.classList.add("shake");
+        passwordInput.value = "";
+      }
+    });
+
+    function logout() {
+      sessionStorage.removeItem("backoyun_auth");
+      location.reload();
+    }
+
+    checkAuth();
+
+    // ==========================================
+    // 2. SAYFA GEÇİŞLERİ
+    // ==========================================
+    function showMenu() {
+      document.getElementById("menu-view").classList.remove("hidden");
+      document.getElementById("back-menu-btn").classList.add("hidden");
+      ["game-career", "game-uwufufu", "game-quiz"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+    }
+
+    function openGame(gameName) {
+      document.getElementById("menu-view").classList.add("hidden");
+      document.getElementById("back-menu-btn").classList.remove("hidden");
+      ["game-career", "game-uwufufu", "game-quiz"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      if (gameName === "career") {
+        document.getElementById("game-career").classList.remove("hidden");
+        initCareerGame();
+      } else if (gameName === "uwufufu") {
+        document.getElementById("game-uwufufu").classList.remove("hidden");
+        startUwufufu("superlig");
+      } else if (gameName === "quiz") {
+        document.getElementById("game-quiz").classList.remove("hidden");
+        initQuizGame();
+      }
+    }
+
+    // Türkçe karakter duyarsız karşılaştırma yardımcısı
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ş/g, "s")
+        .replace(/ı/g, "i")
+        .replace(/ö/g, "o")
+        .replace(/ç/g, "c")
+        .replace(/[^a-z0-9\s]/g, "")
+        .trim();
+    }
+
+    // ==========================================
+    // 3. OYUN 1: KARİYERDEN FUTBOLCU BUL
+    // ==========================================
+    const careerPlayers = [
+      {
+        name: "Arda Güler",
+        aliases: ["arda guler", "arda"],
+        clubs: [
+          { year: "2021-2023", club: "Fenerbahçe" },
+          { year: "2023-Günümüz", club: "Real Madrid" }
+        ],
+        hints: ["Uyruk: Türkiye 🇹🇷", "Mevki: On Numara / Sağ Kanat", "Sol ayaklı genç yıldız"]
+      },
+      {
+        name: "Hakan Çalhanoğlu",
+        aliases: ["hakan calhanoglu", "calhanoglu"],
+        clubs: [
+          { year: "2011-2013", club: "Karlsruher SC" },
+          { year: "2013-2014", club: "Hamburger SV" },
+          { year: "2014-2017", club: "Bayer Leverkusen" },
+          { year: "2017-2021", club: "AC Milan" },
+          { year: "2021-Günümüz", club: "Inter" }
+        ],
+        hints: ["Uyruk: Türkiye 🇹🇷", "Mevki: Merkez Orta Saha / Regista", "Frikik ve penaltı ustası"]
+      },
+      {
+        name: "Mauro Icardi",
+        aliases: ["icardi", "mauro icardi"],
+        clubs: [
+          { year: "2011-2013", club: "Sampdoria" },
+          { year: "2013-2020", club: "Inter" },
+          { year: "2019-2022", club: "Paris Saint-Germain" },
+          { year: "2022-Günümüz", club: "Galatasaray" }
+        ],
+        hints: ["Uyruk: Arjantin 🇦🇷", "Mevki: Santrfor", "Gol sevinciyle özdeşleşen şarkı: Aşkın Olayım"]
+      },
+      {
+        name: "Wesley Sneijder",
+        aliases: ["sneijder", "wesley sneijder"],
+        clubs: [
+          { year: "2002-2007", club: "Ajax" },
+          { year: "2007-2009", club: "Real Madrid" },
+          { year: "2009-2013", club: "Inter" },
+          { year: "2013-2017", club: "Galatasaray" },
+          { year: "2017-2018", club: "Nice" }
+        ],
+        hints: ["Uyruk: Hollanda 🇳🇱", "Mevki: On Numara", "2010'da Inter ile üçleme yaptı"]
+      },
+      {
+        name: "Alex de Souza",
+        aliases: ["alex", "alex de souza"],
+        clubs: [
+          { year: "1995-1997", club: "Coritiba" },
+          { year: "1997-2000", club: "Palmeiras" },
+          { year: "2002-2004", club: "Cruzeiro" },
+          { year: "2004-2012", club: "Fenerbahçe" },
+          { year: "2013-2014", club: "Coritiba" }
+        ],
+        hints: ["Uyruk: Brezilya 🇧🇷", "Mevki: On Numara", "Kadıköy Yoğurtçu Parkı'nda heykeli var"]
+      },
+      {
+        name: "Ricardo Quaresma",
+        aliases: ["quaresma", "ricardo quaresma", "q7"],
+        clubs: [
+          { year: "2001-2003", club: "Sporting CP" },
+          { year: "2003-2004", club: "Barcelona" },
+          { year: "2004-2008", club: "Porto" },
+          { year: "2008-2010", club: "Inter" },
+          { year: "2010-2012", club: "Beşiktaş" },
+          { year: "2015-2019", club: "Beşiktaş" }
+        ],
+        hints: ["Uyruk: Portekiz 🇵🇹", "Mevki: Sağ Kanat", "Trivela vuruşlarının mucidi"]
+      },
+      {
+        name: "Edin Dzeko",
+        aliases: ["dzeko", "edin dzeko"],
+        clubs: [
+          { year: "2007-2011", club: "VfL Wolfsburg" },
+          { year: "2011-2016", club: "Manchester City" },
+          { year: "2015-2021", club: "AS Roma" },
+          { year: "2021-2023", club: "Inter" },
+          { year: "2023-2025", club: "Fenerbahçe" }
+        ],
+        hints: ["Uyruk: Bosna-Hersek 🇧🇦", "Mevki: Santrfor", "Lakabı: Bosnalı Elmas"]
+      },
+      {
+        name: "Neymar Jr",
+        aliases: ["neymar", "neymar jr"],
+        clubs: [
+          { year: "2009-2013", club: "Santos" },
+          { year: "2013-2017", club: "Barcelona" },
+          { year: "2017-2023", club: "Paris Saint-Germain" },
+          { year: "2023-2025", club: "Al-Hilal" }
+        ],
+        hints: ["Uyruk: Brezilya 🇧🇷", "Mevki: Sol Kanat / On Numara", "222 milyon Euro ile rekor transfer"]
+      },
+      {
+        name: "Burak Yılmaz",
+        aliases: ["burak yilmaz", "burak"],
+        clubs: [
+          { year: "2006-2008", club: "Beşiktaş" },
+          { year: "2010-2012", club: "Trabzonspor" },
+          { year: "2012-2016", club: "Galatasaray" },
+          { year: "2019-2020", club: "Beşiktaş" },
+          { year: "2020-2022", club: "Lille" }
+        ],
+        hints: ["Uyruk: Türkiye 🇹🇷", "Mevki: Santrfor", "Dört büyüklerin hepsinde forma giydi"]
+      },
+      {
+        name: "Kevin De Bruyne",
+        aliases: ["de bruyne", "kevin de bruyne", "kdb"],
+        clubs: [
+          { year: "2008-2012", club: "Genk" },
+          { year: "2012-2014", club: "Chelsea" },
+          { year: "2014-2015", club: "VfL Wolfsburg" },
+          { year: "2015-2025", club: "Manchester City" }
+        ],
+        hints: ["Uyruk: Belçika 🇧🇪", "Mevki: Ofansif Orta Saha", "Premier League asist kralı"]
+      }
+    ];
+
+    let shuffledPlayers = [];
+    let currentCareerIdx = 0;
+    let careerScore = 0;
+    let revealedHintsCount = 0;
+
+    function initCareerGame() {
+      shuffledPlayers = [...careerPlayers].sort(() => Math.random() - 0.5);
+      currentCareerIdx = 0;
+      careerScore = 0;
+      document.getElementById("career-total").textContent = shuffledPlayers.length;
+      loadCareerRound();
+    }
+
+    function loadCareerRound() {
+      if (currentCareerIdx >= shuffledPlayers.length) {
+        document.getElementById("career-timeline").innerHTML = `
+          <div style="width:100%; text-align:center; padding: 20px;">
+            <h3>🎉 Tüm Futbolcular Tamamlandı!</h3>
+            <p style="margin:10px 0; color:var(--text-muted);">Toplam Skorun: <strong>${careerScore}</strong></p>
+            <button class="btn-primary" onclick="initCareerGame()">Tekrar Oyna</button>
+          </div>
+        `;
+        document.getElementById("career-hints").innerHTML = "";
+        document.getElementById("career-feedback").innerHTML = "";
+        return;
+      }
+
+      const player = shuffledPlayers[currentCareerIdx];
+      revealedHintsCount = 0;
+      document.getElementById("career-score").textContent = careerScore;
+      document.getElementById("career-round").textContent = currentCareerIdx + 1;
+      document.getElementById("career-input").value = "";
+      document.getElementById("career-feedback").innerHTML = "";
+      document.getElementById("career-hints").innerHTML = "";
+      document.getElementById("hint-btn").disabled = false;
+
+      const timelineEl = document.getElementById("career-timeline");
+      timelineEl.innerHTML = player.clubs
+        .map((c, idx) => `
+          <div class="club-step">
+            <span class="club-years">${c.year}</span>
+            <span class="club-name">${c.club}</span>
+          </div>
+          ${idx < player.clubs.length - 1 ? '<span class="timeline-arrow">→</span>' : ''}
+        `)
+        .join("");
+    }
+
+    function revealCareerHint() {
+      const player = shuffledPlayers[currentCareerIdx];
+      if (!player || revealedHintsCount >= player.hints.length) return;
+
+      const hintText = player.hints[revealedHintsCount];
+      revealedHintsCount++;
+      const hintsBox = document.getElementById("career-hints");
+      hintsBox.innerHTML += `<span class="hint-tag">💡 ${hintText}</span>`;
+
+      if (revealedHintsCount >= player.hints.length) {
+        document.getElementById("hint-btn").disabled = true;
+      }
+    }
+
+    function checkCareerGuess() {
+      const player = shuffledPlayers[currentCareerIdx];
+      if (!player) return;
+
+      const userGuess = normalizeText(document.getElementById("career-input").value);
+      if (!userGuess) return;
+
+      const validAnswers = [normalizeText(player.name), ...player.aliases.map(normalizeText)];
+      const isCorrect = validAnswers.some(ans => ans === userGuess);
+
+      const feedbackEl = document.getElementById("career-feedback");
+      if (isCorrect) {
+        const earned = Math.max(4, 10 - revealedHintsCount * 2);
+        careerScore += earned;
+        document.getElementById("career-score").textContent = careerScore;
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-success">✅ Doğru! Cevap: ${player.name} (+${earned} Puan)</div>`;
+        setTimeout(() => {
+          currentCareerIdx++;
+          loadCareerRound();
+        }, 1400);
+      } else {
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">❌ Yanlış tahmin, tekrar dene veya ipucu al!</div>`;
+      }
+    }
+
+    function skipCareerPlayer() {
+      const player = shuffledPlayers[currentCareerIdx];
+      if (!player) return;
+      const feedbackEl = document.getElementById("career-feedback");
+      feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⏭️ Pas geçildi! Doğru cevap: <strong>${player.name}</strong></div>`;
+      setTimeout(() => {
+        currentCareerIdx++;
+        loadCareerRound();
+      }, 1500);
+    }
+
+    document.getElementById("career-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkCareerGuess();
+    });
+
+    // ==========================================
+    // 4. OYUN 2: UWUFUFU TURNUVASI
+    // ==========================================
+    const uwuDatasets = {
+      superlig: {
+        title: "Süper Lig Efsaneleri",
+        items: [
+          { name: "Alex de Souza", emoji: "👑", desc: "Fenerbahçe'nin unutulmaz kaptanı" },
+          { name: "Gheorghe Hagi", emoji: "🧙‍♂️", desc: "Karpatların Maradonası" },
+          { name: "Sergen Yalçın", emoji: "🎯", desc: "Beşiktaş'ın sol ayaklı dehası" },
+          { name: "Fernando Muslera", emoji: "🧤", desc: "Galatasaray kalesinin efsanesi" },
+          { name: "Ricardo Quaresma", emoji: "⚡", desc: "Trivela ve şov ustası" },
+          { name: "Wesley Sneijder", emoji: "🚀", desc: "Uzaktan füze uzmanı" },
+          { name: "Didier Drogba", emoji: "🦁", desc: "Fildişili gol makinesi" },
+          { name: "Mauro Icardi", emoji: "🎶", desc: "Derbilerin golcüsü" }
+        ]
+      },
+      world: {
+        title: "Dünya Futbol İkonları",
+        items: [
+          { name: "Lionel Messi", emoji: "🐐", desc: "8 Ballon d'Or sahibi büyücü" },
+          { name: "Cristiano Ronaldo", emoji: "🇵🇹", desc: "Şampiyonlar Ligi kralı" },
+          { name: "Zinedine Zidane", emoji: "🎩", desc: "Orta sahanın zarafet abidesi" },
+          { name: "Ronaldinho", emoji: "🤙", desc: "Futbola neşe katan sihirbaz" },
+          { name: "Ronaldo Nazario", emoji: "🇧🇷", desc: "Fenomen santrfor" },
+          { name: "Thierry Henry", emoji: "🏃‍♂️", desc: "Arsenal'in yenilmez kralı" },
+          { name: "Neymar Jr", emoji: "✨", desc: "Brezilya sokak futbolu temsilcisi" },
+          { name: "Kylian Mbappé", emoji: "💨", desc: "Durdurulamaz hız makinesi" }
+        ]
+      }
+    };
+
+    let uwuCurrentRound = [];
+    let uwuNextRound = [];
+    let uwuMatchIndex = 0;
+    let uwuCategoryTitle = "";
+
+    function startUwufufu(categoryKey) {
+      const data = uwuDatasets[categoryKey];
+      uwuCategoryTitle = data.title;
+      uwuCurrentRound = [...data.items].sort(() => Math.random() - 0.5);
+      uwuNextRound = [];
+      uwuMatchIndex = 0;
+      renderUwufufuMatch();
+    }
+
+    function renderUwufufuMatch() {
+      const arena = document.getElementById("uwu-arena");
+      const stageText = document.getElementById("uwu-stage-text");
+
+      if (uwuCurrentRound.length === 1) {
+        const champ = uwuCurrentRound[0];
+        stageText.textContent = `${uwuCategoryTitle} — Şampiyon Belli Oldu!`;
+        arena.innerHTML = `
+          <div class="champion-box">
+            <div style="font-size:4.5rem; margin-bottom:10px;">🏆 ${champ.emoji}</div>
+            <h2 style="font-size:2rem; color:var(--gold-light); margin-bottom:8px;">ŞAMPİYON: ${champ.name}</h2>
+            <p style="color:var(--text-muted); margin-bottom:24px;">${champ.desc}</p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="copyUwuResult('${champ.name}')">Sonucu Kopyala (Gruba At)</button>
+              <button class="btn-secondary" onclick="startUwufufu('superlig')">Yeni Turnuva</button>
+            </div>
+            <div id="copy-toast" style="margin-top:12px; color:#A7F3D0; font-weight:600;"></div>
+          </div>
+        `;
+        return;
+      }
+
+      const totalMatches = uwuCurrentRound.length / 2;
+      const roundName = uwuCurrentRound.length === 2 ? "FİNAL MAÇI" :
+                        uwuCurrentRound.length === 4 ? "YARI FİNAL" : "ÇEYREK FİNAL";
+
+      stageText.textContent = `${uwuCategoryTitle} • ${roundName} (${uwuMatchIndex + 1}/${totalMatches})`;
+
+      const left = uwuCurrentRound[uwuMatchIndex * 2];
+      const right = uwuCurrentRound[uwuMatchIndex * 2 + 1];
+
+      arena.innerHTML = `
+        <div class="arena-vs">
+          <div class="contender-card" onclick="pickUwuWinner(0)">
+            <div class="contender-emoji">${left.emoji}</div>
+            <div class="contender-name">${left.name}</div>
+            <div class="contender-desc">${left.desc}</div>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="contender-card" onclick="pickUwuWinner(1)">
+            <div class="contender-emoji">${right.emoji}</div>
+            <div class="contender-name">${right.name}</div>
+            <div class="contender-desc">${right.desc}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickUwuWinner(side) {
+      const winner = uwuCurrentRound[uwuMatchIndex * 2 + side];
+      uwuNextRound.push(winner);
+      uwuMatchIndex++;
+
+      if (uwuMatchIndex * 2 >= uwuCurrentRound.length) {
+        uwuCurrentRound = [...uwuNextRound];
+        uwuNextRound = [];
+        uwuMatchIndex = 0;
+      }
+      renderUwufufuMatch();
+    }
+
+    function copyUwuResult(champName) {
+      const text = `🏆 BACKOYUN Uwufufu (${uwuCategoryTitle}) Şampiyonum: ${champName}! Sen kimi seçerdin?`;
+      navigator.clipboard.writeText(text);
+      document.getElementById("copy-toast").textContent = "✅ Kopyalandı! WhatsApp grubuna yapıştırabilirsin.";
+    }
+
+    // ==========================================
+    // 5. OYUN 3: SÜPER FUTBOL QUİZİ
+    // ==========================================
+    const quizQuestions = [
+      {
+        q: "2000 yılında UEFA Kupası'nı kazanan ilk Türk takımı hangisidir?",
+        options: ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor"],
+        answer: 1
+      },
+      {
+        q: "Süper Lig tarihinde bir sezonda en çok gol atan futbolcu rekoru kime aittir? (39 Gol)",
+        options: ["Hakan Şükür", "Alex de Souza", "Tanju Çolak", "Metin Oktay"],
+        answer: 2
+      },
+      {
+        q: "Beşiktaş'ın 2017-2018 sezonunda Şampiyonlar Ligi grubundan namağlup lider çıktığı grubun rakiplerinden biri değildir?",
+        options: ["Porto", "RB Leipzig", "Monaco", "Benfica"],
+        answer: 3
+      },
+      {
+        q: "Fenerbahçe tarihinde bir sezonda en çok puan toplayan (99 puan) teknik direktör kimdir?",
+        options: ["İsmail Kartal", "Jorge Jesus", "Ersun Yanal", "Zico"],
+        answer: 0
+      },
+      {
+        q: "2022 Dünya Kupası finalinde Arjantin ile Fransa arasındaki maçın normal süresi ve uzatmaları kaç kaç bitmiştir?",
+        options: ["2-2", "3-3", "4-4", "1-1"],
+        answer: 1
+      },
+      {
+        q: "Şampiyonlar Ligi tarihinde en çok gol atan futbolcu kimdir?",
+        options: ["Lionel Messi", "Robert Lewandowski", "Cristiano Ronaldo", "Karim Benzema"],
+        answer: 2
+      },
+      {
+        q: "2002 Dünya Kupası'nda Türkiye Milli Takımı hangi ülkeyi yenerek dünya üçüncüsü olmuştur?",
+        options: ["Japonya", "Senegal", "Güney Kore", "İngiltere"],
+        answer: 2
+      },
+      {
+        q: "Galatasaray'ın Kadıköy'deki 20 yıllık galibiyet hasretine 2020'de son verdiği maç kaç kaç bitmiştir?",
+        options: ["1-2", "1-3", "0-2", "2-3"],
+        answer: 1
+      },
+      {
+        q: "Trabzonspor 2021-2022 sezonunda kaç yıl aradan sonra Süper Lig şampiyonu olmuştur?",
+        options: ["28", "34", "38", "42"],
+        answer: 2
+      },
+      {
+        q: "Futbol tarihinde 'El Clasico' hangi iki takım arasında oynanır?",
+        options: ["Milan - Inter", "Boca Juniors - River Plate", "Real Madrid - Barcelona", "Liverpool - Manchester United"],
+        answer: 2
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+
+    function initQuizGame() {
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const body = document.getElementById("quiz-body");
+      document.getElementById("quiz-score").textContent = quizScore;
+
+      if (quizIdx >= quizQuestions.length) {
+        document.getElementById("quiz-progress").textContent = "Bitti";
+        body.innerHTML = `
+          <div class="champion-box">
+            <div style="font-size:4rem; margin-bottom:10px;">🎯</div>
+            <h2 style="font-size:1.9rem; margin-bottom:8px;">Quiz Tamamlandı!</h2>
+            <p style="color:var(--text-muted); font-size:1.1rem; margin-bottom:22px;">
+              10 soruda toplam <strong>${quizScore} Puan</strong> topladın!
+            </p>
+            <button class="btn-primary" onclick="initQuizGame()">Tekrar Çöz</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[quizIdx];
+      document.getElementById("quiz-progress").textContent = `${quizIdx + 1}/${quizQuestions.length}`;
+
+      body.innerHTML = `
+        <div class="quiz-question">${quizIdx + 1}. ${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button class="quiz-opt-btn" onclick="answerQuiz(${idx}, this)">${String.fromCharCode(65 + idx)}) ${opt}</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx, btnEl) {
+      const item = quizQuestions[quizIdx];
+      const allBtns = document.querySelectorAll(".quiz-opt-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === item.answer) {
+        btnEl.classList.add("correct");
+        quizScore += 10;
+        document.getElementById("quiz-score").textContent = quizScore;
+      } else {
+        btnEl.classList.add("wrong");
+        allBtns[item.answer].classList.add("correct");
+      }
+
+      setTimeout(() => {
+        quizIdx++;
+        renderQuizQuestion();
+      }, 1150);
+    }
+  </script>
+</body>
+</html>
