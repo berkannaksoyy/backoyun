@@ -710,7 +710,7 @@
           <div>
             <span class="game-icon">🎯</span>
             <h3>Golü Tahmin Et</h3>
-            <p>Önceki golleri ve rakibin golünü atanı gör; şık olmadan, doğrudan hedef golü kimin attığını yazarak bil.</p>
+            <p>Önceki golleri ve rakibin golünü gör; şık olmadan, doğrudan hedef golü kimin attığını yazarak bil.</p>
           </div>
           <button class="btn-primary">Gole Git</button>
         </div>
@@ -1171,20 +1171,20 @@
     const goalGuessMatches = [
       {
         matchTitle: "Galatasaray 3 - 1 Fenerbahçe",
-        competition: "Süper Lig • 2011-2012 Sezonu",
+        competition: "Süper Lig • 7 Aralık 2011 (2011-2012 Sezonu)",
         prompt: "Galatasaray'ın 3. golünü kim attı?",
-        answer: "Engin Baytar",
-        aliases: ["engin baytar", "engin"],
+        answer: "Felipe Melo",
+        aliases: ["felipe melo", "melo"],
         goals: [
-          { label: "1. Gol (Galatasaray)", scorer: "Emmanuel Eboué", mystery: false },
-          { label: "2. Gol (Galatasaray)", scorer: "Johan Elmander", mystery: false },
-          { label: "3. Gol (Fenerbahçe)", scorer: "Reto Ziegler", mystery: false },
-          { label: "4. Gol (Galatasaray - 3. Gol)", scorer: "???", mystery: true }
+          { label: "1. Gol (Galatasaray - 32')", scorer: "Emmanuel Eboué", mystery: false },
+          { label: "2. Gol (Galatasaray - 40')", scorer: "Johan Elmander", mystery: false },
+          { label: "3. Gol (Galatasaray - 65')", scorer: "???", mystery: true },
+          { label: "4. Gol (Fenerbahçe - 90+2')", scorer: "Alex de Souza", mystery: false }
         ],
         hints: [
-          "Türk orta saha oyuncusu, maçın son bölümünde sahneye çıktı",
-          "Galatasaray'ın 2011-2012 şampiyonluk kadrosunun kilit isimlerindendi",
-          "Adı-soyadı: Engin Baytar"
+          "Selçuk İnan'ın korner ortasında fileleri havalandıran Brezilyalı orta saha",
+          "Galatasaray'ı maçta 3-0 öne geçiren golü kaydetti",
+          "Adı-soyadı: Felipe Melo"
         ]
       },
       {
@@ -1194,53 +1194,32 @@
         answer: "Talisca",
         aliases: ["talisca", "anderson talisca"],
         goals: [
-          { label: "1. Gol (Beşiktaş)", scorer: "Ryan Babel", mystery: false },
-          { label: "2. Gol (Beşiktaş)", scorer: "???", mystery: true }
+          { label: "1. Gol (Beşiktaş - 11')", scorer: "Ryan Babel", mystery: false },
+          { label: "2. Gol (Beşiktaş - 43')", scorer: "???", mystery: true }
         ],
         hints: [
-          "Brezilyalı sol ayaklı hücum oyuncusu",
-          "Vodafone Park'ta Leipzig'i yıkan ikinci golü kaydetti",
+          "Ricardo Quaresma'nın sağ kanattan dışa açtığı ortada kafa vuruşunu yaptı",
+          "İlk yarının skorunu 2-0 olarak belirleyen Brezilyalı hücumcu",
           "Adı: Anderson Talisca (Talisca)"
         ]
       },
       {
-        matchTitle: "Galatasaray 3 - 2 Manchester United",
+        matchTitle: "Manchester United 2 - 3 Galatasaray",
         competition: "UEFA Şampiyonlar Ligi • 3 Ekim 2023",
-        prompt: "Galatasaray'ın galibiyeti getiren 3. golünü kim attı?",
+        prompt: "Galatasaray'ın 3. golünü (galibiyet golünü) kim attı?",
         answer: "Mauro Icardi",
         aliases: ["icardi", "mauro icardi"],
         goals: [
-          { label: "1. Gol (Manchester United)", scorer: "Rasmus Højlund", mystery: false },
-          { label: "2. Gol (Galatasaray)", scorer: "Wilfried Zaha", mystery: false },
-          { label: "3. Gol (Manchester United)", scorer: "Rasmus Højlund", mystery: false },
-          { label: "4. Gol (Galatasaray)", scorer: "Kerem Aktürkoğlu", mystery: false },
-          { label: "5. Gol (Galatasaray - 3. Gol)", scorer: "???", mystery: true }
+          { label: "1. Gol (Manchester United - 17')", scorer: "Rasmus Højlund", mystery: false },
+          { label: "2. Gol (Galatasaray - 23')", scorer: "Wilfried Zaha", mystery: false },
+          { label: "3. Gol (Manchester United - 67')", scorer: "Rasmus Højlund", mystery: false },
+          { label: "4. Gol (Galatasaray - 71')", scorer: "Kerem Aktürkoğlu", mystery: false },
+          { label: "5. Gol (Galatasaray - 81')", scorer: "???", mystery: true }
         ],
         hints: [
           "Old Trafford'da aşırtma vuruşla skoru belirleyen Arjantinli golcü",
-          "Aynı maçta penaltı kaçırdıktan sonra galibiyet golünü attı",
+          "81. dakikada galibiyeti getiren golü attı",
           "Adı-soyadı: Mauro Icardi"
-        ]
-      },
-      {
-        matchTitle: "Fenerbahçe 4 - 3 Galatasaray",
-        competition: "Süper Lig • 2001-2002 Sezonu",
-        prompt: "Fenerbahçe'nin 4. golünü kim attı?",
-        answer: "Ali Güneş",
-        aliases: ["ali gunes", "ali"],
-        goals: [
-          { label: "1. Gol (Galatasaray)", scorer: "Sergen Yalçın", mystery: false },
-          { label: "2. Gol (Fenerbahçe)", scorer: "Haim Revivo", mystery: false },
-          { label: "3. Gol (Fenerbahçe)", scorer: "Ali Akdeniz", mystery: false },
-          { label: "4. Gol (Galatasaray)", scorer: "Serkan Aykut", mystery: false },
-          { label: "5. Gol (Fenerbahçe)", scorer: "Ali Akdeniz", mystery: false },
-          { label: "6. Gol (Galatasaray)", scorer: "Arif Erdem", mystery: false },
-          { label: "7. Gol (Fenerbahçe - 4. Gol)", scorer: "???", mystery: true }
-        ],
-        hints: [
-          "Kadıköy'deki 7 gollü efsane derbide son sözü söyleyen isim",
-          "İki adı da 'Ali' olan ikilinin diğer yarısı",
-          "Adı-soyadı: Ali Güneş"
         ]
       }
     ];
@@ -1251,7 +1230,6 @@
     let revealedGoalHintsCount = 0;
 
     function initGoalGuessGame() {
-      // İlk iki maçı (GS 3-1 FB ve BJK 2-0 Leipzig) sabit sırada tut, kalanları karıştır
       const featured = goalGuessMatches.slice(0, 2);
       const rest = goalGuessMatches.slice(2).sort(() => Math.random() - 0.5);
       goalRoundList = [...featured, ...rest];
