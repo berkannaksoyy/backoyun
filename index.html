@@ -902,7 +902,7 @@
       <div class="leaderboard-card">
         <div class="leaderboard-title">
           <span>🏆 Liderlik Sıralaması (En Yakın Olan Zirvede)</span>
-          <span style="font-size:0.82rem; color:var(--text-muted);">Düşük Sapma = Daha Yakın Tahmin</span>
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="closest-storage-badge">Düşük Sapma = Daha Yakın Tahmin</span>
         </div>
         <div style="overflow-x:auto;">
           <table class="leaderboard-table">
@@ -957,9 +957,19 @@
 
   <script>
     // ==========================================
-    // 1. ŞİFRE AYARI
+    // 1. ŞİFRE VE ORTAK VERİTABANI AYARI
     // ==========================================
     const SITE_PASSWORD = "backoyun2026";
+
+    const CLOUD_CONFIG = {
+      url: "https://uwavcqrppkzcdrxdspqs.supabase.co",
+      anonKey: "sb_publishable_NHdeKK0ewGwTKM6nQmBCVw_jg43Vp-2",
+      table: "closest_leaderboard"
+    };
+
+    function isCloudEnabled() {
+      return Boolean(CLOUD_CONFIG.url && CLOUD_CONFIG.anonKey);
+    }
 
     const lockScreen = document.getElementById("lock-screen");
     const appContainer = document.getElementById("app-container");
@@ -1527,12 +1537,21 @@
       }
     ];
 
-    const CLOSEST_STORAGE_KEY = "backoyun_closest_leaderboard_v1";
+    const CLOSEST_STORAGE_KEY = "backoyun_closest_leaderboard_v2";
     let closestActiveUsername = "";
     let closestCurrentQIdx = 0;
     let closestUserGuesses = [];
+    let closestLeaderboardCache = [];
 
-    function loadClosestLeaderboard() {
+    function sortClosestEntries(list) {
+      return [...list].sort((a, b) => {
+        if (a.avgDiff !== b.avgDiff) return a.avgDiff - b.avgDiff;
+        if (b.exactHits !== a.exactHits) return b.exactHits - a.exactHits;
+        return b.timestamp - a.timestamp;
+      });
+    }
+
+    function readLocalClosestLeaderboard() {
       try {
         const raw = localStorage.getItem(CLOSEST_STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
@@ -1542,12 +1561,81 @@
       }
     }
 
-    function saveClosestLeaderboard(list) {
+    function writeLocalClosestLeaderboard(list) {
       localStorage.setItem(CLOSEST_STORAGE_KEY, JSON.stringify(list));
     }
 
-    function initClosestGame() {
+    async function fetchClosestLeaderboard() {
+      const localList = readLocalClosestLeaderboard();
+      if (!isCloudEnabled()) {
+        closestLeaderboardCache = sortClosestEntries(localList);
+        return closestLeaderboardCache;
+      }
+
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.table}?select=*&order=avg_diff.asc,exact_hits.desc,created_at.desc`;
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("Cloud read failed");
+        const rows = await res.json();
+        const normalized = rows.map(r => ({
+          id: r.id,
+          username: r.username,
+          avgDiff: Number(r.avg_diff),
+          exactHits: Number(r.exact_hits),
+          timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+        }));
+        closestLeaderboardCache = sortClosestEntries(normalized);
+        writeLocalClosestLeaderboard(closestLeaderboardCache);
+        return closestLeaderboardCache;
+      } catch (e) {
+        closestLeaderboardCache = sortClosestEntries(localList);
+        return closestLeaderboardCache;
+      }
+    }
+
+    async function persistClosestEntry(entry) {
+      const updatedLocal = sortClosestEntries([...readLocalClosestLeaderboard(), entry]);
+      writeLocalClosestLeaderboard(updatedLocal);
+      closestLeaderboardCache = updatedLocal;
+
+      if (!isCloudEnabled()) return;
+
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.table}`;
+        await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            username: entry.username,
+            avg_diff: entry.avgDiff,
+            exact_hits: entry.exactHits
+          })
+        });
+        await fetchClosestLeaderboard();
+      } catch (e) {
+        // Yerel önbellek korunur
+      }
+    }
+
+    async function initClosestGame() {
+      const badge = document.getElementById("closest-storage-badge");
+      badge.textContent = isCloudEnabled()
+        ? "Ortak Veritabanı Aktif (Herkes Görür)"
+        : "Yerel Mod (Ortak Liste İçin CLOUD_CONFIG Gir)";
+
+      await fetchClosestLeaderboard();
       renderClosestLeaderboard();
+
       if (!closestActiveUsername && closestUserGuesses.length === 0) {
         document.getElementById("closest-username-step").classList.remove("hidden");
         document.getElementById("closest-question-step").classList.add("hidden");
@@ -1625,29 +1713,20 @@
       }
     }
 
-    function finalizeClosestPlayer() {
+    async function finalizeClosestPlayer() {
       const totalDiff = closestUserGuesses.reduce((sum, item) => sum + item.diff, 0);
       const avgDiff = totalDiff / closestQuestions.length;
       const exactHits = closestUserGuesses.filter(item => item.diff === 0).length;
 
-      const board = loadClosestLeaderboard();
-      board.push({
+      const entry = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
         username: closestActiveUsername,
         avgDiff: Number(avgDiff.toFixed(2)),
-        totalDiff: totalDiff,
         exactHits: exactHits,
         timestamp: Date.now()
-      });
+      };
 
-      // En yakın (ortalama farkı en düşük) en üstte; eşitlikte daha yakın toplam fark veya daha güncel giriş öne çıkar
-      board.sort((a, b) => {
-        if (a.avgDiff !== b.avgDiff) return a.avgDiff - b.avgDiff;
-        if (b.exactHits !== a.exactHits) return b.exactHits - a.exactHits;
-        return b.timestamp - a.timestamp;
-      });
-
-      saveClosestLeaderboard(board);
+      await persistClosestEntry(entry);
       renderClosestLeaderboard();
 
       document.getElementById("closest-question-step").classList.add("hidden");
@@ -1671,7 +1750,7 @@
 
     function renderClosestLeaderboard() {
       const tbody = document.getElementById("closest-leaderboard-body");
-      const board = loadClosestLeaderboard();
+      const board = closestLeaderboardCache.length > 0 ? closestLeaderboardCache : sortClosestEntries(readLocalClosestLeaderboard());
 
       if (board.length === 0) {
         tbody.innerHTML = `
