@@ -113,7 +113,7 @@
       gap: 14px;
     }
 
-    input[type="password"], input[type="text"] {
+    input[type="password"], input[type="text"], input[type="number"] {
       width: 100%;
       padding: 14px 18px;
       border-radius: 14px;
@@ -650,6 +650,68 @@
       margin-bottom: 14px;
     }
 
+    /* OYUN 5: YAKLAŞAN KAZANIR */
+    .closest-box {
+      background: rgba(15, 3, 7, 0.58);
+      border: 1px solid rgba(253, 224, 71, 0.2);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .closest-question-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFBEB;
+      line-height: 1.45;
+      margin-top: 10px;
+      margin-bottom: 18px;
+    }
+
+    .leaderboard-card {
+      background: rgba(15, 3, 7, 0.65);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 22px;
+    }
+
+    .leaderboard-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(253, 224, 71, 0.14);
+      font-size: 0.95rem;
+    }
+
+    .leaderboard-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .leaderboard-table tr.rank-1 td {
+      color: var(--gold-light);
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.14);
+    }
+
     footer {
       text-align: center;
       padding: 20px;
@@ -693,7 +755,7 @@
     <main id="menu-view">
       <div class="hero-banner">
         <h1>Hoş Geldin! Modunu Seç</h1>
-        <p>Kariyerden futbolcu bul, gol atanı şıksız tahmin et, Uwufufu turnuvalarında şampiyon seç veya bilgi yarışmasında kapış.</p>
+        <p>Kariyerden futbolcu bul, gol atanı şıksız tahmin et, Yaklaşan Kazanır'da en yakın sayıyı tuttur, turnuva veya quiz oyna.</p>
       </div>
 
       <div class="games-grid">
@@ -713,6 +775,15 @@
             <p>Önceki golleri ve rakibin golünü gör; şık olmadan, doğrudan hedef golü kimin attığını yazarak bil.</p>
           </div>
           <button class="btn-primary">Gole Git</button>
+        </div>
+
+        <div class="game-card" onclick="openGame('closest')">
+          <div>
+            <span class="game-icon">📏</span>
+            <h3>YAKLAŞAN KAZANIR</h3>
+            <p>Kullanıcı adını yaz, 11 soruyu sırayla sayısal olarak tahmin et; en yakın tahmini yapan zirveye çıksın.</p>
+          </div>
+          <button class="btn-primary">Hemen Başla</button>
         </div>
 
         <div class="game-card" onclick="openGame('uwufufu')">
@@ -782,7 +853,74 @@
       <div id="goal-feedback"></div>
     </section>
 
-    <!-- OYUN 3: UWUFUFU TURNUVASI -->
+    <!-- OYUN 3: YAKLAŞAN KAZANIR -->
+    <section id="game-closest" class="game-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>📏 YAKLAŞAN KAZANIR</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;" id="closest-subtitle">Kullanıcı adını gir ve 11 soruyu sırayla tahmin et.</p>
+        </div>
+        <div class="score-pill" id="closest-status-pill">Soru: <span id="closest-q-num">0</span>/11</div>
+      </div>
+
+      <!-- Adım 1: Kullanıcı Adı Girişi -->
+      <div id="closest-username-step" class="closest-box">
+        <div class="match-meta">
+          <span>KULLANICI GİRİŞİ</span>
+          <span>11 SORU • ŞIKSIZ SAYISAL TAHMİN</span>
+        </div>
+        <div class="closest-question-title">Başlamadan önce sıralamada görünecek kullanıcı adını yaz:</div>
+        <div class="guess-controls">
+          <input type="text" id="closest-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
+          <button class="btn-primary" onclick="startClosestGame()">Sorulara Başla</button>
+        </div>
+        <div id="closest-username-error" class="error-msg"></div>
+      </div>
+
+      <!-- Adım 2: Sıra Sıra Sorular -->
+      <div id="closest-question-step" class="closest-box hidden">
+        <div class="match-meta">
+          <span>OYUNCU: <strong id="closest-active-user"></strong></span>
+          <span>SORU <span id="closest-current-index">1</span> / 11</span>
+        </div>
+        <div class="closest-question-title" id="closest-question-text"></div>
+        <div class="guess-controls">
+          <input type="number" id="closest-answer-input" placeholder="Sayısal tahminini yaz..." step="any" autocomplete="off" />
+          <button class="btn-primary" id="closest-next-btn" onclick="submitClosestAnswer()">Tahmini Kaydet</button>
+        </div>
+        <div id="closest-question-error" class="error-msg"></div>
+      </div>
+
+      <!-- Adım 3: Tamamlandı Mesajı -->
+      <div id="closest-finished-step" class="closest-box hidden" style="text-align:center;">
+        <h3 style="font-size:1.6rem; color:var(--gold-light); margin-bottom:8px;">🏁 Tahminlerin Kaydedildi!</h3>
+        <p style="color:var(--text-muted); margin-bottom:18px;" id="closest-user-summary"></p>
+        <button class="btn-primary" onclick="resetClosestForNewPlayer()">Başka Oyuncu Gir</button>
+      </div>
+
+      <!-- Liderlik Sıralaması -->
+      <div class="leaderboard-card">
+        <div class="leaderboard-title">
+          <span>🏆 Liderlik Sıralaması (En Yakın Olan Zirvede)</span>
+          <span style="font-size:0.82rem; color:var(--text-muted);">Düşük Sapma = Daha Yakın Tahmin</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kullanıcı Adı</th>
+                <th>Ort. Fark (Sapma)</th>
+                <th>Tam İsabet</th>
+              </tr>
+            </thead>
+            <tbody id="closest-leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OYUN 4: UWUFUFU TURNUVASI -->
     <section id="game-uwufufu" class="game-panel hidden">
       <div class="panel-header">
         <div>
@@ -799,7 +937,7 @@
       <div id="uwu-arena"></div>
     </section>
 
-    <!-- OYUN 4: QUIZ -->
+    <!-- OYUN 5: QUIZ -->
     <section id="game-quiz" class="game-panel hidden">
       <div class="panel-header">
         <div>
@@ -866,7 +1004,7 @@
     function showMenu() {
       document.getElementById("menu-view").classList.remove("hidden");
       document.getElementById("back-menu-btn").classList.add("hidden");
-      ["game-career", "game-goalguess", "game-uwufufu", "game-quiz"].forEach(id => {
+      ["game-career", "game-goalguess", "game-closest", "game-uwufufu", "game-quiz"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
     }
@@ -874,7 +1012,7 @@
     function openGame(gameName) {
       document.getElementById("menu-view").classList.add("hidden");
       document.getElementById("back-menu-btn").classList.remove("hidden");
-      ["game-career", "game-goalguess", "game-uwufufu", "game-quiz"].forEach(id => {
+      ["game-career", "game-goalguess", "game-closest", "game-uwufufu", "game-quiz"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
 
@@ -884,6 +1022,9 @@
       } else if (gameName === "goalguess") {
         document.getElementById("game-goalguess").classList.remove("hidden");
         initGoalGuessGame();
+      } else if (gameName === "closest") {
+        document.getElementById("game-closest").classList.remove("hidden");
+        initClosestGame();
       } else if (gameName === "uwufufu") {
         document.getElementById("game-uwufufu").classList.remove("hidden");
         startUwufufu("kasket");
@@ -1337,7 +1478,241 @@
     });
 
     // ==========================================
-    // 5. OYUN 3: UWUFUFU TURNUVASI
+    // 5. OYUN 3: YAKLAŞAN KAZANIR
+    // ==========================================
+    const closestQuestions = [
+      {
+        q: "Real Madrid Şampiyonlar Ligi'ni kaç kez kazanmıştır?",
+        answer: 15
+      },
+      {
+        q: "Paris Saint-Germain'in kuruluş yılı kaçtır?",
+        answer: 1970
+      },
+      {
+        q: "Barcelona'nın kaç La Liga şampiyonluğu vardır?",
+        answer: 29
+      },
+      {
+        q: "Fenerbahçe Süper Lig tarihinde toplam kaç puan toplamıştır?",
+        answer: 4539
+      },
+      {
+        q: "Beşiktaş namağlup lider çıktığı UCL grubunda kaç gol atmıştır?",
+        answer: 11
+      },
+      {
+        q: "Liverpool'un Premier Lig'de en uzun şampiyon olamama serisi kaç yıldır?",
+        answer: 28
+      },
+      {
+        q: "Arsenal namağlup şampiyon olduğunda kaç beraberlik almıştır?",
+        answer: 12
+      },
+      {
+        q: "Mohamed Salah'ın Premier Lig'de toplam kaç golü vardır?",
+        answer: 193
+      },
+      {
+        q: "Okan Buruk Inter'de kaç maç oynamıştır?",
+        answer: 42
+      },
+      {
+        q: "Emre Belözoğlu Newcastle'da kaç gol atmıştır?",
+        answer: 6
+      },
+      {
+        q: "Vincenzo Italiano Konferans Ligi'nde Fiorentina ile iki kez ikinci olurken takımı bu iki turnuvada toplam kaç gol atmıştır?",
+        answer: 66
+      }
+    ];
+
+    const CLOSEST_STORAGE_KEY = "backoyun_closest_leaderboard_v1";
+    let closestActiveUsername = "";
+    let closestCurrentQIdx = 0;
+    let closestUserGuesses = [];
+
+    function loadClosestLeaderboard() {
+      try {
+        const raw = localStorage.getItem(CLOSEST_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveClosestLeaderboard(list) {
+      localStorage.setItem(CLOSEST_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function initClosestGame() {
+      renderClosestLeaderboard();
+      if (!closestActiveUsername && closestUserGuesses.length === 0) {
+        document.getElementById("closest-username-step").classList.remove("hidden");
+        document.getElementById("closest-question-step").classList.add("hidden");
+        document.getElementById("closest-finished-step").classList.add("hidden");
+        document.getElementById("closest-q-num").textContent = "0";
+      }
+    }
+
+    function startClosestGame() {
+      const nameInput = document.getElementById("closest-username-input");
+      const errEl = document.getElementById("closest-username-error");
+      const username = nameInput.value.trim();
+
+      if (!username) {
+        errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
+        return;
+      }
+
+      errEl.textContent = "";
+      closestActiveUsername = username;
+      closestCurrentQIdx = 0;
+      closestUserGuesses = [];
+
+      document.getElementById("closest-username-step").classList.add("hidden");
+      document.getElementById("closest-finished-step").classList.add("hidden");
+      document.getElementById("closest-question-step").classList.remove("hidden");
+      document.getElementById("closest-active-user").textContent = closestActiveUsername;
+
+      renderClosestQuestion();
+    }
+
+    function renderClosestQuestion() {
+      const qObj = closestQuestions[closestCurrentQIdx];
+      document.getElementById("closest-q-num").textContent = closestCurrentQIdx + 1;
+      document.getElementById("closest-current-index").textContent = closestCurrentQIdx + 1;
+      document.getElementById("closest-question-text").textContent = `${closestCurrentQIdx + 1}. ${qObj.q}`;
+      document.getElementById("closest-question-error").textContent = "";
+
+      const ansInput = document.getElementById("closest-answer-input");
+      ansInput.value = "";
+      ansInput.focus();
+
+      const nextBtn = document.getElementById("closest-next-btn");
+      nextBtn.textContent = closestCurrentQIdx === closestQuestions.length - 1
+        ? "Tahminleri Bitir ve Sırala"
+        : "Tahmini Kaydet";
+    }
+
+    function submitClosestAnswer() {
+      const ansInput = document.getElementById("closest-answer-input");
+      const errEl = document.getElementById("closest-question-error");
+      const rawVal = ansInput.value.trim();
+
+      if (rawVal === "" || Number.isNaN(Number(rawVal))) {
+        errEl.textContent = "Lütfen geçerli bir sayı yaz.";
+        return;
+      }
+
+      errEl.textContent = "";
+      const guessNum = Number(rawVal);
+      const qObj = closestQuestions[closestCurrentQIdx];
+      const diff = Math.abs(guessNum - qObj.answer);
+
+      closestUserGuesses.push({
+        questionIndex: closestCurrentQIdx,
+        guess: guessNum,
+        diff: diff
+      });
+
+      closestCurrentQIdx++;
+      if (closestCurrentQIdx < closestQuestions.length) {
+        renderClosestQuestion();
+      } else {
+        finalizeClosestPlayer();
+      }
+    }
+
+    function finalizeClosestPlayer() {
+      const totalDiff = closestUserGuesses.reduce((sum, item) => sum + item.diff, 0);
+      const avgDiff = totalDiff / closestQuestions.length;
+      const exactHits = closestUserGuesses.filter(item => item.diff === 0).length;
+
+      const board = loadClosestLeaderboard();
+      board.push({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        username: closestActiveUsername,
+        avgDiff: Number(avgDiff.toFixed(2)),
+        totalDiff: totalDiff,
+        exactHits: exactHits,
+        timestamp: Date.now()
+      });
+
+      // En yakın (ortalama farkı en düşük) en üstte; eşitlikte daha yakın toplam fark veya daha güncel giriş öne çıkar
+      board.sort((a, b) => {
+        if (a.avgDiff !== b.avgDiff) return a.avgDiff - b.avgDiff;
+        if (b.exactHits !== a.exactHits) return b.exactHits - a.exactHits;
+        return b.timestamp - a.timestamp;
+      });
+
+      saveClosestLeaderboard(board);
+      renderClosestLeaderboard();
+
+      document.getElementById("closest-question-step").classList.add("hidden");
+      document.getElementById("closest-finished-step").classList.remove("hidden");
+      document.getElementById("closest-q-num").textContent = "11";
+      document.getElementById("closest-user-summary").innerHTML =
+        `<strong>${closestActiveUsername}</strong> için 11 soru tamamlandı. Ortalama sapman: <strong>${avgDiff.toFixed(2)}</strong> (Tam isabet: <strong>${exactHits}</strong>).`;
+    }
+
+    function resetClosestForNewPlayer() {
+      closestActiveUsername = "";
+      closestCurrentQIdx = 0;
+      closestUserGuesses = [];
+      document.getElementById("closest-username-input").value = "";
+      document.getElementById("closest-finished-step").classList.add("hidden");
+      document.getElementById("closest-question-step").classList.add("hidden");
+      document.getElementById("closest-username-step").classList.remove("hidden");
+      document.getElementById("closest-q-num").textContent = "0";
+      document.getElementById("closest-username-input").focus();
+    }
+
+    function renderClosestLeaderboard() {
+      const tbody = document.getElementById("closest-leaderboard-body");
+      const board = loadClosestLeaderboard();
+
+      if (board.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+              Henüz tahmin girilmedi. İlk kullanıcı adını yazıp zirveye yerleş!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = board.map((entry, idx) => {
+        const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+        return `
+          <tr class="${idx === 0 ? 'rank-1' : ''}">
+            <td>${medal}</td>
+            <td>${entry.username}</td>
+            <td>${entry.avgDiff}</td>
+            <td>${entry.exactHits} / ${closestQuestions.length}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("closest-username-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startClosestGame();
+      }
+    });
+
+    document.getElementById("closest-answer-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitClosestAnswer();
+      }
+    });
+
+    // ==========================================
+    // 6. OYUN 4: UWUFUFU TURNUVASI
     // ==========================================
     function createCapAvatarSVG(initials, bgHex) {
       const svg = `
@@ -1541,7 +1916,7 @@
     }
 
     // ==========================================
-    // 6. OYUN 4: SÜPER FUTBOL QUİZİ
+    // 7. OYUN 5: SÜPER FUTBOL QUİZİ
     // ==========================================
     const quizQuestions = [
       {
