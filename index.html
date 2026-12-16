@@ -264,15 +264,15 @@
 
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
     }
 
     .game-card {
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
       border-radius: 22px;
-      padding: 28px;
+      padding: 26px;
       backdrop-filter: blur(14px);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       display: flex;
@@ -296,7 +296,7 @@
     }
 
     .game-card h3 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       margin-bottom: 10px;
       color: #FFFBEB;
@@ -304,9 +304,9 @@
 
     .game-card p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       line-height: 1.5;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       opacity: 0.9;
     }
 
@@ -581,6 +581,75 @@
       border-color: var(--danger);
     }
 
+    /* OYUN 4: GOLÜ TAHMİN ET */
+    .match-scoreboard {
+      background: rgba(15, 3, 7, 0.62);
+      border: 1px solid rgba(253, 224, 71, 0.22);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .match-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .match-scoreline {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #FFFBEB;
+      margin-bottom: 14px;
+    }
+
+    .goals-board {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .goal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: rgba(255, 251, 235, 0.05);
+      border: 1px solid rgba(253, 224, 71, 0.14);
+      flex-wrap: wrap;
+    }
+
+    .goal-row.target-goal {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(158, 27, 50, 0.65));
+      border: 1px solid var(--amber-orange);
+    }
+
+    .goal-scorer-known {
+      font-weight: 700;
+      color: #FFFBEB;
+    }
+
+    .goal-scorer-mystery {
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .goal-prompt-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
     footer {
       text-align: center;
       padding: 20px;
@@ -624,7 +693,7 @@
     <main id="menu-view">
       <div class="hero-banner">
         <h1>Hoş Geldin! Modunu Seç</h1>
-        <p>Kariyer geçmişinden futbolcu tahmin et, Uwufufu turnuvalarında şampiyonunu belirle veya bilgi yarışmasında kapış.</p>
+        <p>Kariyerden futbolcu bul, gol atanı şıksız tahmin et, Uwufufu turnuvalarında şampiyon seç veya bilgi yarışmasında kapış.</p>
       </div>
 
       <div class="games-grid">
@@ -635,6 +704,15 @@
             <p>Oynadığı kulüpleri ve yılları incele, ipuçlarını kullan ve gizli futbolcuyu en az hamlede tahmin et.</p>
           </div>
           <button class="btn-primary">Oyna</button>
+        </div>
+
+        <div class="game-card" onclick="openGame('goalguess')">
+          <div>
+            <span class="game-icon">🎯</span>
+            <h3>Golü Tahmin Et</h3>
+            <p>Önceki golleri ve rakibin golünü atanı gör; şık olmadan, doğrudan hedef golü kimin attığını yazarak bil.</p>
+          </div>
+          <button class="btn-primary">Gole Git</button>
         </div>
 
         <div class="game-card" onclick="openGame('uwufufu')">
@@ -680,7 +758,31 @@
       <div id="career-feedback"></div>
     </section>
 
-    <!-- OYUN 2: UWUFUFU TURNUVASI -->
+    <!-- OYUN 2: GOLÜ TAHMİN ET -->
+    <section id="game-goalguess" class="game-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>🎯 Golü Tahmin Et</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Şık yok! Önceki golleri ve rakibin golünü incele, aranan golün sahibini doğrudan yaz.</p>
+        </div>
+        <div class="score-pill">Skor: <span id="goal-score">0</span> | Maç: <span id="goal-round">1</span>/<span id="goal-total">0</span></div>
+      </div>
+
+      <div class="match-scoreboard" id="goal-scoreboard"></div>
+      <div class="hints-box" id="goal-hints"></div>
+      <div class="goal-prompt-title" id="goal-prompt"></div>
+
+      <div class="guess-controls">
+        <input type="text" id="goal-input" placeholder="Golü atan futbolcunun adını yaz (şık yok)..." autocomplete="off" />
+        <button class="btn-primary" onclick="checkGoalGuess()">Tahmin Et</button>
+        <button class="btn-secondary" id="goal-hint-btn" onclick="revealGoalHint()">İpucu Al (-2 Puan)</button>
+        <button class="btn-secondary" onclick="skipGoalMatch()">Pas Geç</button>
+      </div>
+
+      <div id="goal-feedback"></div>
+    </section>
+
+    <!-- OYUN 3: UWUFUFU TURNUVASI -->
     <section id="game-uwufufu" class="game-panel hidden">
       <div class="panel-header">
         <div>
@@ -697,7 +799,7 @@
       <div id="uwu-arena"></div>
     </section>
 
-    <!-- OYUN 3: QUIZ -->
+    <!-- OYUN 4: QUIZ -->
     <section id="game-quiz" class="game-panel hidden">
       <div class="panel-header">
         <div>
@@ -764,7 +866,7 @@
     function showMenu() {
       document.getElementById("menu-view").classList.remove("hidden");
       document.getElementById("back-menu-btn").classList.add("hidden");
-      ["game-career", "game-uwufufu", "game-quiz"].forEach(id => {
+      ["game-career", "game-goalguess", "game-uwufufu", "game-quiz"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
     }
@@ -772,13 +874,16 @@
     function openGame(gameName) {
       document.getElementById("menu-view").classList.add("hidden");
       document.getElementById("back-menu-btn").classList.remove("hidden");
-      ["game-career", "game-uwufufu", "game-quiz"].forEach(id => {
+      ["game-career", "game-goalguess", "game-uwufufu", "game-quiz"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
 
       if (gameName === "career") {
         document.getElementById("game-career").classList.remove("hidden");
         initCareerGame();
+      } else if (gameName === "goalguess") {
+        document.getElementById("game-goalguess").classList.remove("hidden");
+        initGoalGuessGame();
       } else if (gameName === "uwufufu") {
         document.getElementById("game-uwufufu").classList.remove("hidden");
         startUwufufu("kasket");
@@ -1061,7 +1166,200 @@
     });
 
     // ==========================================
-    // 4. OYUN 2: UWUFUFU TURNUVASI
+    // 4. OYUN 2: GOLÜ TAHMİN ET (ŞIKSIZ)
+    // ==========================================
+    const goalGuessMatches = [
+      {
+        matchTitle: "Galatasaray 3 - 1 Fenerbahçe",
+        competition: "Süper Lig • 2011-2012 Sezonu",
+        prompt: "Galatasaray'ın 3. golünü kim attı?",
+        answer: "Engin Baytar",
+        aliases: ["engin baytar", "engin"],
+        goals: [
+          { label: "1. Gol (Galatasaray)", scorer: "Emmanuel Eboué", mystery: false },
+          { label: "2. Gol (Galatasaray)", scorer: "Johan Elmander", mystery: false },
+          { label: "3. Gol (Fenerbahçe)", scorer: "Reto Ziegler", mystery: false },
+          { label: "4. Gol (Galatasaray - 3. Gol)", scorer: "???", mystery: true }
+        ],
+        hints: [
+          "Türk orta saha oyuncusu, maçın son bölümünde sahneye çıktı",
+          "Galatasaray'ın 2011-2012 şampiyonluk kadrosunun kilit isimlerindendi",
+          "Adı-soyadı: Engin Baytar"
+        ]
+      },
+      {
+        matchTitle: "Beşiktaş 2 - 0 RB Leipzig",
+        competition: "UEFA Şampiyonlar Ligi • 26 Eylül 2017",
+        prompt: "Beşiktaş'ın 2. golünü kim attı?",
+        answer: "Talisca",
+        aliases: ["talisca", "anderson talisca"],
+        goals: [
+          { label: "1. Gol (Beşiktaş)", scorer: "Ryan Babel", mystery: false },
+          { label: "2. Gol (Beşiktaş)", scorer: "???", mystery: true }
+        ],
+        hints: [
+          "Brezilyalı sol ayaklı hücum oyuncusu",
+          "Vodafone Park'ta Leipzig'i yıkan ikinci golü kaydetti",
+          "Adı: Anderson Talisca (Talisca)"
+        ]
+      },
+      {
+        matchTitle: "Galatasaray 3 - 2 Manchester United",
+        competition: "UEFA Şampiyonlar Ligi • 3 Ekim 2023",
+        prompt: "Galatasaray'ın galibiyeti getiren 3. golünü kim attı?",
+        answer: "Mauro Icardi",
+        aliases: ["icardi", "mauro icardi"],
+        goals: [
+          { label: "1. Gol (Manchester United)", scorer: "Rasmus Højlund", mystery: false },
+          { label: "2. Gol (Galatasaray)", scorer: "Wilfried Zaha", mystery: false },
+          { label: "3. Gol (Manchester United)", scorer: "Rasmus Højlund", mystery: false },
+          { label: "4. Gol (Galatasaray)", scorer: "Kerem Aktürkoğlu", mystery: false },
+          { label: "5. Gol (Galatasaray - 3. Gol)", scorer: "???", mystery: true }
+        ],
+        hints: [
+          "Old Trafford'da aşırtma vuruşla skoru belirleyen Arjantinli golcü",
+          "Aynı maçta penaltı kaçırdıktan sonra galibiyet golünü attı",
+          "Adı-soyadı: Mauro Icardi"
+        ]
+      },
+      {
+        matchTitle: "Fenerbahçe 4 - 3 Galatasaray",
+        competition: "Süper Lig • 2001-2002 Sezonu",
+        prompt: "Fenerbahçe'nin 4. golünü kim attı?",
+        answer: "Ali Güneş",
+        aliases: ["ali gunes", "ali"],
+        goals: [
+          { label: "1. Gol (Galatasaray)", scorer: "Sergen Yalçın", mystery: false },
+          { label: "2. Gol (Fenerbahçe)", scorer: "Haim Revivo", mystery: false },
+          { label: "3. Gol (Fenerbahçe)", scorer: "Ali Akdeniz", mystery: false },
+          { label: "4. Gol (Galatasaray)", scorer: "Serkan Aykut", mystery: false },
+          { label: "5. Gol (Fenerbahçe)", scorer: "Ali Akdeniz", mystery: false },
+          { label: "6. Gol (Galatasaray)", scorer: "Arif Erdem", mystery: false },
+          { label: "7. Gol (Fenerbahçe - 4. Gol)", scorer: "???", mystery: true }
+        ],
+        hints: [
+          "Kadıköy'deki 7 gollü efsane derbide son sözü söyleyen isim",
+          "İki adı da 'Ali' olan ikilinin diğer yarısı",
+          "Adı-soyadı: Ali Güneş"
+        ]
+      }
+    ];
+
+    let goalRoundList = [];
+    let currentGoalIdx = 0;
+    let goalScore = 0;
+    let revealedGoalHintsCount = 0;
+
+    function initGoalGuessGame() {
+      // İlk iki maçı (GS 3-1 FB ve BJK 2-0 Leipzig) sabit sırada tut, kalanları karıştır
+      const featured = goalGuessMatches.slice(0, 2);
+      const rest = goalGuessMatches.slice(2).sort(() => Math.random() - 0.5);
+      goalRoundList = [...featured, ...rest];
+      currentGoalIdx = 0;
+      goalScore = 0;
+      document.getElementById("goal-total").textContent = goalRoundList.length;
+      loadGoalRound();
+    }
+
+    function loadGoalRound() {
+      if (currentGoalIdx >= goalRoundList.length) {
+        document.getElementById("goal-scoreboard").innerHTML = `
+          <div style="text-align:center; padding: 18px;">
+            <h3>🎉 Tüm Goller Tahmin Edildi!</h3>
+            <p style="margin:10px 0; color:var(--text-muted);">Toplam Skorun: <strong>${goalScore}</strong></p>
+            <button class="btn-primary" onclick="initGoalGuessGame()">Tekrar Oyna</button>
+          </div>
+        `;
+        document.getElementById("goal-hints").innerHTML = "";
+        document.getElementById("goal-prompt").textContent = "";
+        document.getElementById("goal-feedback").innerHTML = "";
+        return;
+      }
+
+      const item = goalRoundList[currentGoalIdx];
+      revealedGoalHintsCount = 0;
+      document.getElementById("goal-score").textContent = goalScore;
+      document.getElementById("goal-round").textContent = currentGoalIdx + 1;
+      document.getElementById("goal-input").value = "";
+      document.getElementById("goal-hints").innerHTML = "";
+      document.getElementById("goal-feedback").innerHTML = "";
+      document.getElementById("goal-hint-btn").disabled = false;
+      document.getElementById("goal-prompt").textContent = `❓ ${item.prompt}`;
+
+      document.getElementById("goal-scoreboard").innerHTML = `
+        <div class="match-meta">
+          <span>${item.competition}</span>
+          <span>ŞIKSIZ DOĞRUDAN TAHMİN</span>
+        </div>
+        <div class="match-scoreline">${item.matchTitle}</div>
+        <div class="goals-board">
+          ${item.goals.map(g => `
+            <div class="goal-row ${g.mystery ? 'target-goal' : ''}">
+              <span style="font-weight:700; color:var(--text-muted);">${g.label}</span>
+              <span class="${g.mystery ? 'goal-scorer-mystery' : 'goal-scorer-known'}">
+                ${g.mystery ? '❓ KİM ATTI? (Tahmin Et)' : `⚽ ${g.scorer}`}
+              </span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function revealGoalHint() {
+      const item = goalRoundList[currentGoalIdx];
+      if (!item || revealedGoalHintsCount >= item.hints.length) return;
+
+      const hintText = item.hints[revealedGoalHintsCount];
+      revealedGoalHintsCount++;
+      document.getElementById("goal-hints").innerHTML += `<span class="hint-tag">💡 ${hintText}</span>`;
+
+      if (revealedGoalHintsCount >= item.hints.length) {
+        document.getElementById("goal-hint-btn").disabled = true;
+      }
+    }
+
+    function checkGoalGuess() {
+      const item = goalRoundList[currentGoalIdx];
+      if (!item) return;
+
+      const userGuess = normalizeText(document.getElementById("goal-input").value);
+      if (!userGuess) return;
+
+      const validAnswers = [normalizeText(item.answer), ...item.aliases.map(normalizeText)];
+      const isCorrect = validAnswers.some(ans => ans === userGuess);
+
+      const feedbackEl = document.getElementById("goal-feedback");
+      if (isCorrect) {
+        const earned = Math.max(4, 10 - revealedGoalHintsCount * 2);
+        goalScore += earned;
+        document.getElementById("goal-score").textContent = goalScore;
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-success">✅ Helal! Golü atan: ${item.answer} (+${earned} Puan)</div>`;
+        setTimeout(() => {
+          currentGoalIdx++;
+          loadGoalRound();
+        }, 1450);
+      } else {
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">❌ Yanlış isim! İpucu alabilir veya tekrar deneyebilirsin.</div>`;
+      }
+    }
+
+    function skipGoalMatch() {
+      const item = goalRoundList[currentGoalIdx];
+      if (!item) return;
+      document.getElementById("goal-feedback").innerHTML =
+        `<div class="feedback-banner feedback-error">⏭️ Pas geçildi! Doğru cevap: <strong>${item.answer}</strong></div>`;
+      setTimeout(() => {
+        currentGoalIdx++;
+        loadGoalRound();
+      }, 1500);
+    }
+
+    document.getElementById("goal-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkGoalGuess();
+    });
+
+    // ==========================================
+    // 5. OYUN 3: UWUFUFU TURNUVASI
     // ==========================================
     function createCapAvatarSVG(initials, bgHex) {
       const svg = `
@@ -1265,7 +1563,7 @@
     }
 
     // ==========================================
-    // 5. OYUN 3: SÜPER FUTBOL QUİZİ
+    // 6. OYUN 4: SÜPER FUTBOL QUİZİ
     // ==========================================
     const quizQuestions = [
       {
