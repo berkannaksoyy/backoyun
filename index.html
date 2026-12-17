@@ -574,11 +574,13 @@
     .quiz-opt-btn.correct {
       background: rgba(16, 185, 129, 0.35);
       border-color: var(--success);
+      color: #ECFDF5;
     }
 
     .quiz-opt-btn.wrong {
       background: rgba(239, 68, 68, 0.35);
       border-color: var(--danger);
+      color: #FEF2F2;
     }
 
     /* OYUN 4: GOLÜ TAHMİN ET */
@@ -799,7 +801,7 @@
           <div>
             <span class="game-icon">🧠</span>
             <h3>Süper Futbol Quizi</h3>
-            <p>Süper Lig tarihi, derbiler ve dünya futbolu hakkında 10 soruluk hızlı bilgi testi.</p>
+            <p>Kullanıcı adınla gir, 10 soruyu ipuçsuz yanıtla ve liderlik tablosunda zirveye çık.</p>
           </div>
           <button class="btn-primary">Quize Gir</button>
         </div>
@@ -942,12 +944,56 @@
       <div class="panel-header">
         <div>
           <h2>🧠 Süper Futbol Quizi</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Doğru şıkkı seçerek en yüksek puanı topla.</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">10 soru • Her soru 10 puan • İpucu yok.</p>
         </div>
-        <div class="score-pill">Soru: <span id="quiz-progress">1/10</span> | Puan: <span id="quiz-score">0</span></div>
+        <div class="score-pill">Soru: <span id="quiz-progress">0/10</span> | Puan: <span id="quiz-score">0</span></div>
       </div>
 
-      <div id="quiz-body"></div>
+      <!-- Adım 1: Kullanıcı Adı Girişi -->
+      <div id="quiz-username-step" class="closest-box">
+        <div class="match-meta">
+          <span>KULLANICI GİRİŞİ</span>
+          <span>10 SORU • 100 PUAN</span>
+        </div>
+        <div class="closest-question-title">Başlamadan önce sıralamada görünecek kullanıcı adını yaz:</div>
+        <div class="guess-controls">
+          <input type="text" id="quiz-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
+          <button class="btn-primary" onclick="startQuizGame()">Quize Başla</button>
+        </div>
+        <div id="quiz-username-error" class="error-msg"></div>
+      </div>
+
+      <!-- Adım 2: Soru Ekranı -->
+      <div id="quiz-body" class="hidden"></div>
+
+      <!-- Adım 3: Bitiş Özeti -->
+      <div id="quiz-finished-step" class="closest-box hidden" style="text-align:center;">
+        <div style="font-size:3.5rem; margin-bottom:10px;">🎯</div>
+        <h3 style="font-size:1.8rem; color:var(--gold-light); margin-bottom:8px;">Quiz Tamamlandı!</h3>
+        <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:18px;" id="quiz-user-summary"></p>
+        <button class="btn-primary" onclick="resetQuizForNewPlayer()">Başka Oyuncu Gir</button>
+      </div>
+
+      <!-- Quiz Liderlik Sıralaması -->
+      <div class="leaderboard-card">
+        <div class="leaderboard-title">
+          <span>🏆 Quiz Liderlik Sıralaması</span>
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="quiz-storage-badge">Yüksek Puan Zirvede</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kullanıcı Adı</th>
+                <th>Puan</th>
+                <th>Doğru Sayısı</th>
+              </tr>
+            </thead>
+            <tbody id="quiz-leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -964,7 +1010,8 @@
     const CLOUD_CONFIG = {
       url: "https://uwavcqrppkzcdrxdspqs.supabase.co",
       anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3YXZjcXJwcGt6Y2RyeGRzcHFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NjE3NjAsImV4cCI6MjExMzAzNzc2MH0.YLzGr4KnkNpQ5idZjlw0b_8ElNZADTlkXm_3XnrFeyE",
-      table: "closest_leaderboard"
+      table: "closest_leaderboard",
+      quizTable: "quiz_leaderboard"
     };
 
     function isCloudEnabled() {
@@ -1491,50 +1538,17 @@
     // 5. OYUN 3: YAKLAŞAN KAZANIR
     // ==========================================
     const closestQuestions = [
-      {
-        q: "Real Madrid Şampiyonlar Ligi'ni kaç kez kazanmıştır?",
-        answer: 15
-      },
-      {
-        q: "Paris Saint-Germain'in kuruluş yılı kaçtır?",
-        answer: 1970
-      },
-      {
-        q: "Barcelona'nın kaç La Liga şampiyonluğu vardır?",
-        answer: 29
-      },
-      {
-        q: "Fenerbahçe Süper Lig tarihinde toplam kaç puan toplamıştır?",
-        answer: 4539
-      },
-      {
-        q: "Beşiktaş namağlup lider çıktığı UCL grubunda kaç gol atmıştır?",
-        answer: 11
-      },
-      {
-        q: "Liverpool'un Premier Lig'de en uzun şampiyon olamama serisi kaç yıldır?",
-        answer: 28
-      },
-      {
-        q: "Arsenal namağlup şampiyon olduğunda kaç beraberlik almıştır?",
-        answer: 12
-      },
-      {
-        q: "Mohamed Salah'ın Premier Lig'de toplam kaç golü vardır?",
-        answer: 193
-      },
-      {
-        q: "Okan Buruk Inter'de kaç maç oynamıştır?",
-        answer: 42
-      },
-      {
-        q: "Emre Belözoğlu Newcastle'da kaç gol atmıştır?",
-        answer: 6
-      },
-      {
-        q: "Vincenzo Italiano Konferans Ligi'nde Fiorentina ile iki kez ikinci olurken takımı bu iki turnuvada toplam kaç gol atmıştır?",
-        answer: 66
-      }
+      { q: "Real Madrid Şampiyonlar Ligi'ni kaç kez kazanmıştır?", answer: 15 },
+      { q: "Paris Saint-Germain'in kuruluş yılı kaçtır?", answer: 1970 },
+      { q: "Barcelona'nın kaç La Liga şampiyonluğu vardır?", answer: 29 },
+      { q: "Fenerbahçe Süper Lig tarihinde toplam kaç puan toplamıştır?", answer: 4539 },
+      { q: "Beşiktaş namağlup lider çıktığı UCL grubunda kaç gol atmıştır?", answer: 11 },
+      { q: "Liverpool'un Premier Lig'de en uzun şampiyon olamama serisi kaç yıldır?", answer: 28 },
+      { q: "Arsenal namağlup şampiyon olduğunda kaç beraberlik almıştır?", answer: 12 },
+      { q: "Mohamed Salah'ın Premier Lig'de toplam kaç golü vardır?", answer: 193 },
+      { q: "Okan Buruk Inter'de kaç maç oynamıştır?", answer: 42 },
+      { q: "Emre Belözoğlu Newcastle'da kaç gol atmıştır?", answer: 6 },
+      { q: "Vincenzo Italiano Konferans Ligi'nde Fiorentina ile iki kez ikinci olurken takımı bu iki turnuvada toplam kaç gol atmıştır?", answer: 66 }
     ];
 
     const CLOSEST_STORAGE_KEY = "backoyun_closest_leaderboard_v2";
@@ -1605,15 +1619,16 @@
 
       if (!isCloudEnabled()) return;
 
+      const summaryEl = document.getElementById("closest-user-summary");
       try {
         const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.table}`;
-        await fetch(endpoint, {
+        const res = await fetch(endpoint, {
           method: "POST",
           headers: {
             "apikey": CLOUD_CONFIG.anonKey,
             "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`,
             "Content-Type": "application/json",
-            "Prefer": "return=minimal"
+            "Prefer": "return=representation"
           },
           body: JSON.stringify({
             username: entry.username,
@@ -1621,9 +1636,19 @@
             exact_hits: entry.exactHits
           })
         });
+        const responseText = await res.text();
+        if (!res.ok) {
+          if (summaryEl) {
+            summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
+          }
+          return;
+        }
         await fetchClosestLeaderboard();
+        renderClosestLeaderboard();
       } catch (e) {
-        // Yerel önbellek korunur
+        if (summaryEl) {
+          summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
+        }
       }
     }
 
@@ -1756,7 +1781,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
-              Henüz tahmin girilmedi. İlk kullanıcı adını yazıp zirveye yerleş!
+              Henüz hiçbir kullanıcı giriş yapmadı. İlk kullanıcı adını yazıp zirveye yerleş!
             </td>
           </tr>
         `;
@@ -1816,54 +1841,14 @@
       kasket: {
         title: "Kasket Takan Ünlüler",
         items: [
-          {
-            name: "Mehmet Zeki",
-            image: "zeki.jpg",
-            fallback: createCapAvatarSVG("MZ", "#9E1B32"),
-            desc: "Siyah-beyaz karizma, kasketin gerçek sahibi"
-          },
-          {
-            name: "Çağatay Ulusoy",
-            image: "cagatay.jpg",
-            fallback: createCapAvatarSVG("ÇU", "#B45309"),
-            desc: "Kasketle bambaşka bir havaya bürünen jön"
-          },
-          {
-            name: "Abdullah Avcı",
-            image: "abdullah.jpg",
-            fallback: createCapAvatarSVG("AA", "#7F1D1D"),
-            desc: "Trabzonspor şampiyonluğu ve efsane kasketi"
-          },
-          {
-            name: "Hikmet Karaman",
-            image: "hikmet.jpg",
-            fallback: createCapAvatarSVG("HK", "#9A3412"),
-            desc: "Süper Lig kenar çizgisinin klasik kasketli hocası"
-          },
-          {
-            name: "Kıvanç Tatlıtuğ",
-            image: "kivanc.jpg",
-            fallback: createCapAvatarSVG("KT", "#881337"),
-            desc: "Kuzey Tekinoğlu'ndan beri kasket yakışanı"
-          },
-          {
-            name: "Thomas Shelby",
-            image: "shelby.jpg",
-            fallback: createCapAvatarSVG("TS", "#3F3F46"),
-            desc: "By order of the Peaky Blinders!"
-          },
-          {
-            name: "Robert De Niro",
-            image: "deniro.jpg",
-            fallback: createCapAvatarSVG("RD", "#78350F"),
-            desc: "Sinema tarihinin en ikonik kasketli efsanesi"
-          },
-          {
-            name: "Aras Bulut İynemli",
-            image: "aras.jpg",
-            fallback: createCapAvatarSVG("AB", "#9F1239"),
-            desc: "Yamaç Koçovalı tarzıyla kasket ustası"
-          }
+          { name: "Mehmet Zeki", image: "zeki.jpg", fallback: createCapAvatarSVG("MZ", "#9E1B32"), desc: "Siyah-beyaz karizma, kasketin gerçek sahibi" },
+          { name: "Çağatay Ulusoy", image: "cagatay.jpg", fallback: createCapAvatarSVG("ÇU", "#B45309"), desc: "Kasketle bambaşka bir havaya bürünen jön" },
+          { name: "Abdullah Avcı", image: "abdullah.jpg", fallback: createCapAvatarSVG("AA", "#7F1D1D"), desc: "Trabzonspor şampiyonluğu ve efsane kasketi" },
+          { name: "Hikmet Karaman", image: "hikmet.jpg", fallback: createCapAvatarSVG("HK", "#9A3412"), desc: "Süper Lig kenar çizgisinin klasik kasketli hocası" },
+          { name: "Kıvanç Tatlıtuğ", image: "kivanc.jpg", fallback: createCapAvatarSVG("KT", "#881337"), desc: "Kuzey Tekinoğlu'ndan beri kasket yakışanı" },
+          { name: "Thomas Shelby", image: "shelby.jpg", fallback: createCapAvatarSVG("TS", "#3F3F46"), desc: "By order of the Peaky Blinders!" },
+          { name: "Robert De Niro", image: "deniro.jpg", fallback: createCapAvatarSVG("RD", "#78350F"), desc: "Sinema tarihinin en ikonik kasketli efsanesi" },
+          { name: "Aras Bulut İynemli", image: "aras.jpg", fallback: createCapAvatarSVG("AB", "#9F1239"), desc: "Yamaç Koçovalı tarzıyla kasket ustası" }
         ]
       },
       superlig: {
@@ -1995,67 +1980,201 @@
     }
 
     // ==========================================
-    // 7. OYUN 5: SÜPER FUTBOL QUİZİ
+    // 7. OYUN 5: SÜPER FUTBOL QUİZİ (LİDERLİKLİ)
     // ==========================================
     const quizQuestions = [
       {
-        q: "2000 yılında UEFA Kupası'nı kazanan ilk Türk takımı hangisidir?",
-        options: ["Fenerbahçe", "Galatasaray", "Beşiktaş", "Trabzonspor"],
-        answer: 1
-      },
-      {
-        q: "Süper Lig tarihinde bir sezonda en çok gol atan futbolcu rekoru kime aittir? (39 Gol)",
-        options: ["Hakan Şükür", "Alex de Souza", "Tanju Çolak", "Metin Oktay"],
+        q: "Galatasaray formasıyla 2012-2013 sezonunda 11 sarı kart görüp takımın en çok sarı kart gören oyuncusu kimdir?",
+        options: ["Felipe Melo", "Dany Nounkeu", "Selçuk İnan", "Engin Baytar"],
         answer: 2
       },
       {
-        q: "Beşiktaş'ın 2017-2018 sezonunda Şampiyonlar Ligi grubundan namağlup lider çıktığı grubun rakiplerinden biri değildir?",
-        options: ["Porto", "RB Leipzig", "Monaco", "Benfica"],
-        answer: 3
+        q: "2010'da Barcelona'nın 5-0 galibiyetiyle sonuçlanan El Clasico'da Messi'nin maç istatistikleri nedir?",
+        options: ["1 gol", "1 gol 2 asist", "2 asist", "1 gol 1 asist"],
+        answer: 2
       },
       {
-        q: "Fenerbahçe tarihinde bir sezonda en çok puan toplayan (99 puan) teknik direktör kimdir?",
-        options: ["İsmail Kartal", "Jorge Jesus", "Ersun Yanal", "Zico"],
+        q: "2010 Şampiyonlar Ligi şampiyonu Inter'de aşağıdakilerden hangisi daha fazla maçta forma giymiştir?",
+        options: ["Javier Zanetti", "Maicon", "Diego Milito", "Lucio"],
         answer: 0
       },
       {
-        q: "2022 Dünya Kupası finalinde Arjantin ile Fransa arasındaki maçın normal süresi ve uzatmaları kaç kaç bitmiştir?",
-        options: ["2-2", "3-3", "4-4", "1-1"],
+        q: "Jose Mourinho'nun \"Manchester United'la yaşadığım ikincilik kariyerimin en büyük başarısı\" sözlerini söylediği 2017-2018 sezonunda takımda en çok gol atan oyuncu kimdir?",
+        options: ["Anthony Martial", "Marcus Rashford", "Romelu Lukaku", "Wayne Rooney"],
+        answer: 2
+      },
+      {
+        q: "2020 Şampiyonlar Ligi finalinde Bayern Münih PSG karşısında 1-0 kazandığında golü atan oyuncu kimdir?",
+        options: ["Choupo-Moting", "Kingsley Coman", "Robert Lewandowski", "Gnabry"],
         answer: 1
       },
       {
-        q: "Şampiyonlar Ligi tarihinde en çok gol atan futbolcu kimdir?",
-        options: ["Lionel Messi", "Robert Lewandowski", "Cristiano Ronaldo", "Karim Benzema"],
-        answer: 2
+        q: "2023 Türkiye Kupası Finalinde Fenerbahçe Başakşehir'i 2-0 yenip kupayı kazandığında ikinci golü kim atmıştır?",
+        options: ["Michy Batshuayi", "Arda Güler", "Enner Valencia", "Serdar Dursun"],
+        answer: 0
       },
       {
-        q: "2002 Dünya Kupası'nda Türkiye Milli Takımı hangi ülkeyi yenerek dünya üçüncüsü olmuştur?",
-        options: ["Japonya", "Senegal", "Güney Kore", "İngiltere"],
-        answer: 2
+        q: "Beşiktaş'ın Galatasaray'a karşı 5-0 kazandığı Süper Kupa finalinde 1. golün asistini kim yapmıştır?",
+        options: ["J. Svensson", "Rafa Silva", "Semih Kılıçsoy", "Immobile"],
+        answer: 0
       },
       {
-        q: "Galatasaray'ın Kadıköy'deki 20 yıllık galibiyet hasretine 2020'de son verdiği maç kaç kaç bitmiştir?",
-        options: ["1-2", "1-3", "0-2", "2-3"],
+        q: "Borussia Dortmund'un son şampiyonluğu olan 2011-2012 şampiyonluğunda takımın Lewandowski'den sonra en skorer oyuncusu kimdir?",
+        options: ["Mario Götze", "Shinji Kagawa", "Ivan Perisic", "Kevin Großkreutz"],
         answer: 1
       },
       {
-        q: "Trabzonspor 2021-2022 sezonunda kaç yıl aradan sonra Süper Lig şampiyonu olmuştur?",
-        options: ["28", "34", "38", "42"],
-        answer: 2
+        q: "2015 Şampiyonlar Ligi finalinde Juventus Barcelona'ya 3-1 kaybettiğinde tek golünü kim atmıştır?",
+        options: ["Kingsley Coman", "Carlos Tevez", "Arturo Vidal", "Alvaro Morata"],
+        answer: 3
       },
       {
-        q: "Futbol tarihinde 'El Clasico' hangi iki takım arasında oynanır?",
-        options: ["Milan - Inter", "Boca Juniors - River Plate", "Real Madrid - Barcelona", "Liverpool - Manchester United"],
+        q: "Gaziosmanpaşa temsilcilerinden Albayrakspor mücadelesine hangi ligde devam etmektedir?",
+        options: ["Süper Amatör Lig", "Bölgesel Amatör Lig", "1. Amatör Lig", "2. Amatör Lig"],
         answer: 2
       }
     ];
 
+    const QUIZ_STORAGE_KEY = "backoyun_quiz_leaderboard_v1";
+    let quizActiveUsername = "";
     let quizIdx = 0;
     let quizScore = 0;
+    let quizCorrectCount = 0;
+    let quizLeaderboardCache = [];
 
-    function initQuizGame() {
+    function sortQuizEntries(list) {
+      return [...list].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.correctCount !== a.correctCount) return b.correctCount - a.correctCount;
+        return b.timestamp - a.timestamp;
+      });
+    }
+
+    function readLocalQuizLeaderboard() {
+      try {
+        const raw = localStorage.getItem(QUIZ_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocalQuizLeaderboard(list) {
+      localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    async function fetchQuizLeaderboard() {
+      const localList = readLocalQuizLeaderboard();
+      if (!isCloudEnabled()) {
+        quizLeaderboardCache = sortQuizEntries(localList);
+        return quizLeaderboardCache;
+      }
+
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.quizTable}?select=*&order=score.desc,correct_count.desc,created_at.desc`;
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("Quiz read failed");
+        const rows = await res.json();
+        const normalized = rows.map(r => ({
+          id: r.id,
+          username: r.username,
+          score: Number(r.score),
+          correctCount: Number(r.correct_count),
+          timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+        }));
+        quizLeaderboardCache = sortQuizEntries(normalized);
+        writeLocalQuizLeaderboard(quizLeaderboardCache);
+        return quizLeaderboardCache;
+      } catch (e) {
+        quizLeaderboardCache = sortQuizEntries(localList);
+        return quizLeaderboardCache;
+      }
+    }
+
+    async function persistQuizEntry(entry) {
+      const updatedLocal = sortQuizEntries([...readLocalQuizLeaderboard(), entry]);
+      writeLocalQuizLeaderboard(updatedLocal);
+      quizLeaderboardCache = updatedLocal;
+
+      if (!isCloudEnabled()) return;
+
+      const summaryEl = document.getElementById("quiz-user-summary");
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.quizTable}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            username: entry.username,
+            score: entry.score,
+            correct_count: entry.correctCount
+          })
+        });
+        const responseText = await res.text();
+        if (!res.ok) {
+          if (summaryEl) {
+            summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
+          }
+          return;
+        }
+        await fetchQuizLeaderboard();
+        renderQuizLeaderboard();
+      } catch (e) {
+        if (summaryEl) {
+          summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
+        }
+      }
+    }
+
+    async function initQuizGame() {
+      const badge = document.getElementById("quiz-storage-badge");
+      badge.textContent = isCloudEnabled()
+        ? "Ortak Veritabanı Aktif (Herkes Görür)"
+        : "Yerel Mod (Ortak Liste İçin CLOUD_CONFIG Gir)";
+
+      await fetchQuizLeaderboard();
+      renderQuizLeaderboard();
+
+      if (!quizActiveUsername && quizIdx === 0) {
+        document.getElementById("quiz-username-step").classList.remove("hidden");
+        document.getElementById("quiz-body").classList.add("hidden");
+        document.getElementById("quiz-finished-step").classList.add("hidden");
+        document.getElementById("quiz-progress").textContent = `0/${quizQuestions.length}`;
+        document.getElementById("quiz-score").textContent = "0";
+      }
+    }
+
+    function startQuizGame() {
+      const input = document.getElementById("quiz-username-input");
+      const errEl = document.getElementById("quiz-username-error");
+      const username = input.value.trim();
+
+      if (!username) {
+        errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
+        return;
+      }
+
+      errEl.textContent = "";
+      quizActiveUsername = username;
       quizIdx = 0;
       quizScore = 0;
+      quizCorrectCount = 0;
+
+      document.getElementById("quiz-username-step").classList.add("hidden");
+      document.getElementById("quiz-finished-step").classList.add("hidden");
+      document.getElementById("quiz-body").classList.remove("hidden");
+
       renderQuizQuestion();
     }
 
@@ -2064,17 +2183,7 @@
       document.getElementById("quiz-score").textContent = quizScore;
 
       if (quizIdx >= quizQuestions.length) {
-        document.getElementById("quiz-progress").textContent = "Bitti";
-        body.innerHTML = `
-          <div class="champion-box">
-            <div style="font-size:4rem; margin-bottom:10px;">🎯</div>
-            <h2 style="font-size:1.9rem; margin-bottom:8px;">Quiz Tamamlandı!</h2>
-            <p style="color:var(--text-muted); font-size:1.1rem; margin-bottom:22px;">
-              10 soruda toplam <strong>${quizScore} Puan</strong> topladın!
-            </p>
-            <button class="btn-primary" onclick="initQuizGame()">Tekrar Çöz</button>
-          </div>
-        `;
+        finalizeQuizPlayer();
         return;
       }
 
@@ -2082,6 +2191,10 @@
       document.getElementById("quiz-progress").textContent = `${quizIdx + 1}/${quizQuestions.length}`;
 
       body.innerHTML = `
+        <div class="match-meta" style="margin-bottom:10px;">
+          <span>OYUNCU: <strong>${quizActiveUsername}</strong></span>
+          <span>10 PUANLIK SORU</span>
+        </div>
         <div class="quiz-question">${quizIdx + 1}. ${item.q}</div>
         <div class="quiz-options">
           ${item.options.map((opt, idx) => `
@@ -2099,6 +2212,7 @@
       if (selectedIdx === item.answer) {
         btnEl.classList.add("correct");
         quizScore += 10;
+        quizCorrectCount++;
         document.getElementById("quiz-score").textContent = quizScore;
       } else {
         btnEl.classList.add("wrong");
@@ -2110,6 +2224,74 @@
         renderQuizQuestion();
       }, 1150);
     }
+
+    async function finalizeQuizPlayer() {
+      const entry = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        username: quizActiveUsername,
+        score: quizScore,
+        correctCount: quizCorrectCount,
+        timestamp: Date.now()
+      };
+
+      await persistQuizEntry(entry);
+      renderQuizLeaderboard();
+
+      document.getElementById("quiz-body").classList.add("hidden");
+      document.getElementById("quiz-finished-step").classList.remove("hidden");
+      document.getElementById("quiz-progress").textContent = "Bitti";
+      document.getElementById("quiz-user-summary").innerHTML =
+        `<strong>${quizActiveUsername}</strong> için 10 soru tamamlandı. Puanın: <strong>${quizScore}</strong> (Doğru: <strong>${quizCorrectCount} / ${quizQuestions.length}</strong>).`;
+    }
+
+    function resetQuizForNewPlayer() {
+      quizActiveUsername = "";
+      quizIdx = 0;
+      quizScore = 0;
+      quizCorrectCount = 0;
+      document.getElementById("quiz-username-input").value = "";
+      document.getElementById("quiz-finished-step").classList.add("hidden");
+      document.getElementById("quiz-body").classList.add("hidden");
+      document.getElementById("quiz-username-step").classList.remove("hidden");
+      document.getElementById("quiz-progress").textContent = `0/${quizQuestions.length}`;
+      document.getElementById("quiz-score").textContent = "0";
+      document.getElementById("quiz-username-input").focus();
+    }
+
+    function renderQuizLeaderboard() {
+      const tbody = document.getElementById("quiz-leaderboard-body");
+      const board = quizLeaderboardCache.length > 0 ? quizLeaderboardCache : sortQuizEntries(readLocalQuizLeaderboard());
+
+      if (board.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+              Henüz hiçbir kullanıcı giriş yapmadı. İlk kullanıcı adını yazıp zirveye yerleş!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = board.map((entry, idx) => {
+        const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+        return `
+          <tr class="${idx === 0 ? 'rank-1' : ''}">
+            <td>${medal}</td>
+            <td>${entry.username}</td>
+            <td>${entry.score}</td>
+            <td>${entry.correctCount} / ${quizQuestions.length}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("quiz-username-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startQuizGame();
+      }
+    });
   </script>
 </body>
 </html>
