@@ -714,29 +714,28 @@
     .overlay-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       padding: 0;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 900;
       line-height: 1;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      background: #111111;
-      color: #f5f5f5;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 15, 15, 0.94);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
       cursor: pointer;
       white-space: nowrap;
       z-index: 3;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .overlay-pin:hover:not(:disabled) {
-      transform: translate(-50%, -50%) scale(1.08);
-      background: #242424;
+      background: #262626;
       border-color: #ffffff;
     }
 
@@ -744,13 +743,12 @@
       background: #000000;
       color: #ffffff;
       border-color: #ffffff;
-      outline: 2px solid rgba(255, 255, 255, 0.6);
-      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 0 0 1.5px #ffffff, 0 4px 12px rgba(0, 0, 0, 0.8);
     }
 
     .overlay-pin.solved {
       width: auto;
-      min-width: 28px;
+      min-width: 24px;
       padding: 0 7px;
       font-size: 0.72rem;
       background: rgba(16, 185, 129, 0.95);
@@ -761,7 +759,7 @@
 
     .overlay-pin.missed {
       width: auto;
-      min-width: 28px;
+      min-width: 24px;
       padding: 0 7px;
       font-size: 0.72rem;
       background: rgba(24, 24, 27, 0.96);
@@ -2394,9 +2392,9 @@
         subtitle: "MS (İY 0-0) • Beşiktaş Kadrosu",
         image: "assets/gs-bjk.jpg",
         slots: [
-          { id: "bjk_cb", role: "Stoper", top: 47, left: 60, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
-          { id: "bjk_lb", role: "Sol Bek", top: 55, left: 82, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
-          { id: "bjk_st", role: "Forvet", top: 90, left: 45, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
+          { id: "bjk_cb", role: "Stoper", top: 43, left: 58, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
+          { id: "bjk_lb", role: "Sol Bek", top: 52, left: 77, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
+          { id: "bjk_st", role: "Forvet", top: 88, left: 48, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
         ]
       },
       {
@@ -2405,10 +2403,10 @@
         subtitle: "MS (İY 0-6) • Galatasaray Kadrosu",
         image: "assets/karabuk-gs.jpg",
         slots: [
-          { id: "gs_rcb", role: "Sağ Stoper", top: 47, left: 38, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
-          { id: "gs_lcb", role: "Sol Stoper", top: 47, left: 60, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
-          { id: "gs_lb", role: "Sol Bek", top: 55, left: 82, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
-          { id: "gs_cm", role: "Orta Saha", top: 69, left: 53, answer: "Donk", aliases: ["donk", "ryan donk"] }
+          { id: "gs_rcb", role: "Sağ Stoper", top: 46, left: 40, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
+          { id: "gs_lcb", role: "Sol Stoper", top: 46, left: 58, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
+          { id: "gs_lb", role: "Sol Bek", top: 55, left: 76, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
+          { id: "gs_cm", role: "Orta Saha", top: 71, left: 50, answer: "Donk", aliases: ["donk", "ryan donk"] }
         ]
       },
       {
@@ -2417,9 +2415,9 @@
         subtitle: "MS (İY 2-1) • Fenerbahçe Kadrosu",
         image: "assets/bjk-fb.jpg",
         slots: [
-          { id: "fb_rb", role: "Sağ Bek", top: 55, left: 26, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
-          { id: "fb_cm", role: "Orta Saha", top: 69, left: 45, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
-          { id: "fb_rw", role: "Sağ Kanat", top: 90, left: 26, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
+          { id: "fb_rb", role: "Sağ Bek", top: 52, left: 19, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
+          { id: "fb_cm", role: "Orta Saha", top: 66, left: 33, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
+          { id: "fb_rw", role: "Sağ Kanat", top: 86, left: 22, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
         ]
       }
     ];
