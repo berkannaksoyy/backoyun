@@ -686,8 +686,8 @@
       margin: 18px auto;
       border-radius: 16px;
       overflow: hidden;
-      border: 2px solid rgba(253, 224, 71, 0.35);
-      background: #1b4d2b;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: #141414;
       box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
     }
 
@@ -714,45 +714,59 @@
     .overlay-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
       font-weight: 900;
-      letter-spacing: 0.3px;
-      border: 2px solid var(--gold-light);
-      background: rgba(158, 27, 50, 0.95);
-      color: var(--gold-light);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      line-height: 1;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: #111111;
+      color: #f5f5f5;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
       cursor: pointer;
       white-space: nowrap;
       z-index: 3;
-      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .overlay-pin:hover:not(:disabled) {
       transform: translate(-50%, -50%) scale(1.08);
-      background: var(--amber-orange);
-      color: #1F050B;
+      background: #242424;
+      border-color: #ffffff;
     }
 
     .overlay-pin.selected {
-      outline: 3px solid #FFFBEB;
-      background: var(--amber-orange);
-      color: #1F050B;
-      transform: translate(-50%, -50%) scale(1.1);
+      background: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+      outline: 2px solid rgba(255, 255, 255, 0.6);
+      transform: translate(-50%, -50%) scale(1.08);
     }
 
     .overlay-pin.solved {
-      background: rgba(5, 150, 105, 0.96);
-      border-color: #A7F3D0;
-      color: #ECFDF5;
+      width: auto;
+      min-width: 28px;
+      padding: 0 7px;
+      font-size: 0.72rem;
+      background: rgba(16, 185, 129, 0.95);
+      border-color: #a7f3d0;
+      color: #ecfdf5;
       cursor: default;
     }
 
     .overlay-pin.missed {
-      background: rgba(153, 27, 27, 0.96);
-      border-color: #FECACA;
-      color: #FEF2F2;
+      width: auto;
+      min-width: 28px;
+      padding: 0 7px;
+      font-size: 0.72rem;
+      background: rgba(24, 24, 27, 0.96);
+      border-color: #ef4444;
+      color: #fecaca;
       cursor: default;
     }
 
@@ -762,7 +776,8 @@
 
     .guess-dock {
       padding: 18px 20px;
-      background: rgba(24, 6, 12, 0.86);
+      background: rgba(16, 16, 18, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -770,7 +785,7 @@
 
     .guess-dock-status {
       font-size: 0.95rem;
-      color: var(--gold-light);
+      color: #e5e5e5;
       font-weight: 700;
     }
 
@@ -905,7 +920,7 @@
           <div>
             <span class="game-icon">🧩</span>
             <h3>EKSİKİM ?</h3>
-            <p>3 ayrı maç görselindeki soru işaretli (?) pinlere tıkla, isim yaz ve her doğru için +10 puan kazan. Kadro başı 3 yanlış hakkı!</p>
+            <p>3 ayrı maç görselindeki ? kutularına tıkla, isim yaz ve her doğru için +10 puan kazan. Kadro başı 3 yanlış hakkı!</p>
           </div>
           <button class="btn-primary">Kadroya Gir</button>
         </div>
@@ -1102,7 +1117,7 @@
       <div class="panel-header">
         <div>
           <h2>🧩 EKSİKİM ?</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Görseldeki soru işaretli (?) pinlere tıkla, isim yaz • Her doğru +10 puan • Kadro başı 3 yanlış hakkı</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Görseldeki ? kutularına tıkla, isim yaz • Her doğru +10 puan • Kadro başı 3 yanlış hakkı</p>
         </div>
         <div class="score-pill">
           Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1</span>/3 | Yanlış Hakkı: <span id="eksikim-wrongs">3</span>/3
@@ -1139,8 +1154,8 @@
             <div id="eksikim-pins-layer"></div>
           </div>
 
-          <div class="guess-dock">
-            <div class="guess-dock-status" id="eksikim-slot-status">Görseldeki soru işaretli (?) pinlerden birine tıkla.</div>
+          <div class="guess-dock" id="eksikim-guess-dock">
+            <div class="guess-dock-status" id="eksikim-slot-status">Görseldeki ? kutularından birine tıkla.</div>
             <div class="guess-controls">
               <input type="text" id="eksikim-guess-input" placeholder="Seçili oyuncunun adını yaz..." autocomplete="off" disabled />
               <button class="btn-primary" id="eksikim-guess-btn" onclick="submitEksikimGuess()" disabled>Tahmin Et</button>
@@ -2379,9 +2394,9 @@
         subtitle: "MS (İY 0-0) • Beşiktaş Kadrosu",
         image: "assets/gs-bjk.jpg",
         slots: [
-          { id: "bjk_cb", role: "Stoper", top: 34, left: 62, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
-          { id: "bjk_lb", role: "Sol Bek", top: 41, left: 82, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
-          { id: "bjk_st", role: "Forvet", top: 82, left: 50, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
+          { id: "bjk_cb", role: "Stoper", top: 47, left: 60, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
+          { id: "bjk_lb", role: "Sol Bek", top: 55, left: 82, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
+          { id: "bjk_st", role: "Forvet", top: 90, left: 45, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
         ]
       },
       {
@@ -2390,10 +2405,10 @@
         subtitle: "MS (İY 0-6) • Galatasaray Kadrosu",
         image: "assets/karabuk-gs.jpg",
         slots: [
-          { id: "gs_rcb", role: "Sağ Stoper", top: 35, left: 36, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
-          { id: "gs_lcb", role: "Sol Stoper", top: 35, left: 64, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
-          { id: "gs_lb", role: "Sol Bek", top: 42, left: 84, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
-          { id: "gs_cm", role: "Orta Saha", top: 58, left: 50, answer: "Donk", aliases: ["donk", "ryan donk"] }
+          { id: "gs_rcb", role: "Sağ Stoper", top: 47, left: 38, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
+          { id: "gs_lcb", role: "Sol Stoper", top: 47, left: 60, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
+          { id: "gs_lb", role: "Sol Bek", top: 55, left: 82, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
+          { id: "gs_cm", role: "Orta Saha", top: 69, left: 53, answer: "Donk", aliases: ["donk", "ryan donk"] }
         ]
       },
       {
@@ -2402,9 +2417,9 @@
         subtitle: "MS (İY 2-1) • Fenerbahçe Kadrosu",
         image: "assets/bjk-fb.jpg",
         slots: [
-          { id: "fb_rb", role: "Sağ Bek", top: 42, left: 18, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
-          { id: "fb_cm", role: "Orta Saha", top: 58, left: 31, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
-          { id: "fb_rw", role: "Sağ Kanat", top: 76, left: 22, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
+          { id: "fb_rb", role: "Sağ Bek", top: 55, left: 26, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
+          { id: "fb_cm", role: "Orta Saha", top: 69, left: 45, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
+          { id: "fb_rw", role: "Sağ Kanat", top: 90, left: 26, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
         ]
       }
     ];
@@ -2585,6 +2600,7 @@
       guessInput.disabled = false;
       guessInput.focus();
       document.getElementById("eksikim-guess-btn").disabled = false;
+      document.getElementById("eksikim-guess-dock").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function renderEksikimBoard() {
@@ -2629,16 +2645,16 @@
         const isSelected = eksikimSelectedSlotId === slot.id && !isCurrentLocked;
 
         let cls = "overlay-pin";
-        let label = `? ${slot.role}`;
+        let label = "?";
         let disabledAttr = "";
 
         if (isSolved) {
           cls += " solved";
-          label = `✓ ${slot.answer}`;
+          label = slot.answer;
           disabledAttr = "disabled";
         } else if (isMissed) {
           cls += " missed";
-          label = `✕ ${slot.answer}`;
+          label = slot.answer;
           disabledAttr = "disabled";
         } else if (isCurrentLocked) {
           disabledAttr = "disabled";
@@ -2653,7 +2669,7 @@
             style="top:${slot.top}%; left:${slot.left}%;"
             ${disabledAttr}
             onclick="selectEksikimSlot('${slot.id}')"
-            title="${slot.role}"
+            title="Tahmin etmek için tıkla"
           >${label}</button>
         `;
       }).join("");
@@ -2675,7 +2691,7 @@
         btnEl.disabled = true;
         nextBtn.disabled = false;
       } else if (selectedSlot) {
-        statusEl.textContent = `Seçili bölge: ${selectedSlot.role} (?) — İsim yazıp tahmin et.`;
+        statusEl.textContent = "Seçili kutu: ? — Oyuncu adını yaz ve tahmin et.";
         inputEl.disabled = false;
         btnEl.disabled = false;
         nextBtn.disabled = false;
@@ -2717,11 +2733,17 @@
         feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">❌ Yanlış tahmin! Kalan yanlış hakkı: <strong>${eksikimWrongsLeft}</strong></div>`;
 
         if (eksikimWrongsLeft <= 0) {
+          const revealedAnswers = [];
           match.slots.forEach(p => {
-            if (!eksikimSolvedIds.has(p.id)) eksikimMissedIds.add(p.id);
+            if (!eksikimSolvedIds.has(p.id)) {
+              eksikimMissedIds.add(p.id);
+              revealedAnswers.push(p.answer);
+            }
           });
           eksikimLockedMatches.add(eksikimMatchIdx);
-          feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⛔ 3 yanlış hakkın doldu! Kadro kilitlendi, geri dönemezsin.</div>`;
+          eksikimSelectedSlotId = null;
+          const answerText = revealedAnswers.length > 0 ? ` Doğru cevaplar: <strong>${revealedAnswers.join(", ")}</strong>.` : "";
+          feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⛔ 3 yanlış hakkın doldu! Kadro kilitlendi.${answerText}</div>`;
         }
       }
 
