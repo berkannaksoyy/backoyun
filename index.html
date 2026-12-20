@@ -96,14 +96,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
-      margin-bottom: 8px;
-    }
-
-    .lock-subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 28px;
-      opacity: 0.9;
+      margin-bottom: 24px;
     }
 
     .input-group {
@@ -195,8 +188,10 @@
       max-width: 1100px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px 20px 60px;
+      padding: 24px 20px 30px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
@@ -270,11 +265,24 @@
       font-weight: 900;
       letter-spacing: 0.6px;
       white-space: nowrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       background: linear-gradient(135deg, #FFFBEB 10%, #FDE047 52%, #F59E0B 92%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-tagline {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(0.92rem, 2.4vw, 1.05rem);
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: 0.25px;
+      background: linear-gradient(90deg, #FCA5A5 0%, #FB923C 50%, #F97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0.95;
     }
 
     .games-grid {
@@ -855,7 +863,8 @@
 
     footer {
       text-align: center;
-      padding: 24px 20px 34px;
+      padding: 40px 20px 24px;
+      margin-top: auto;
       color: var(--text-muted);
       font-size: 0.85rem;
       opacity: 0.9;
@@ -874,7 +883,6 @@
   <div id="lock-screen">
     <div class="lock-box" id="lock-box">
       <div class="brand-logo">BACKOYUN</div>
-      <p class="lock-subtitle">Özel arkadaş grubu oyun platformu. Devam etmek için giriş şifresini gir.</p>
       <form id="login-form" class="input-group">
         <input type="password" id="password-input" placeholder="Giriş şifresi..." autocomplete="off" required />
         <button type="submit" class="btn-primary">ARENAYA GİR</button>
@@ -897,7 +905,8 @@
     <!-- ANA MENÜ -->
     <main id="menu-view">
       <div class="hero-banner">
-        <h1>HOŞ GELDİN! MODUNU SEÇ 👇🏻</h1>
+        <h1>MODUNU SEÇ 👇🏻</h1>
+        <p class="hero-tagline">Kariyer geçmişlerinden eksik kadrolara, nokta atışı gollerden sayısal tahminlere ve quiz masasına kadar hafızanın, sezginin ve şansın çarpıştığı arenaya gir.</p>
       </div>
 
       <div class="games-grid">
@@ -1265,12 +1274,12 @@
         </div>
       </div>
     </section>
-  </div>
 
-  <footer>
-    <button class="btn-secondary" onclick="logout()">Çıkış</button>
-    <span>BACKOYUN &copy; 2026 — Sadece Davetli Oyuncular İçin Tasarlandı</span>
-  </footer>
+    <footer>
+      <button class="btn-secondary" onclick="logout()">Çıkış</button>
+      <span>BACKOYUN &copy; 2026</span>
+    </footer>
+  </div>
 
   <script>
     // ==========================================
@@ -2416,9 +2425,9 @@
         subtitle: "MS (İY 0-0) • Beşiktaş Kadrosu",
         image: "assets/gs-bjk.jpg",
         slots: [
-          { id: "bjk_cb", role: "Stoper", top: 49.5, left: 65.5, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
-          { id: "bjk_lb", role: "Sol Bek", top: 59.0, left: 89.5, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
-          { id: "bjk_st", role: "Forvet", top: 97.0, left: 51.5, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
+          { id: "bjk_cb", role: "Stoper", top: 49.6, left: 65.5, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
+          { id: "bjk_lb", role: "Sol Bek", top: 59.0, left: 89.0, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
+          { id: "bjk_st", role: "Forvet", top: 99.3, left: 53.2, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
         ]
       },
       {
@@ -2427,10 +2436,10 @@
         subtitle: "MS (İY 0-6) • Galatasaray Kadrosu",
         image: "assets/karabuk-gs.jpg",
         slots: [
-          { id: "gs_rcb", role: "Sağ Stoper", top: 49.5, left: 35.5, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
-          { id: "gs_lcb", role: "Sol Stoper", top: 49.5, left: 61.5, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
-          { id: "gs_lb", role: "Sol Bek", top: 51.5, left: 84.5, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
-          { id: "gs_cm", role: "Orta Saha", top: 71.5, left: 49.5, answer: "Donk", aliases: ["donk", "ryan donk"] }
+          { id: "gs_rcb", role: "Sağ Stoper", top: 50.0, left: 36.0, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
+          { id: "gs_lcb", role: "Sol Stoper", top: 50.0, left: 61.0, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
+          { id: "gs_lb", role: "Sol Bek", top: 52.0, left: 84.0, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
+          { id: "gs_cm", role: "Orta Saha", top: 72.0, left: 50.0, answer: "Donk", aliases: ["donk", "ryan donk"] }
         ]
       },
       {
@@ -2439,9 +2448,9 @@
         subtitle: "MS (İY 2-1) • Fenerbahçe Kadrosu",
         image: "assets/bjk-fb.jpg",
         slots: [
-          { id: "fb_rb", role: "Sağ Bek", top: 56.0, left: 15.5, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
-          { id: "fb_cm", role: "Orta Saha", top: 74.0, left: 28.0, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
-          { id: "fb_rw", role: "Sağ Kanat", top: 98.7, left: 25.5, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
+          { id: "fb_rb", role: "Sağ Bek", top: 56.3, left: 15.2, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
+          { id: "fb_cm", role: "Orta Saha", top: 74.0, left: 28.3, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
+          { id: "fb_rw", role: "Sağ Kanat", top: 98.3, left: 25.5, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
         ]
       }
     ];
