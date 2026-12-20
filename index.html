@@ -59,7 +59,6 @@
       display: none !important;
     }
 
-    /* Kilit Ekranı */
     #lock-screen {
       position: fixed;
       inset: 0;
@@ -190,7 +189,6 @@
       75% { transform: translateX(-6px); }
     }
 
-    /* Ana Uygulama Alanı */
     #app-container {
       position: relative;
       z-index: 1;
@@ -249,7 +247,6 @@
       align-items: center;
     }
 
-    /* Ana Menü Kartları */
     .hero-banner {
       text-align: center;
       margin-bottom: 36px;
@@ -315,7 +312,6 @@
       opacity: 0.9;
     }
 
-    /* Oyun Alanları Ortak Panel */
     .game-panel {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -346,7 +342,7 @@
       color: var(--gold-light);
     }
 
-    /* OYUN 1: Kariyerden Futbolcu Tahmin */
+    /* OYUN 1: Kariyer */
     .career-timeline {
       display: flex;
       flex-wrap: wrap;
@@ -437,7 +433,7 @@
       color: #FECACA;
     }
 
-    /* OYUN 5: Quiz */
+    /* OYUN 6: Quiz */
     .quiz-question {
       font-size: 1.35rem;
       font-weight: 700;
@@ -482,7 +478,7 @@
       color: #FEF2F2;
     }
 
-    /* OYUN 2: GOLÜ TAHMİN ET */
+    /* OYUN 2: Golü Tahmin Et */
     .match-scoreboard {
       background: rgba(15, 3, 7, 0.62);
       border: 1px solid rgba(253, 224, 71, 0.22);
@@ -551,7 +547,7 @@
       margin-bottom: 14px;
     }
 
-    /* OYUN 3 & 4: YAKLAŞAN KAZANIR / 10'U BUL */
+    /* OYUN 3 & 4: Yaklaşan Kazanır / 10'u Bul */
     .closest-box {
       background: rgba(15, 3, 7, 0.58);
       border: 1px solid rgba(253, 224, 71, 0.2);
@@ -616,7 +612,7 @@
       white-space: nowrap;
     }
 
-    /* EKSİKİM ? Saha & Kadro Tasarımı */
+    /* OYUN 5: EKSİKİM ? Görsel Overlay */
     .eksikim-tabs {
       display: flex;
       gap: 10px;
@@ -683,9 +679,28 @@
       font-weight: 700;
     }
 
-    .pitch-turf {
+    .board-stage {
       position: relative;
-      padding: 26px 16px 32px;
+      width: 100%;
+      max-width: 560px;
+      margin: 18px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(253, 224, 71, 0.35);
+      background: #1b4d2b;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .board-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .board-stage.fallback-mode {
+      min-height: 460px;
+      padding: 26px 14px;
       background:
         repeating-linear-gradient(
           to bottom,
@@ -694,127 +709,55 @@
           #266c36 54px,
           #266c36 108px
         );
-      border-bottom: 1px solid rgba(253, 224, 71, 0.2);
     }
 
-    .pitch-turf::before {
-      content: "";
+    .overlay-pin {
       position: absolute;
-      inset: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      pointer-events: none;
-    }
-
-    .pitch-rows {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .pitch-row {
-      display: flex;
-      justify-content: space-evenly;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .player-node {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 96px;
-    }
-
-    .player-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      transform: translate(-50%, -50%);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 900;
-      font-size: 1.2rem;
-      border: 2.5px solid #FFFBEB;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-      background: #1f2937;
-      color: #FFFBEB;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .player-avatar.mystery {
-      background: linear-gradient(135deg, #F59E0B, #9E1B32);
-      border-color: var(--gold-light);
-      color: #FFFBEB;
-      cursor: pointer;
-      animation: pulseMystery 1.8s infinite;
-    }
-
-    .player-avatar.mystery:hover {
-      transform: scale(1.1);
-      box-shadow: 0 0 22px rgba(253, 224, 71, 0.85);
-    }
-
-    .player-avatar.solved {
-      background: linear-gradient(135deg, #059669, #10B981);
-      border-color: #A7F3D0;
-    }
-
-    .player-avatar.missed {
-      background: linear-gradient(135deg, #991B1B, #EF4444);
-      border-color: #FECACA;
-    }
-
-    @keyframes pulseMystery {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.55); }
-      50% { box-shadow: 0 0 0 8px rgba(253, 224, 71, 0); }
-    }
-
-    .player-tag {
-      background: rgba(15, 15, 15, 0.88);
-      color: #FFFBEB;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      cursor: default;
-      text-align: center;
-      max-width: 140px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-tag.mystery-tag {
+      letter-spacing: 0.3px;
+      border: 2px solid var(--gold-light);
       background: rgba(158, 27, 50, 0.95);
-      border-color: var(--gold-light);
       color: var(--gold-light);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
       cursor: pointer;
+      white-space: nowrap;
+      z-index: 3;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
 
-    .player-tag.selected-slot {
-      outline: 3px solid var(--gold-light);
-      background: #F59E0B;
+    .overlay-pin:hover:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--amber-orange);
       color: #1F050B;
     }
 
-    .player-tag.solved-tag {
-      background: rgba(6, 95, 70, 0.95);
-      border-color: #6EE7B7;
-      color: #ECFDF5;
+    .overlay-pin.selected {
+      outline: 3px solid #FFFBEB;
+      background: var(--amber-orange);
+      color: #1F050B;
+      transform: translate(-50%, -50%) scale(1.1);
     }
 
-    .player-tag.missed-tag {
-      background: rgba(127, 29, 29, 0.95);
-      border-color: #FCA5A5;
+    .overlay-pin.solved {
+      background: rgba(5, 150, 105, 0.96);
+      border-color: #A7F3D0;
+      color: #ECFDF5;
+      cursor: default;
+    }
+
+    .overlay-pin.missed {
+      background: rgba(153, 27, 27, 0.96);
+      border-color: #FECACA;
       color: #FEF2F2;
+      cursor: default;
+    }
+
+    .overlay-pin:disabled {
+      cursor: default;
     }
 
     .guess-dock {
@@ -962,7 +905,7 @@
           <div>
             <span class="game-icon">🧩</span>
             <h3>EKSİKİM ?</h3>
-            <p>3 ayrı maç kadrosundaki soru işaretli oyunculara tıkla, ismini yaz ve her doğru için +10 puan kazan. Kadro başı 3 yanlış hakkı!</p>
+            <p>3 ayrı maç görselindeki soru işaretli (?) pinlere tıkla, isim yaz ve her doğru için +10 puan kazan. Kadro başı 3 yanlış hakkı!</p>
           </div>
           <button class="btn-primary">Kadroya Gir</button>
         </div>
@@ -1154,12 +1097,12 @@
       </div>
     </section>
 
-    <!-- OYUN 5: EKSİKİM ? -->
+    <!-- OYUN 5: EKSİKİM ? (AYRI GÖRSELLER ÜZERİNDE OVERLAY) -->
     <section id="game-eksikim" class="game-panel hidden">
       <div class="panel-header">
         <div>
           <h2>🧩 EKSİKİM ?</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Soru işaretli (?) oyuncuya tıkla, adını yaz • Her doğru +10 puan • Kadro başı 3 yanlış hakkı</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Görseldeki soru işaretli (?) pinlere tıkla, isim yaz • Her doğru +10 puan • Kadro başı 3 yanlış hakkı</p>
         </div>
         <div class="score-pill">
           Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1</span>/3 | Yanlış Hakkı: <span id="eksikim-wrongs">3</span>/3
@@ -1169,7 +1112,7 @@
       <div id="eksikim-username-step" class="closest-box">
         <div class="match-meta">
           <span>KULLANICI GİRİŞİ</span>
-          <span>3 KADRO • GERİ DÖNÜŞSÜZ GEÇİŞ</span>
+          <span>3 GÖRSEL • GERİ DÖNÜŞSÜZ GEÇİŞ</span>
         </div>
         <div class="closest-question-title">Başlamadan önce liderlik tablosunda görünecek kullanıcı adını yaz:</div>
         <div class="guess-controls">
@@ -1191,12 +1134,13 @@
             <button class="btn-secondary" id="eksikim-next-btn" onclick="advanceEksikimMatch()">Sıradakine Geç →</button>
           </div>
 
-          <div class="pitch-turf">
-            <div class="pitch-rows" id="eksikim-pitch-rows"></div>
+          <div class="board-stage" id="eksikim-board-stage">
+            <img id="eksikim-board-img" alt="Maç kadrosu görseli" />
+            <div id="eksikim-pins-layer"></div>
           </div>
 
           <div class="guess-dock">
-            <div class="guess-dock-status" id="eksikim-slot-status">Bir soru işaretli (?) oyuncuya tıkla.</div>
+            <div class="guess-dock-status" id="eksikim-slot-status">Görseldeki soru işaretli (?) pinlerden birine tıkla.</div>
             <div class="guess-controls">
               <input type="text" id="eksikim-guess-input" placeholder="Seçili oyuncunun adını yaz..." autocomplete="off" disabled />
               <button class="btn-primary" id="eksikim-guess-btn" onclick="submitEksikimGuess()" disabled>Tahmin Et</button>
@@ -1597,8 +1541,7 @@
       document.getElementById("career-hints").innerHTML = "";
       document.getElementById("hint-btn").disabled = false;
 
-      const timelineEl = document.getElementById("career-timeline");
-      timelineEl.innerHTML = player.clubs
+      document.getElementById("career-timeline").innerHTML = player.clubs
         .map((c, idx) => `
           <div class="club-step">
             <span class="club-years">${c.year}</span>
@@ -1615,8 +1558,7 @@
 
       const hintText = player.hints[revealedHintsCount];
       revealedHintsCount++;
-      const hintsBox = document.getElementById("career-hints");
-      hintsBox.innerHTML += `<span class="hint-tag">💡 ${hintText}</span>`;
+      document.getElementById("career-hints").innerHTML += `<span class="hint-tag">💡 ${hintText}</span>`;
 
       if (revealedHintsCount >= player.hints.length) {
         document.getElementById("hint-btn").disabled = true;
@@ -1651,8 +1593,7 @@
     function skipCareerPlayer() {
       const player = shuffledPlayers[currentCareerIdx];
       if (!player) return;
-      const feedbackEl = document.getElementById("career-feedback");
-      feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⏭️ Pas geçildi! Doğru cevap: <strong>${player.name}</strong></div>`;
+      document.getElementById("career-feedback").innerHTML = `<div class="feedback-banner feedback-error">⏭️ Pas geçildi! Doğru cevap: <strong>${player.name}</strong></div>`;
       setTimeout(() => {
         currentCareerIdx++;
         loadCareerRound();
@@ -2289,8 +2230,7 @@
       document.getElementById("top10-attempts").textContent = top10WrongsLeft;
       document.getElementById("top10-found-count").textContent = top10FoundRanks.size;
 
-      const slotsEl = document.getElementById("top10-slots");
-      slotsEl.innerHTML = top10Players.map(p => {
+      document.getElementById("top10-slots").innerHTML = top10Players.map(p => {
         const isFound = top10FoundRanks.has(p.rank);
         const slotClass = isFound ? "found" : (top10RevealedAll ? "revealed" : "");
         const displayName = (isFound || top10RevealedAll) ? p.name : "???";
@@ -2430,87 +2370,41 @@
     });
 
     // ==========================================
-    // 7. OYUN 5: EKSİKİM ? (3 KADRO, 3 YANLIŞ HAKKI, GERİ DÖNÜŞSÜZ GEÇİŞ)
+    // 7. OYUN 5: EKSİKİM ? (AYRI GÖRSELLER ÜZERİNDE OVERLAY)
     // ==========================================
     const eksikimMatches = [
       {
         id: "gs_bjk",
         title: "Galatasaray 0 - 1 Beşiktaş",
         subtitle: "MS (İY 0-0) • Beşiktaş Kadrosu",
-        rows: [
-          [
-            { number: "1", name: "Fabri", mystery: false }
-          ],
-          [
-            { number: "77", name: "Gökhan", mystery: false },
-            { number: "30", name: "Marcelo", mystery: false },
-            { id: "bjk_cb", number: "?", role: "Stoper", answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"], mystery: true },
-            { id: "bjk_lb", number: "?", role: "Sol Bek", answer: "Adriano", aliases: ["adriano", "adriano correia"], mystery: true }
-          ],
-          [
-            { number: "13", name: "A. Hutchinson", mystery: false },
-            { number: "15", name: "Oğuzhan", mystery: false }
-          ],
-          [
-            { number: "7", name: "Quaresma", mystery: false },
-            { number: "94", name: "A. Talisca", mystery: false },
-            { number: "49", name: "R. Babel", mystery: false }
-          ],
-          [
-            { id: "bjk_st", number: "?", role: "Forvet", answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"], mystery: true }
-          ]
+        image: "assets/gs-bjk.jpg",
+        slots: [
+          { id: "bjk_cb", role: "Stoper", top: 34, left: 62, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
+          { id: "bjk_lb", role: "Sol Bek", top: 41, left: 82, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
+          { id: "bjk_st", role: "Forvet", top: 82, left: 50, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
         ]
       },
       {
         id: "karabuk_gs",
         title: "Karabükspor 0 - 7 Galatasaray",
         subtitle: "MS (İY 0-6) • Galatasaray Kadrosu",
-        rows: [
-          [
-            { number: "1", name: "F. Muslera", mystery: false }
-          ],
-          [
-            { number: "2", name: "Mariano", mystery: false },
-            { id: "gs_rcb", number: "?", role: "Sağ Stoper", answer: "Maicon", aliases: ["maicon", "maicon pereira"], mystery: true },
-            { id: "gs_lcb", number: "?", role: "Sol Stoper", answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"], mystery: true },
-            { id: "gs_lb", number: "?", role: "Sol Bek", answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"], mystery: true }
-          ],
-          [
-            { number: "10", name: "Y. Belhanda", mystery: false },
-            { id: "gs_cm", number: "?", role: "Orta Saha", answer: "Donk", aliases: ["donk", "ryan donk"], mystery: true },
-            { number: "8", name: "Selçuk", mystery: false }
-          ],
-          [
-            { number: "89", name: "S. Feghouli", mystery: false },
-            { number: "18", name: "B. Gomis", mystery: false },
-            { number: "24", name: "G. Rodrigues", mystery: false }
-          ]
+        image: "assets/karabuk-gs.jpg",
+        slots: [
+          { id: "gs_rcb", role: "Sağ Stoper", top: 35, left: 36, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
+          { id: "gs_lcb", role: "Sol Stoper", top: 35, left: 64, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
+          { id: "gs_lb", role: "Sol Bek", top: 42, left: 84, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
+          { id: "gs_cm", role: "Orta Saha", top: 58, left: 50, answer: "Donk", aliases: ["donk", "ryan donk"] }
         ]
       },
       {
         id: "bjk_fb",
         title: "Beşiktaş 3 - 2 Fenerbahçe",
         subtitle: "MS (İY 2-1) • Fenerbahçe Kadrosu",
-        rows: [
-          [
-            { number: "1", name: "Volkan", mystery: false }
-          ],
-          [
-            { id: "fb_rb", number: "?", role: "Sağ Bek", answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"], mystery: true },
-            { number: "4", name: "S. Kjaer", mystery: false },
-            { number: "22", name: "B. Alves", mystery: false },
-            { number: "88", name: "Caner", mystery: false }
-          ],
-          [
-            { id: "fb_cm", number: "?", role: "Orta Saha", answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"], mystery: true },
-            { number: "5", name: "Mehmet", mystery: false },
-            { number: "14", name: "R. Meireles", mystery: false }
-          ],
-          [
-            { id: "fb_rw", number: "?", role: "Sağ Kanat", answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"], mystery: true },
-            { number: "9", name: "Fernandao", mystery: false },
-            { number: "17", name: "Nani", mystery: false }
-          ]
+        image: "assets/bjk-fb.jpg",
+        slots: [
+          { id: "fb_rb", role: "Sağ Bek", top: 42, left: 18, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
+          { id: "fb_cm", role: "Orta Saha", top: 58, left: 31, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
+          { id: "fb_rw", role: "Sağ Kanat", top: 76, left: 22, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
         ]
       }
     ];
@@ -2530,7 +2424,7 @@
     let eksikimLeaderboardCache = [];
 
     function getEksikimTotalMysteries() {
-      return eksikimMatches.reduce((sum, m) => sum + getMatchMysteries(m).length, 0);
+      return eksikimMatches.reduce((sum, m) => sum + m.slots.length, 0);
     }
 
     function sortEksikimEntries(list) {
@@ -2675,20 +2569,9 @@
       renderEksikimBoard();
     }
 
-    function getMatchMysteries(match) {
-      const list = [];
-      match.rows.forEach(row => {
-        row.forEach(player => {
-          if (player.mystery) list.push(player);
-        });
-      });
-      return list;
-    }
-
     function selectFirstMysterySlot() {
       const match = eksikimMatches[eksikimMatchIdx];
-      const mysteries = getMatchMysteries(match);
-      const next = mysteries.find(p => !eksikimSolvedIds.has(p.id) && !eksikimMissedIds.has(p.id));
+      const next = match.slots.find(p => !eksikimSolvedIds.has(p.id) && !eksikimMissedIds.has(p.id));
       eksikimSelectedSlotId = next ? next.id : null;
     }
 
@@ -2712,8 +2595,7 @@
       document.getElementById("eksikim-match-num").textContent = eksikimMatchIdx + 1;
       document.getElementById("eksikim-wrongs").textContent = eksikimWrongsLeft;
 
-      const tabsEl = document.getElementById("eksikim-tabs");
-      tabsEl.innerHTML = eksikimMatches.map((m, idx) => {
+      document.getElementById("eksikim-tabs").innerHTML = eksikimMatches.map((m, idx) => {
         let cls = "eksikim-tab";
         let suffix = "";
         if (idx === eksikimMatchIdx) cls += " active";
@@ -2730,57 +2612,53 @@
       document.getElementById("eksikim-pitch-title").textContent = match.title;
       document.getElementById("eksikim-pitch-sub").textContent = `${match.subtitle} • Oyuncu: ${eksikimActiveUser}`;
 
-      const rowsEl = document.getElementById("eksikim-pitch-rows");
-      rowsEl.innerHTML = match.rows.map(row => `
-        <div class="pitch-row">
-          ${row.map(player => {
-            if (!player.mystery) {
-              return `
-                <div class="player-node">
-                  <div class="player-avatar">${player.number}</div>
-                  <div class="player-tag">${player.name}</div>
-                </div>
-              `;
-            }
+      const stageEl = document.getElementById("eksikim-board-stage");
+      const imgEl = document.getElementById("eksikim-board-img");
+      stageEl.classList.remove("fallback-mode");
+      imgEl.classList.remove("hidden");
+      imgEl.onerror = () => {
+        imgEl.classList.add("hidden");
+        stageEl.classList.add("fallback-mode");
+      };
+      imgEl.src = match.image;
+      imgEl.alt = `${match.title} kadro görseli`;
 
-            const isSolved = eksikimSolvedIds.has(player.id);
-            const isMissed = eksikimMissedIds.has(player.id);
-            const isSelected = eksikimSelectedSlotId === player.id && !isCurrentLocked;
+      document.getElementById("eksikim-pins-layer").innerHTML = match.slots.map(slot => {
+        const isSolved = eksikimSolvedIds.has(slot.id);
+        const isMissed = eksikimMissedIds.has(slot.id);
+        const isSelected = eksikimSelectedSlotId === slot.id && !isCurrentLocked;
 
-            let avatarClass = "player-avatar mystery";
-            let tagClass = "player-tag mystery-tag";
-            let avatarText = "?";
-            let tagText = `${player.role} ?`;
+        let cls = "overlay-pin";
+        let label = `? ${slot.role}`;
+        let disabledAttr = "";
 
-            if (isSolved) {
-              avatarClass = "player-avatar solved";
-              tagClass = "player-tag solved-tag";
-              avatarText = "✓";
-              tagText = player.answer;
-            } else if (isMissed) {
-              avatarClass = "player-avatar missed";
-              tagClass = "player-tag missed-tag";
-              avatarText = "✕";
-              tagText = player.answer;
-            } else if (isSelected) {
-              tagClass += " selected-slot";
-            }
+        if (isSolved) {
+          cls += " solved";
+          label = `✓ ${slot.answer}`;
+          disabledAttr = "disabled";
+        } else if (isMissed) {
+          cls += " missed";
+          label = `✕ ${slot.answer}`;
+          disabledAttr = "disabled";
+        } else if (isCurrentLocked) {
+          disabledAttr = "disabled";
+        } else if (isSelected) {
+          cls += " selected";
+        }
 
-            const clickAttr = (!isSolved && !isMissed && !isCurrentLocked)
-              ? `onclick="selectEksikimSlot('${player.id}')"`
-              : "";
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            style="top:${slot.top}%; left:${slot.left}%;"
+            ${disabledAttr}
+            onclick="selectEksikimSlot('${slot.id}')"
+            title="${slot.role}"
+          >${label}</button>
+        `;
+      }).join("");
 
-            return `
-              <div class="player-node">
-                <div class="${avatarClass}" ${clickAttr} title="${tagText}">${avatarText}</div>
-                <div class="${tagClass}" ${clickAttr}>${tagText}</div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `).join("");
-
-      const selectedSlot = getMatchMysteries(match).find(p => p.id === eksikimSelectedSlotId);
+      const selectedSlot = match.slots.find(p => p.id === eksikimSelectedSlotId);
       const inputEl = document.getElementById("eksikim-guess-input");
       const btnEl = document.getElementById("eksikim-guess-btn");
       const statusEl = document.getElementById("eksikim-slot-status");
@@ -2817,7 +2695,7 @@
       if (eksikimSubmitted || eksikimLockedMatches.has(eksikimMatchIdx)) return;
 
       const match = eksikimMatches[eksikimMatchIdx];
-      const slot = getMatchMysteries(match).find(p => p.id === eksikimSelectedSlotId);
+      const slot = match.slots.find(p => p.id === eksikimSelectedSlotId);
       const inputEl = document.getElementById("eksikim-guess-input");
       const feedbackEl = document.getElementById("eksikim-feedback");
       const normGuess = normalizeText(inputEl.value);
@@ -2839,7 +2717,7 @@
         feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">❌ Yanlış tahmin! Kalan yanlış hakkı: <strong>${eksikimWrongsLeft}</strong></div>`;
 
         if (eksikimWrongsLeft <= 0) {
-          getMatchMysteries(match).forEach(p => {
+          match.slots.forEach(p => {
             if (!eksikimSolvedIds.has(p.id)) eksikimMissedIds.add(p.id);
           });
           eksikimLockedMatches.add(eksikimMatchIdx);
@@ -2855,8 +2733,7 @@
       if (eksikimSubmitted) return;
 
       const match = eksikimMatches[eksikimMatchIdx];
-      const mysteries = getMatchMysteries(match);
-      const allSolved = mysteries.every(p => eksikimSolvedIds.has(p.id));
+      const allSolved = match.slots.every(p => eksikimSolvedIds.has(p.id));
       if (allSolved) {
         eksikimCompletedMatches.add(eksikimMatchIdx);
       }
