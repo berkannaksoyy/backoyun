@@ -200,9 +200,11 @@
     }
 
     header {
+      position: relative;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
+      min-height: 68px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(14px);
@@ -210,38 +212,28 @@
       border-radius: 20px;
       margin-bottom: 32px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
       cursor: pointer;
     }
 
     .header-logo {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 900;
-      letter-spacing: 1.5px;
-      background: linear-gradient(135deg, #FFFBEB, #F59E0B);
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #FFFBEB 10%, #FDE047 50%, #F59E0B 90%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-    }
-
-    .badge-vip {
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: var(--gold-light);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.8px;
+      text-align: center;
     }
 
     .header-actions {
+      position: absolute;
+      right: 22px;
       display: flex;
       gap: 10px;
       align-items: center;
@@ -253,15 +245,15 @@
     }
 
     .hero-banner h1 {
-      font-size: 2.3rem;
-      font-weight: 800;
+      font-size: clamp(1.35rem, 4.2vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
       margin-bottom: 8px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .hero-banner p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
+      background: linear-gradient(135deg, #FFFBEB 10%, #FDE047 52%, #F59E0B 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     .games-grid {
@@ -433,7 +425,7 @@
       color: #FECACA;
     }
 
-    /* OYUN 6: Quiz */
+    /* OYUN 6: Quizball */
     .quiz-question {
       font-size: 1.35rem;
       font-weight: 700;
@@ -478,7 +470,7 @@
       color: #FEF2F2;
     }
 
-    /* OYUN 2: Golü Tahmin Et */
+    /* OYUN 2: Kim Attı ? */
     .match-scoreboard {
       background: rgba(15, 3, 7, 0.62);
       border: 1px solid rgba(253, 224, 71, 0.22);
@@ -721,7 +713,6 @@
       pointer-events: auto;
     }
 
-    /* Mackolik oyuncu isim kutusuyla uyumlu ? butonu */
     .overlay-pin {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -843,12 +834,16 @@
 
     footer {
       text-align: center;
-      padding: 20px;
+      padding: 24px 20px 34px;
       color: var(--text-muted);
       font-size: 0.85rem;
-      opacity: 0.75;
+      opacity: 0.9;
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
   </style>
 </head>
@@ -872,26 +867,23 @@
     <header>
       <div class="header-left" onclick="showMenu()">
         <span class="header-logo">BACKOYUN</span>
-        <span class="badge-vip">ÖZEL ERİŞİM</span>
       </div>
       <div class="header-actions">
         <button class="btn-secondary hidden" id="back-menu-btn" onclick="showMenu()">← Oyunlara Dön</button>
-        <button class="btn-secondary" onclick="logout()">Çıkış</button>
       </div>
     </header>
 
     <!-- ANA MENÜ -->
     <main id="menu-view">
       <div class="hero-banner">
-        <h1>Hoş Geldin! Modunu Seç</h1>
-        <p>Kariyerden futbolcu bul, gol atanı şıksız tahmin et, Yaklaşan Kazanır'da en yakın sayıyı tuttur, 10'u Bul, EKSİKİM ? veya quiz oyna.</p>
+        <h1>HOŞ GELDİN! MODUNU SEÇ 👇🏻</h1>
       </div>
 
       <div class="games-grid">
         <div class="game-card" onclick="openGame('career')">
           <div>
-            <span class="game-icon">⚽</span>
-            <h3>Kariyerden Futbolcu Bul</h3>
+            <span class="game-icon">🧐</span>
+            <h3>KİMİN KARİYERİ ?</h3>
             <p>Oynadığı kulüpleri ve yılları incele, ipuçlarını kullan ve gizli futbolcuyu en az hamlede tahmin et.</p>
           </div>
           <button class="btn-primary">Oyna</button>
@@ -899,18 +891,18 @@
 
         <div class="game-card" onclick="openGame('goalguess')">
           <div>
-            <span class="game-icon">🎯</span>
-            <h3>Golü Tahmin Et</h3>
-            <p>Önceki golleri ve rakibin golünü gör; şık olmadan, doğrudan hedef golü kimin attığını yazarak bil.</p>
+            <span class="game-icon">🥅</span>
+            <h3>KİM ATTI ?</h3>
+            <p>Hafızanı zorla, golü atanı yokla.</p>
           </div>
           <button class="btn-primary">Gole Git</button>
         </div>
 
         <div class="game-card" onclick="openGame('closest')">
           <div>
-            <span class="game-icon">📏</span>
+            <span class="game-icon">🎯</span>
             <h3>YAKLAŞAN KAZANIR</h3>
-            <p>Kullanıcı adını yaz, 11 soruyu sırayla sayısal olarak tahmin et; en yakın tahmini yapan zirveye çıksın.</p>
+            <p>En yakın tahmini yapan zirveye çıkar.</p>
           </div>
           <button class="btn-primary">Hemen Başla</button>
         </div>
@@ -919,7 +911,7 @@
           <div>
             <span class="game-icon">🔟</span>
             <h3>10'U BUL</h3>
-            <p>2015–2025 arası Süper Lig'de en çok gol atan 10 oyuncuyu 5 yanlış hakkıyla bul; sıraya göre 1–10 puan kap.</p>
+            <p>İstenilen 10'luyu bul zirveye otur.</p>
           </div>
           <button class="btn-primary">10'u Bul</button>
         </div>
@@ -928,7 +920,7 @@
           <div>
             <span class="game-icon">🧩</span>
             <h3>EKSİKİM ?</h3>
-            <p>3 ayrı maç görselindeki ? kutularına tıkla, isim yaz ve her doğru için +10 puan kazan. Kadro başı 3 yanlış hakkı!</p>
+            <p>Geçmiş maçların kadrolarında olan eksik oyuncuları hatırla puanları topla.</p>
           </div>
           <button class="btn-primary">Kadroya Gir</button>
         </div>
@@ -936,19 +928,19 @@
         <div class="game-card" onclick="openGame('quiz')">
           <div>
             <span class="game-icon">🧠</span>
-            <h3>Süper Futbol Quizi</h3>
-            <p>Kullanıcı adınla gir, 10 soruyu ipuçsuz yanıtla ve liderlik tablosunda zirveye çık.</p>
+            <h3>Quizball</h3>
+            <p>İyi bilen mi kazanır iyi sallayıp tutturan mı ?</p>
           </div>
           <button class="btn-primary">Quize Gir</button>
         </div>
       </div>
     </main>
 
-    <!-- OYUN 1: KARİYERDEN FUTBOLCU BUL -->
+    <!-- OYUN 1: KİMİN KARİYERİ ? -->
     <section id="game-career" class="game-panel hidden">
       <div class="panel-header">
         <div>
-          <h2>⚽ Kariyerden Futbolcu Bul</h2>
+          <h2>🧐 KİMİN KARİYERİ ?</h2>
           <p style="color: var(--text-muted); font-size: 0.9rem;">Kronolojik kulüp geçmişine bakarak oyuncuyu tahmin et.</p>
         </div>
         <div class="score-pill">Skor: <span id="career-score">0</span> | Tur: <span id="career-round">1</span>/<span id="career-total">0</span></div>
@@ -967,12 +959,12 @@
       <div id="career-feedback"></div>
     </section>
 
-    <!-- OYUN 2: GOLÜ TAHMİN ET -->
+    <!-- OYUN 2: KİM ATTI ? -->
     <section id="game-goalguess" class="game-panel hidden">
       <div class="panel-header">
         <div>
-          <h2>🎯 Golü Tahmin Et</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Şık yok! Önceki golleri ve rakibin golünü incele, aranan golün sahibini doğrudan yaz.</p>
+          <h2>🥅 KİM ATTI ?</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Hafızanı zorla, golü atanı yokla.</p>
         </div>
         <div class="score-pill">Skor: <span id="goal-score">0</span> | Maç: <span id="goal-round">1</span>/<span id="goal-total">0</span></div>
       </div>
@@ -995,8 +987,8 @@
     <section id="game-closest" class="game-panel hidden">
       <div class="panel-header">
         <div>
-          <h2>📏 YAKLAŞAN KAZANIR</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;" id="closest-subtitle">Kullanıcı adını gir ve 11 soruyu sırayla tahmin et.</p>
+          <h2>🎯 YAKLAŞAN KAZANIR</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;" id="closest-subtitle">En yakın tahmini yapan zirveye çıkar.</p>
         </div>
         <div class="score-pill" id="closest-status-pill">Soru: <span id="closest-q-num">0</span>/11</div>
       </div>
@@ -1059,7 +1051,7 @@
       <div class="panel-header">
         <div>
           <h2>🔟 10'U BUL</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">2015–2025 arası Süper Lig'de en çok gol atan 10 oyuncu • 5 yanlış hakkı • Sıra puanı: 1–10</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">İstenilen 10'luyu bul zirveye otur.</p>
         </div>
         <div class="score-pill">Puan: <span id="top10-score">0</span> | Kalan Yanlış Hakkı: <span id="top10-attempts">5</span>/5</div>
       </div>
@@ -1125,7 +1117,7 @@
       <div class="panel-header">
         <div>
           <h2>🧩 EKSİKİM ?</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Görseldeki ? kutularına tıkla, isim yaz • Her doğru +10 puan • Kadro başı 3 yanlış hakkı</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Geçmiş maçların kadrolarında olan eksik oyuncuları hatırla puanları topla.</p>
         </div>
         <div class="score-pill">
           Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1</span>/3 | Yanlış Hakkı: <span id="eksikim-wrongs">3</span>/3
@@ -1200,12 +1192,12 @@
       </div>
     </section>
 
-    <!-- OYUN 6: QUIZ -->
+    <!-- OYUN 6: QUIZBALL -->
     <section id="game-quiz" class="game-panel hidden">
       <div class="panel-header">
         <div>
-          <h2>🧠 Süper Futbol Quizi</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">10 soru • Her soru 10 puan • İpucu yok.</p>
+          <h2>🧠 Quizball</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">İyi bilen mi kazanır iyi sallayıp tutturan mı ?</p>
         </div>
         <div class="score-pill">Soru: <span id="quiz-progress">0/10</span> | Puan: <span id="quiz-score">0</span></div>
       </div>
@@ -1234,7 +1226,7 @@
 
       <div class="leaderboard-card">
         <div class="leaderboard-title">
-          <span>🏆 Quiz Liderlik Sıralaması</span>
+          <span>🏆 Quizball Liderlik Sıralaması</span>
           <span style="font-size:0.82rem; color:var(--text-muted);" id="quiz-storage-badge">Yüksek Puan Zirvede</span>
         </div>
         <div style="overflow-x:auto;">
@@ -1255,7 +1247,8 @@
   </div>
 
   <footer>
-    BACKOYUN &copy; 2026 — Sadece Davetli Oyuncular İçin Tasarlandı
+    <button class="btn-secondary" onclick="logout()">Çıkış</button>
+    <span>BACKOYUN &copy; 2026 — Sadece Davetli Oyuncular İçin Tasarlandı</span>
   </footer>
 
   <script>
@@ -1372,7 +1365,7 @@
     }
 
     // ==========================================
-    // 3. OYUN 1: KARİYERDEN FUTBOLCU BUL
+    // 3. OYUN 1: KİMİN KARİYERİ ?
     // ==========================================
     const careerPlayers = [
       {
@@ -1628,7 +1621,7 @@
     });
 
     // ==========================================
-    // 4. OYUN 2: GOLÜ TAHMİN ET (ŞIKSIZ)
+    // 4. OYUN 2: KİM ATTI ? (ŞIKSIZ)
     // ==========================================
     const goalGuessMatches = [
       {
@@ -2402,9 +2395,9 @@
         subtitle: "MS (İY 0-0) • Beşiktaş Kadrosu",
         image: "assets/gs-bjk.jpg",
         slots: [
-          { id: "bjk_cb", role: "Stoper", top: 49.5, left: 65.5, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
-          { id: "bjk_lb", role: "Sol Bek", top: 59.0, left: 89.5, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
-          { id: "bjk_st", role: "Forvet", top: 99.0, left: 51.5, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
+          { id: "bjk_cb", role: "Stoper", top: 47.0, left: 66.5, answer: "Atınç Nukan", aliases: ["atinc", "atinc nukan", "atınç", "atınç nukan"] },
+          { id: "bjk_lb", role: "Sol Bek", top: 59.0, left: 86.5, answer: "Adriano", aliases: ["adriano", "adriano correia"] },
+          { id: "bjk_st", role: "Forvet", top: 97.5, left: 53.5, answer: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] }
         ]
       },
       {
@@ -2413,10 +2406,10 @@
         subtitle: "MS (İY 0-6) • Galatasaray Kadrosu",
         image: "assets/karabuk-gs.jpg",
         slots: [
-          { id: "gs_rcb", role: "Sağ Stoper", top: 49.5, left: 35.5, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
-          { id: "gs_lcb", role: "Sol Stoper", top: 49.5, left: 61.5, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
-          { id: "gs_lb", role: "Sol Bek", top: 51.5, left: 84.5, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
-          { id: "gs_cm", role: "Orta Saha", top: 71.5, left: 49.5, answer: "Donk", aliases: ["donk", "ryan donk"] }
+          { id: "gs_rcb", role: "Sağ Stoper", top: 47.0, left: 36.5, answer: "Maicon", aliases: ["maicon", "maicon pereira"] },
+          { id: "gs_lcb", role: "Sol Stoper", top: 47.0, left: 60.5, answer: "Serdar Aziz", aliases: ["serdar aziz", "serdar"] },
+          { id: "gs_lb", role: "Sol Bek", top: 47.0, left: 80.5, answer: "Nagatomo", aliases: ["nagatomo", "yuto nagatomo"] },
+          { id: "gs_cm", role: "Orta Saha", top: 70.0, left: 50.5, answer: "Donk", aliases: ["donk", "ryan donk"] }
         ]
       },
       {
@@ -2425,9 +2418,9 @@
         subtitle: "MS (İY 2-1) • Fenerbahçe Kadrosu",
         image: "assets/bjk-fb.jpg",
         slots: [
-          { id: "fb_rb", role: "Sağ Bek", top: 56.0, left: 15.5, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
-          { id: "fb_cm", role: "Orta Saha", top: 74.0, left: 28.0, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
-          { id: "fb_rw", role: "Sağ Kanat", top: 98.7, left: 25.5, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
+          { id: "fb_rb", role: "Sağ Bek", top: 58.5, left: 16.5, answer: "Şener", aliases: ["sener", "sener ozbayrakli", "şener özbayraklı"] },
+          { id: "fb_cm", role: "Orta Saha", top: 73.5, left: 27.5, answer: "Ozan Tufan", aliases: ["ozan tufan", "ozan"] },
+          { id: "fb_rw", role: "Sağ Kanat", top: 90.0, left: 21.5, answer: "Lazar Markovic", aliases: ["markovic", "lazar markovic"] }
         ]
       }
     ];
@@ -2850,7 +2843,7 @@
     });
 
     // ==========================================
-    // 8. OYUN 6: SÜPER FUTBOL QUİZİ (LİDERLİKLİ)
+    // 8. OYUN 6: QUIZBALL (LİDERLİKLİ)
     // ==========================================
     const quizQuestions = [
       {
