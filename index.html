@@ -432,104 +432,6 @@
       color: #FECACA;
     }
 
-    /* OYUN 2: Uwufufu Turnuvası */
-    .tournament-select {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .arena-vs {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 20px;
-      align-items: center;
-      margin-top: 20px;
-    }
-
-    @media (max-width: 720px) {
-      .arena-vs {
-        grid-template-columns: 1fr;
-      }
-      .vs-badge {
-        margin: 0 auto;
-      }
-    }
-
-    .contender-card {
-      background: linear-gradient(160deg, rgba(158, 27, 50, 0.55), rgba(28, 7, 14, 0.9));
-      border: 2px solid rgba(253, 224, 71, 0.28);
-      border-radius: 20px;
-      padding: 24px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 290px;
-    }
-
-    .contender-card:hover {
-      transform: scale(1.03);
-      border-color: var(--amber-orange);
-      background: linear-gradient(160deg, rgba(234, 88, 12, 0.45), rgba(158, 27, 50, 0.85));
-      box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
-    }
-
-    .contender-photo-wrap {
-      width: 175px;
-      height: 175px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2px solid rgba(253, 224, 71, 0.45);
-      margin-bottom: 16px;
-      background: rgba(15, 3, 7, 0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-    }
-
-    .contender-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .contender-emoji {
-      font-size: 3.8rem;
-      margin-bottom: 14px;
-    }
-
-    .contender-name {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .contender-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .vs-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--amber-orange), var(--cherry-bright));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 1.2rem;
-      color: #FFFBEB;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
-    }
-
     .champion-box {
       text-align: center;
       padding: 36px 20px;
@@ -538,7 +440,7 @@
       border: 1px solid var(--amber-orange);
     }
 
-    /* OYUN 3: Quiz */
+    /* OYUN 5: Quiz */
     .quiz-question {
       font-size: 1.35rem;
       font-weight: 700;
@@ -583,7 +485,7 @@
       color: #FEF2F2;
     }
 
-    /* OYUN 4: GOLÜ TAHMİN ET */
+    /* OYUN 2: GOLÜ TAHMİN ET */
     .match-scoreboard {
       background: rgba(15, 3, 7, 0.62);
       border: 1px solid rgba(253, 224, 71, 0.22);
@@ -652,7 +554,7 @@
       margin-bottom: 14px;
     }
 
-    /* OYUN 5: YAKLAŞAN KAZANIR */
+    /* OYUN 3 & 6: YAKLAŞAN KAZANIR / 10'U BUL */
     .closest-box {
       background: rgba(15, 3, 7, 0.58);
       border: 1px solid rgba(253, 224, 71, 0.2);
@@ -668,6 +570,53 @@
       line-height: 1.45;
       margin-top: 10px;
       margin-bottom: 18px;
+    }
+
+    .top10-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .top10-slot {
+      background: rgba(255, 251, 235, 0.06);
+      border: 1px solid rgba(253, 224, 71, 0.22);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top10-slot.found {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--success);
+    }
+
+    .top10-slot.revealed {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber-orange);
+    }
+
+    .top10-rank {
+      font-weight: 900;
+      color: var(--gold-light);
+      font-size: 0.92rem;
+    }
+
+    .top10-name {
+      font-weight: 800;
+      color: #FFFBEB;
+      flex: 1;
+    }
+
+    .top10-pts {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .leaderboard-card {
@@ -757,7 +706,7 @@
     <main id="menu-view">
       <div class="hero-banner">
         <h1>Hoş Geldin! Modunu Seç</h1>
-        <p>Kariyerden futbolcu bul, gol atanı şıksız tahmin et, Yaklaşan Kazanır'da en yakın sayıyı tuttur, turnuva veya quiz oyna.</p>
+        <p>Kariyerden futbolcu bul, gol atanı şıksız tahmin et, Yaklaşan Kazanır'da en yakın sayıyı tuttur, 10'u Bul veya quiz oyna.</p>
       </div>
 
       <div class="games-grid">
@@ -788,13 +737,13 @@
           <button class="btn-primary">Hemen Başla</button>
         </div>
 
-        <div class="game-card" onclick="openGame('uwufufu')">
+        <div class="game-card" onclick="openGame('top10')">
           <div>
-            <span class="game-icon">🏆</span>
-            <h3>Uwufufu Turnuvası</h3>
-            <p>Kasket Takan Ünlüler, Süper Lig Efsaneleri ve Dünya İkonları arasında eleme yapıp şampiyonunu seç.</p>
+            <span class="game-icon">🔟</span>
+            <h3>10'U BUL</h3>
+            <p>2015–2025 arası Süper Lig'de en çok gol atan 10 oyuncuyu 5 hakta bul; sıraya göre 1–10 puan kap.</p>
           </div>
-          <button class="btn-primary">Turnuvaya Başla</button>
+          <button class="btn-primary">10'u Bul</button>
         </div>
 
         <div class="game-card" onclick="openGame('quiz')">
@@ -865,7 +814,6 @@
         <div class="score-pill" id="closest-status-pill">Soru: <span id="closest-q-num">0</span>/11</div>
       </div>
 
-      <!-- Adım 1: Kullanıcı Adı Girişi -->
       <div id="closest-username-step" class="closest-box">
         <div class="match-meta">
           <span>KULLANICI GİRİŞİ</span>
@@ -879,7 +827,6 @@
         <div id="closest-username-error" class="error-msg"></div>
       </div>
 
-      <!-- Adım 2: Sıra Sıra Sorular -->
       <div id="closest-question-step" class="closest-box hidden">
         <div class="match-meta">
           <span>OYUNCU: <strong id="closest-active-user"></strong></span>
@@ -893,14 +840,12 @@
         <div id="closest-question-error" class="error-msg"></div>
       </div>
 
-      <!-- Adım 3: Tamamlandı Mesajı -->
       <div id="closest-finished-step" class="closest-box hidden" style="text-align:center;">
         <h3 style="font-size:1.6rem; color:var(--gold-light); margin-bottom:8px;">🏁 Tahminlerin Kaydedildi!</h3>
         <p style="color:var(--text-muted); margin-bottom:18px;" id="closest-user-summary"></p>
         <button class="btn-primary" onclick="resetClosestForNewPlayer()">Başka Oyuncu Gir</button>
       </div>
 
-      <!-- Liderlik Sıralaması -->
       <div class="leaderboard-card">
         <div class="leaderboard-title">
           <span>🏆 Liderlik Sıralaması (En Yakın Olan Zirvede)</span>
@@ -922,21 +867,70 @@
       </div>
     </section>
 
-    <!-- OYUN 4: UWUFUFU TURNUVASI -->
-    <section id="game-uwufufu" class="game-panel hidden">
+    <!-- OYUN 4: 10'U BUL -->
+    <section id="game-top10" class="game-panel hidden">
       <div class="panel-header">
         <div>
-          <h2>🏆 Uwufufu Turnuvası</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;" id="uwu-stage-text">Kategori seç ve eleme maçlarını başlat!</p>
+          <h2>🔟 10'U BUL</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">2015–2025 arası Süper Lig'de en çok gol atan 10 oyuncu • 5 tahmin hakkı • Sıra puanı: 1–10</p>
         </div>
-        <div class="tournament-select">
-          <button class="btn-secondary" id="tab-kasket" onclick="startUwufufu('kasket')">🧢 Kasket Takan Ünlüler (8'li)</button>
-          <button class="btn-secondary" id="tab-superlig" onclick="startUwufufu('superlig')">🇹🇷 Süper Lig Efsaneleri</button>
-          <button class="btn-secondary" id="tab-world" onclick="startUwufufu('world')">🌍 Dünya Futbol İkonları</button>
+        <div class="score-pill">Puan: <span id="top10-score">0</span> | Hak: <span id="top10-attempts">5</span>/5</div>
+      </div>
+
+      <div id="top10-username-step" class="closest-box">
+        <div class="match-meta">
+          <span>KULLANICI GİRİŞİ</span>
+          <span>1. SIRA 1P • ... • 10. SIRA 10P</span>
+        </div>
+        <div class="closest-question-title">Başlamadan önce sıralamada görünecek kullanıcı adını yaz:</div>
+        <div class="guess-controls">
+          <input type="text" id="top10-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
+          <button class="btn-primary" onclick="startTop10Game()">Oyuna Başla</button>
+        </div>
+        <div id="top10-username-error" class="error-msg"></div>
+      </div>
+
+      <div id="top10-play-step" class="closest-box hidden">
+        <div class="match-meta">
+          <span>OYUNCU: <strong id="top10-active-user"></strong></span>
+          <span>BULUNAN: <strong id="top10-found-count">0</strong> / 10</span>
+        </div>
+        <div class="closest-question-title">2015–2025 arası Süper Lig'de en çok gol atan 10 oyuncu kimlerdir?</div>
+
+        <div class="top10-grid" id="top10-slots"></div>
+
+        <div class="guess-controls">
+          <input type="text" id="top10-guess-input" placeholder="Futbolcu adını yaz (örn: Edin Visca, Icardi)..." autocomplete="off" />
+          <button class="btn-primary" id="top10-guess-btn" onclick="submitTop10Guess()">Tahmin Et</button>
+          <button class="btn-secondary hidden" id="top10-reveal-btn" onclick="revealAllTop10Answers()">Tüm Cevapları Göster</button>
+        </div>
+
+        <div id="top10-feedback"></div>
+        <div id="top10-finished-actions" class="hidden" style="margin-top:16px; text-align:center;">
+          <p style="color:var(--text-muted); margin-bottom:14px;" id="top10-summary"></p>
+          <button class="btn-primary" onclick="resetTop10ForNewPlayer()">Başka Oyuncu Gir</button>
         </div>
       </div>
 
-      <div id="uwu-arena"></div>
+      <div class="leaderboard-card">
+        <div class="leaderboard-title">
+          <span>🏆 10'u Bul Liderlik Sıralaması</span>
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="top10-storage-badge">Yüksek Puan Zirvede</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kullanıcı Adı</th>
+                <th>Puan</th>
+                <th>Bulunan</th>
+              </tr>
+            </thead>
+            <tbody id="top10-leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- OYUN 5: QUIZ -->
@@ -949,7 +943,6 @@
         <div class="score-pill">Soru: <span id="quiz-progress">0/10</span> | Puan: <span id="quiz-score">0</span></div>
       </div>
 
-      <!-- Adım 1: Kullanıcı Adı Girişi -->
       <div id="quiz-username-step" class="closest-box">
         <div class="match-meta">
           <span>KULLANICI GİRİŞİ</span>
@@ -963,10 +956,8 @@
         <div id="quiz-username-error" class="error-msg"></div>
       </div>
 
-      <!-- Adım 2: Soru Ekranı -->
       <div id="quiz-body" class="hidden"></div>
 
-      <!-- Adım 3: Bitiş Özeti -->
       <div id="quiz-finished-step" class="closest-box hidden" style="text-align:center;">
         <div style="font-size:3.5rem; margin-bottom:10px;">🎯</div>
         <h3 style="font-size:1.8rem; color:var(--gold-light); margin-bottom:8px;">Quiz Tamamlandı!</h3>
@@ -974,7 +965,6 @@
         <button class="btn-primary" onclick="resetQuizForNewPlayer()">Başka Oyuncu Gir</button>
       </div>
 
-      <!-- Quiz Liderlik Sıralaması -->
       <div class="leaderboard-card">
         <div class="leaderboard-title">
           <span>🏆 Quiz Liderlik Sıralaması</span>
@@ -1011,7 +1001,8 @@
       url: "https://uwavcqrppkzcdrxdspqs.supabase.co",
       anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3YXZjcXJwcGt6Y2RyeGRzcHFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NjE3NjAsImV4cCI6MjExMzAzNzc2MH0.YLzGr4KnkNpQ5idZjlw0b_8ElNZADTlkXm_3XnrFeyE",
       table: "closest_leaderboard",
-      quizTable: "quiz_leaderboard"
+      quizTable: "quiz_leaderboard",
+      top10Table: "top10_leaderboard"
     };
 
     function isCloudEnabled() {
@@ -1061,7 +1052,7 @@
     function showMenu() {
       document.getElementById("menu-view").classList.remove("hidden");
       document.getElementById("back-menu-btn").classList.add("hidden");
-      ["game-career", "game-goalguess", "game-closest", "game-uwufufu", "game-quiz"].forEach(id => {
+      ["game-career", "game-goalguess", "game-closest", "game-top10", "game-quiz"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
     }
@@ -1069,7 +1060,7 @@
     function openGame(gameName) {
       document.getElementById("menu-view").classList.add("hidden");
       document.getElementById("back-menu-btn").classList.remove("hidden");
-      ["game-career", "game-goalguess", "game-closest", "game-uwufufu", "game-quiz"].forEach(id => {
+      ["game-career", "game-goalguess", "game-closest", "game-top10", "game-quiz"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
 
@@ -1082,9 +1073,9 @@
       } else if (gameName === "closest") {
         document.getElementById("game-closest").classList.remove("hidden");
         initClosestGame();
-      } else if (gameName === "uwufufu") {
-        document.getElementById("game-uwufufu").classList.remove("hidden");
-        startUwufufu("kasket");
+      } else if (gameName === "top10") {
+        document.getElementById("game-top10").classList.remove("hidden");
+        initTop10Game();
       } else if (gameName === "quiz") {
         document.getElementById("game-quiz").classList.remove("hidden");
         initQuizGame();
@@ -1816,168 +1807,317 @@
     });
 
     // ==========================================
-    // 6. OYUN 4: UWUFUFU TURNUVASI
+    // 6. OYUN 4: 10'U BUL (LİDERLİKLİ)
     // ==========================================
-    function createCapAvatarSVG(initials, bgHex) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bgHex}"/>
-              <stop offset="100%" stop-color="#1A050B"/>
-            </linearGradient>
-          </defs>
-          <rect width="200" height="200" fill="url(#g)"/>
-          <path d="M52 78 C54 44, 146 44, 148 78 L168 85 C152 93, 95 92, 52 82 Z" fill="#18181B" stroke="#F59E0B" stroke-width="3"/>
-          <path d="M98 83 L172 86 C165 95, 130 96, 98 90 Z" fill="#27272A"/>
-          <text x="100" y="146" font-family="sans-serif" font-size="48" font-weight="900" fill="#FFFBEB" text-anchor="middle">${initials}</text>
-          <text x="100" y="175" font-family="sans-serif" font-size="13" font-weight="700" fill="#FDE047" text-anchor="middle">KASKET İKONU</text>
-        </svg>
-      `;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+    const top10Players = [
+      { rank: 1, points: 1, name: "Edin Visca", aliases: ["edin visca", "visca"] },
+      { rank: 2, points: 2, name: "Mbaye Diagne", aliases: ["mbaye diagne", "diagne"] },
+      { rank: 3, points: 3, name: "Adis Jahovic", aliases: ["adis jahovic", "jahovic"] },
+      { rank: 4, points: 4, name: "Mauro Icardi", aliases: ["mauro icardi", "icardi"] },
+      { rank: 5, points: 5, name: "Hugo Rodallega", aliases: ["hugo rodallega", "rodallega"] },
+      { rank: 6, points: 6, name: "Cenk Tosun", aliases: ["cenk tosun", "cenk"] },
+      { rank: 7, points: 7, name: "Bafetimbi Gomis", aliases: ["bafetimbi gomis", "gomis"] },
+      { rank: 8, points: 8, name: "Enner Valencia", aliases: ["enner valencia", "valencia"] },
+      { rank: 9, points: 9, name: "Mame Thiam", aliases: ["mame thiam", "thiam"] },
+      { rank: 10, points: 10, name: "Victor Osimhen", aliases: ["victor osimhen", "osimhen"] }
+    ];
 
-    const uwuDatasets = {
-      kasket: {
-        title: "Kasket Takan Ünlüler",
-        items: [
-          { name: "Mehmet Zeki", image: "zeki.jpg", fallback: createCapAvatarSVG("MZ", "#9E1B32"), desc: "Siyah-beyaz karizma, kasketin gerçek sahibi" },
-          { name: "Çağatay Ulusoy", image: "cagatay.jpg", fallback: createCapAvatarSVG("ÇU", "#B45309"), desc: "Kasketle bambaşka bir havaya bürünen jön" },
-          { name: "Abdullah Avcı", image: "abdullah.jpg", fallback: createCapAvatarSVG("AA", "#7F1D1D"), desc: "Trabzonspor şampiyonluğu ve efsane kasketi" },
-          { name: "Hikmet Karaman", image: "hikmet.jpg", fallback: createCapAvatarSVG("HK", "#9A3412"), desc: "Süper Lig kenar çizgisinin klasik kasketli hocası" },
-          { name: "Kıvanç Tatlıtuğ", image: "kivanc.jpg", fallback: createCapAvatarSVG("KT", "#881337"), desc: "Kuzey Tekinoğlu'ndan beri kasket yakışanı" },
-          { name: "Thomas Shelby", image: "shelby.jpg", fallback: createCapAvatarSVG("TS", "#3F3F46"), desc: "By order of the Peaky Blinders!" },
-          { name: "Robert De Niro", image: "deniro.jpg", fallback: createCapAvatarSVG("RD", "#78350F"), desc: "Sinema tarihinin en ikonik kasketli efsanesi" },
-          { name: "Aras Bulut İynemli", image: "aras.jpg", fallback: createCapAvatarSVG("AB", "#9F1239"), desc: "Yamaç Koçovalı tarzıyla kasket ustası" }
-        ]
-      },
-      superlig: {
-        title: "Süper Lig Efsaneleri",
-        items: [
-          { name: "Alex de Souza", emoji: "👑", desc: "Fenerbahçe'nin unutulmaz kaptanı" },
-          { name: "Gheorghe Hagi", emoji: "🧙‍♂️", desc: "Karpatların Maradonası" },
-          { name: "Sergen Yalçın", emoji: "🎯", desc: "Beşiktaş'ın sol ayaklı dehası" },
-          { name: "Fernando Muslera", emoji: "🧤", desc: "Galatasaray kalesinin efsanesi" },
-          { name: "Ricardo Quaresma", emoji: "⚡", desc: "Trivela ve şov ustası" },
-          { name: "Wesley Sneijder", emoji: "🚀", desc: "Uzaktan füze uzmanı" },
-          { name: "Didier Drogba", emoji: "🦁", desc: "Fildişili gol makinesi" },
-          { name: "Mauro Icardi", emoji: "🎶", desc: "Derbilerin golcüsü" }
-        ]
-      },
-      world: {
-        title: "Dünya Futbol İkonları",
-        items: [
-          { name: "Lionel Messi", emoji: "🐐", desc: "8 Ballon d'Or sahibi büyücü" },
-          { name: "Cristiano Ronaldo", emoji: "🇵🇹", desc: "Şampiyonlar Ligi kralı" },
-          { name: "Zinedine Zidane", emoji: "🎩", desc: "Orta sahanın zarafet abidesi" },
-          { name: "Ronaldinho", emoji: "🤙", desc: "Futbola neşe katan sihirbaz" },
-          { name: "Ronaldo Nazario", emoji: "🇧🇷", desc: "Fenomen santrfor" },
-          { name: "Thierry Henry", emoji: "🏃‍♂️", desc: "Arsenal'in yenilmez kralı" },
-          { name: "Neymar Jr", emoji: "✨", desc: "Brezilya sokak futbolu temsilcisi" },
-          { name: "Kylian Mbappé", emoji: "💨", desc: "Durdurulamaz hız makinesi" }
-        ]
-      }
-    };
+    const TOP10_STORAGE_KEY = "backoyun_top10_leaderboard_v1";
+    let top10ActiveUsername = "";
+    let top10AttemptsLeft = 5;
+    let top10FoundRanks = new Set();
+    let top10RevealedAll = false;
+    let top10Score = 0;
+    let top10Submitted = false;
+    let top10LeaderboardCache = [];
 
-    let uwuCurrentRound = [];
-    let uwuNextRound = [];
-    let uwuMatchIndex = 0;
-    let uwuCategoryTitle = "";
-    let uwuActiveKey = "kasket";
-
-    function startUwufufu(categoryKey) {
-      uwuActiveKey = categoryKey;
-      ["kasket", "superlig", "world"].forEach(k => {
-        const btn = document.getElementById("tab-" + k);
-        if (btn) btn.classList.toggle("active-tab", k === categoryKey);
+    function sortTop10Entries(list) {
+      return [...list].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.foundCount !== a.foundCount) return b.foundCount - a.foundCount;
+        return b.timestamp - a.timestamp;
       });
-
-      const data = uwuDatasets[categoryKey];
-      uwuCategoryTitle = data.title;
-      uwuCurrentRound = [...data.items].sort(() => Math.random() - 0.5);
-      uwuNextRound = [];
-      uwuMatchIndex = 0;
-      renderUwufufuMatch();
     }
 
-    function renderContenderVisual(item, isChamp = false) {
-      if (item.image) {
-        const sizeStyle = isChamp ? "width:210px; height:210px; margin:0 auto 16px;" : "";
+    function readLocalTop10Leaderboard() {
+      try {
+        const raw = localStorage.getItem(TOP10_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocalTop10Leaderboard(list) {
+      localStorage.setItem(TOP10_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    async function fetchTop10Leaderboard() {
+      const localList = readLocalTop10Leaderboard();
+      if (!isCloudEnabled()) {
+        top10LeaderboardCache = sortTop10Entries(localList);
+        return top10LeaderboardCache;
+      }
+
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.top10Table}?select=*&order=score.desc,found_count.desc,created_at.desc`;
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("Top10 read failed");
+        const rows = await res.json();
+        const normalized = rows.map(r => ({
+          id: r.id,
+          username: r.username,
+          score: Number(r.score),
+          foundCount: Number(r.found_count),
+          timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+        }));
+        top10LeaderboardCache = sortTop10Entries(normalized);
+        writeLocalTop10Leaderboard(top10LeaderboardCache);
+        return top10LeaderboardCache;
+      } catch (e) {
+        top10LeaderboardCache = sortTop10Entries(localList);
+        return top10LeaderboardCache;
+      }
+    }
+
+    async function persistTop10Entry(entry) {
+      const updatedLocal = sortTop10Entries([...readLocalTop10Leaderboard(), entry]);
+      writeLocalTop10Leaderboard(updatedLocal);
+      top10LeaderboardCache = updatedLocal;
+
+      if (!isCloudEnabled()) return;
+
+      const summaryEl = document.getElementById("top10-summary");
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.top10Table}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            username: entry.username,
+            score: entry.score,
+            found_count: entry.foundCount
+          })
+        });
+        const responseText = await res.text();
+        if (!res.ok) {
+          if (summaryEl) {
+            summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
+          }
+          return;
+        }
+        await fetchTop10Leaderboard();
+        renderTop10Leaderboard();
+      } catch (e) {
+        if (summaryEl) {
+          summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
+        }
+      }
+    }
+
+    async function initTop10Game() {
+      const badge = document.getElementById("top10-storage-badge");
+      badge.textContent = isCloudEnabled()
+        ? "Ortak Veritabanı Aktif (Herkes Görür)"
+        : "Yerel Mod (Ortak Liste İçin CLOUD_CONFIG Gir)";
+
+      await fetchTop10Leaderboard();
+      renderTop10Leaderboard();
+
+      if (!top10ActiveUsername) {
+        document.getElementById("top10-username-step").classList.remove("hidden");
+        document.getElementById("top10-play-step").classList.add("hidden");
+        document.getElementById("top10-score").textContent = "0";
+        document.getElementById("top10-attempts").textContent = "5";
+      }
+    }
+
+    function startTop10Game() {
+      const input = document.getElementById("top10-username-input");
+      const errEl = document.getElementById("top10-username-error");
+      const username = input.value.trim();
+
+      if (!username) {
+        errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
+        return;
+      }
+
+      errEl.textContent = "";
+      top10ActiveUsername = username;
+      top10AttemptsLeft = 5;
+      top10FoundRanks = new Set();
+      top10RevealedAll = false;
+      top10Score = 0;
+      top10Submitted = false;
+
+      document.getElementById("top10-username-step").classList.add("hidden");
+      document.getElementById("top10-play-step").classList.remove("hidden");
+      document.getElementById("top10-active-user").textContent = top10ActiveUsername;
+      document.getElementById("top10-feedback").innerHTML = "";
+      document.getElementById("top10-finished-actions").classList.add("hidden");
+      document.getElementById("top10-reveal-btn").classList.add("hidden");
+      document.getElementById("top10-guess-input").disabled = false;
+      document.getElementById("top10-guess-btn").disabled = false;
+      document.getElementById("top10-guess-input").value = "";
+      document.getElementById("top10-guess-input").focus();
+
+      renderTop10Board();
+    }
+
+    function renderTop10Board() {
+      document.getElementById("top10-score").textContent = top10Score;
+      document.getElementById("top10-attempts").textContent = top10AttemptsLeft;
+      document.getElementById("top10-found-count").textContent = top10FoundRanks.size;
+
+      const slotsEl = document.getElementById("top10-slots");
+      slotsEl.innerHTML = top10Players.map(p => {
+        const isFound = top10FoundRanks.has(p.rank);
+        const slotClass = isFound ? "found" : (top10RevealedAll ? "revealed" : "");
+        const displayName = (isFound || top10RevealedAll) ? p.name : "???";
         return `
-          <div class="contender-photo-wrap" style="${sizeStyle}">
-            <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.src='${item.fallback}';" />
+          <div class="top10-slot ${slotClass}">
+            <span class="top10-rank">#${p.rank}</span>
+            <span class="top10-name">${displayName}</span>
+            <span class="top10-pts">${p.points}P</span>
           </div>
         `;
-      }
-      return `<div class="contender-emoji" style="${isChamp ? 'font-size:4.5rem;' : ''}">${item.emoji}</div>`;
+      }).join("");
     }
 
-    function renderUwufufuMatch() {
-      const arena = document.getElementById("uwu-arena");
-      const stageText = document.getElementById("uwu-stage-text");
+    async function submitTop10Guess() {
+      if (top10AttemptsLeft <= 0 || top10Submitted) return;
 
-      if (uwuCurrentRound.length === 1) {
-        const champ = uwuCurrentRound[0];
-        stageText.textContent = `${uwuCategoryTitle} — Şampiyon Belli Oldu!`;
-        arena.innerHTML = `
-          <div class="champion-box">
-            ${renderContenderVisual(champ, true)}
-            <h2 style="font-size:2rem; color:var(--gold-light); margin-bottom:8px;">🏆 ŞAMPİYON: ${champ.name}</h2>
-            <p style="color:var(--text-muted); margin-bottom:24px;">${champ.desc}</p>
-            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-              <button class="btn-primary" onclick="copyUwuResult('${champ.name}')">Sonucu Kopyala (Gruba At)</button>
-              <button class="btn-secondary" onclick="startUwufufu('${uwuActiveKey}')">Yeni Turnuva</button>
-            </div>
-            <div id="copy-toast" style="margin-top:12px; color:#A7F3D0; font-weight:600;"></div>
-          </div>
+      const input = document.getElementById("top10-guess-input");
+      const feedbackEl = document.getElementById("top10-feedback");
+      const normGuess = normalizeText(input.value);
+
+      if (!normGuess) {
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">Lütfen bir futbolcu adı yaz.</div>`;
+        return;
+      }
+
+      const matched = top10Players.find(p => {
+        const valid = [normalizeText(p.name), ...p.aliases.map(normalizeText)];
+        return valid.includes(normGuess);
+      });
+
+      top10AttemptsLeft--;
+      input.value = "";
+
+      if (matched && !top10FoundRanks.has(matched.rank)) {
+        top10FoundRanks.add(matched.rank);
+        top10Score += matched.points;
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-success">✅ Bildin! ${matched.rank}. sıradaki <strong>${matched.name}</strong> (+${matched.points} Puan)</div>`;
+      } else if (matched && top10FoundRanks.has(matched.rank)) {
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⚠️ ${matched.name} zaten bulundu! 1 hak gitti.</div>`;
+      } else {
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">❌ Listede yok! 1 hak gitti.</div>`;
+      }
+
+      renderTop10Board();
+
+      if (top10AttemptsLeft <= 0 || top10FoundRanks.size === top10Players.length) {
+        input.disabled = true;
+        document.getElementById("top10-guess-btn").disabled = true;
+        document.getElementById("top10-reveal-btn").classList.remove("hidden");
+        await finalizeTop10Player();
+      } else {
+        input.focus();
+      }
+    }
+
+    async function finalizeTop10Player() {
+      if (top10Submitted) return;
+      top10Submitted = true;
+
+      const entry = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        username: top10ActiveUsername,
+        score: top10Score,
+        foundCount: top10FoundRanks.size,
+        timestamp: Date.now()
+      };
+
+      await persistTop10Entry(entry);
+      renderTop10Leaderboard();
+
+      document.getElementById("top10-finished-actions").classList.remove("hidden");
+      document.getElementById("top10-summary").innerHTML =
+        `<strong>${top10ActiveUsername}</strong> için oyun bitti. Toplam Puanın: <strong>${top10Score}</strong> (Bulunan: <strong>${top10FoundRanks.size} / 10</strong>).`;
+    }
+
+    function revealAllTop10Answers() {
+      top10RevealedAll = true;
+      renderTop10Board();
+      document.getElementById("top10-reveal-btn").disabled = true;
+    }
+
+    function resetTop10ForNewPlayer() {
+      top10ActiveUsername = "";
+      top10AttemptsLeft = 5;
+      top10FoundRanks = new Set();
+      top10RevealedAll = false;
+      top10Score = 0;
+      top10Submitted = false;
+      document.getElementById("top10-username-input").value = "";
+      document.getElementById("top10-reveal-btn").disabled = false;
+      document.getElementById("top10-play-step").classList.add("hidden");
+      document.getElementById("top10-username-step").classList.remove("hidden");
+      document.getElementById("top10-username-input").focus();
+    }
+
+    function renderTop10Leaderboard() {
+      const tbody = document.getElementById("top10-leaderboard-body");
+      const board = top10LeaderboardCache.length > 0 ? top10LeaderboardCache : sortTop10Entries(readLocalTop10Leaderboard());
+
+      if (board.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+              Henüz hiçbir kullanıcı giriş yapmadı. İlk kullanıcı adını yazıp zirveye yerleş!
+            </td>
+          </tr>
         `;
         return;
       }
 
-      const totalMatches = uwuCurrentRound.length / 2;
-      const roundName = uwuCurrentRound.length === 2 ? "FİNAL MAÇI" :
-                        uwuCurrentRound.length === 4 ? "YARI FİNAL" : "ÇEYREK FİNAL";
-
-      stageText.textContent = `${uwuCategoryTitle} • ${roundName} (${uwuMatchIndex + 1}/${totalMatches})`;
-
-      const left = uwuCurrentRound[uwuMatchIndex * 2];
-      const right = uwuCurrentRound[uwuMatchIndex * 2 + 1];
-
-      arena.innerHTML = `
-        <div class="arena-vs">
-          <div class="contender-card" onclick="pickUwuWinner(0)">
-            ${renderContenderVisual(left)}
-            <div class="contender-name">${left.name}</div>
-            <div class="contender-desc">${left.desc}</div>
-          </div>
-          <div class="vs-badge">VS</div>
-          <div class="contender-card" onclick="pickUwuWinner(1)">
-            ${renderContenderVisual(right)}
-            <div class="contender-name">${right.name}</div>
-            <div class="contender-desc">${right.desc}</div>
-          </div>
-        </div>
-      `;
+      tbody.innerHTML = board.map((entry, idx) => {
+        const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+        return `
+          <tr class="${idx === 0 ? 'rank-1' : ''}">
+            <td>${medal}</td>
+            <td>${entry.username}</td>
+            <td>${entry.score}</td>
+            <td>${entry.foundCount} / ${top10Players.length}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    function pickUwuWinner(side) {
-      const winner = uwuCurrentRound[uwuMatchIndex * 2 + side];
-      uwuNextRound.push(winner);
-      uwuMatchIndex++;
-
-      if (uwuMatchIndex * 2 >= uwuCurrentRound.length) {
-        uwuCurrentRound = [...uwuNextRound];
-        uwuNextRound = [];
-        uwuMatchIndex = 0;
+    document.getElementById("top10-username-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startTop10Game();
       }
-      renderUwufufuMatch();
-    }
+    });
 
-    function copyUwuResult(champName) {
-      const text = `🏆 BACKOYUN Uwufufu (${uwuCategoryTitle}) Şampiyonum: ${champName}! Sen kimi seçerdin?`;
-      navigator.clipboard.writeText(text);
-      document.getElementById("copy-toast").textContent = "✅ Kopyalandı! WhatsApp grubuna yapıştırabilirsin.";
-    }
+    document.getElementById("top10-guess-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitTop10Guess();
+      }
+    });
 
     // ==========================================
     // 7. OYUN 5: SÜPER FUTBOL QUİZİ (LİDERLİKLİ)
