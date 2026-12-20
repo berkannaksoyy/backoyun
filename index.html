@@ -212,6 +212,8 @@
       border-radius: 20px;
       margin-bottom: 32px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .header-left {
@@ -237,6 +239,25 @@
       display: flex;
       gap: 10px;
       align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        padding: 14px 16px;
+      }
+
+      .header-actions {
+        position: static;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .header-actions .btn-secondary {
+        width: auto;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
     }
 
     .hero-banner {
@@ -929,7 +950,7 @@
           <div>
             <span class="game-icon">🧠</span>
             <h3>Quizball</h3>
-            <p>İyi bilen mi kazanır iyi sallayıp tutturan mı ?</p>
+            <p>İyi bilen mi, iyi sallayan mı?</p>
           </div>
           <button class="btn-primary">Quize Gir</button>
         </div>
@@ -1197,7 +1218,7 @@
       <div class="panel-header">
         <div>
           <h2>🧠 Quizball</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">İyi bilen mi kazanır iyi sallayıp tutturan mı ?</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">İyi bilen mi, iyi sallayan mı?</p>
         </div>
         <div class="score-pill">Soru: <span id="quiz-progress">0/10</span> | Puan: <span id="quiz-score">0</span></div>
       </div>
