@@ -521,9 +521,10 @@
     }
 
     .match-meta.single-line {
+      justify-content: center;
       flex-wrap: nowrap;
       white-space: nowrap;
-      font-size: clamp(0.72rem, 2.1vw, 0.85rem);
+      font-size: clamp(0.7rem, 2vw, 0.85rem);
       gap: 10px;
     }
 
@@ -589,6 +590,18 @@
       font-weight: 800;
       color: #FFFBEB;
       line-height: 1.45;
+      margin-top: 10px;
+      margin-bottom: 18px;
+    }
+
+    .fast-username-prompt {
+      font-size: clamp(0.88rem, 2.5vw, 1.2rem);
+      font-weight: 800;
+      color: #FFFBEB;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       margin-top: 10px;
       margin-bottom: 18px;
     }
@@ -843,6 +856,11 @@
       font-weight: 700;
       color: #FFFBEB;
       margin-bottom: 14px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .fast-timer-row {
@@ -962,11 +980,18 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
+    .fast-finish-user {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFBEB;
+      margin-top: 8px;
+    }
+
     .fast-score-hero {
       font-size: clamp(2.6rem, 7vw, 4rem);
       font-weight: 900;
       line-height: 1.05;
-      margin: 10px 0 6px;
+      margin: 10px 0 22px;
       background: linear-gradient(135deg, #FFFBEB 10%, #FDE047 55%, #F59E0B 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -1435,7 +1460,7 @@
         <div class="match-meta single-line">
           <span>100 SANİYE • DOĞRU CEVAP +5 SN &amp; 10 PUAN</span>
         </div>
-        <div class="closest-question-title" style="text-align:center;">Sıralamada gözükecek kullanıcı adınızı yazınız</div>
+        <div class="fast-username-prompt">Sıralamada gözükecek kullanıcı adınızı yazınız</div>
         <div class="fast-login-center">
           <input type="text" id="fast-username-input" placeholder="Kullanıcı adınız..." autocomplete="off" />
           <button class="btn-primary" onclick="startFastAttack()">Başla</button>
@@ -1446,9 +1471,8 @@
       <div id="fast-play-step" class="closest-box hidden">
         <div class="match-meta">
           <span>OYUNCU: <strong id="fast-active-user"></strong></span>
-          <span>KALAN: <strong id="fast-live-time-label">100</strong> sn</span>
         </div>
-        <div class="fast-question-line">Son 20 yılda (2006-2026) 4 büyüklerde oynamış Brezilyalılar</div>
+        <div class="fast-question-line">Son 20 yılda (2006-2026) dört büyüklerde oynamış Brezilyalılar</div>
 
         <div class="fast-timer-row">
           <div class="fast-ring-wrap">
@@ -1473,8 +1497,8 @@
 
       <div id="fast-finish-screen" class="fast-finish-screen hidden">
         <div style="font-size:0.9rem; font-weight:800; color:var(--gold-light); letter-spacing:1px;">SÜRE DOLDU</div>
+        <div class="fast-finish-user" id="fast-finish-user"></div>
         <div class="fast-score-hero"><span id="fast-final-score">0</span> PUAN</div>
-        <p style="color:var(--text-muted); margin-bottom:20px;" id="fast-summary"></p>
 
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
           <button class="btn-primary" id="fast-reveal-btn" onclick="toggleFastAllAnswers()">Cevapları Göster</button>
@@ -3267,12 +3291,10 @@
     function updateFastRingUI() {
       const ringEl = document.getElementById("fast-ring-progress");
       const timeText = document.getElementById("fast-time-text");
-      const liveLabel = document.getElementById("fast-live-time-label");
       if (!ringEl || !timeText) return;
 
       const leftSec = Math.ceil(getFastSecondsLeft());
       timeText.textContent = leftSec;
-      if (liveLabel) liveLabel.textContent = leftSec;
 
       const ratio = Math.max(0, Math.min(1, getFastSecondsLeft() / Math.max(fastMaxTimeRef, FAST_INITIAL_SECONDS)));
       ringEl.style.strokeDasharray = `${FAST_RING_CIRCUMFERENCE}`;
@@ -3368,7 +3390,6 @@
 
       if (!isCloudEnabled()) return;
 
-      const summaryEl = document.getElementById("fast-summary");
       try {
         const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.fastTable}`;
         const res = await fetch(endpoint, {
@@ -3385,20 +3406,10 @@
             correct_count: entry.correctCount
           })
         });
-        const responseText = await res.text();
-        if (!res.ok) {
-          if (summaryEl) {
-            summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
-          }
-          return;
-        }
+        if (!res.ok) return;
         await fetchFastLeaderboard();
         renderFastLeaderboard();
-      } catch (e) {
-        if (summaryEl) {
-          summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
-        }
-      }
+      } catch (e) {}
     }
 
     async function initFastAttackGame() {
@@ -3525,9 +3536,8 @@
       document.getElementById("fast-hud-pill").classList.add("hidden");
       document.getElementById("fast-play-step").classList.add("hidden");
       document.getElementById("fast-finish-screen").classList.remove("hidden");
+      document.getElementById("fast-finish-user").textContent = fastActiveUser;
       document.getElementById("fast-final-score").textContent = fastScore;
-      document.getElementById("fast-summary").innerHTML =
-        `<strong>${fastActiveUser}</strong> — Doğru: <strong>${fastCorrectCount}</strong> • Yanlış: <strong>${fastWrongCount}</strong>`;
 
       const entry = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
