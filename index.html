@@ -454,7 +454,7 @@
       color: #FECACA;
     }
 
-    /* OYUN 6: QUİZBALL */
+    /* OYUN 7: QUİZBALL */
     .quiz-question {
       font-size: 1.35rem;
       font-weight: 700;
@@ -1028,6 +1028,148 @@
       color: #ECFDF5;
     }
 
+    /* OYUN 8: HARF-SPACE */
+    .wordle-board {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 14px auto 20px;
+      max-width: 560px;
+    }
+
+    .wordle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .wordle-word-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .wordle-tile {
+      width: clamp(36px, 7.6vw, 48px);
+      height: clamp(42px, 8.6vw, 54px);
+      border-radius: 10px;
+      border: 2px solid rgba(253, 224, 71, 0.28);
+      background: rgba(15, 3, 7, 0.72);
+      color: #FFFBEB;
+      font-size: clamp(1.05rem, 3.2vw, 1.45rem);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      user-select: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .wordle-tile.filled {
+      border-color: var(--amber-orange);
+      background: rgba(60, 14, 28, 0.9);
+      transform: scale(1.03);
+    }
+
+    .wordle-tile.correct {
+      background: #15803D;
+      border-color: #86EFAC;
+      color: #ECFDF5;
+    }
+
+    .wordle-tile.present {
+      background: #D97706;
+      border-color: #FDE047;
+      color: #FFFBEB;
+    }
+
+    .wordle-tile.absent {
+      background: #27272A;
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #A1A1AA;
+    }
+
+    .wordle-keyboard {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin: 16px auto 8px;
+      max-width: 680px;
+    }
+
+    .wordle-key-row {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .wordle-key {
+      min-width: clamp(24px, 6.4vw, 42px);
+      height: clamp(42px, 8.2vw, 48px);
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 1px solid rgba(253, 224, 71, 0.26);
+      background: rgba(38, 10, 19, 0.9);
+      color: #FFFBEB;
+      font-size: clamp(0.76rem, 2.5vw, 0.96rem);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      user-select: none;
+    }
+
+    .wordle-key.wide {
+      min-width: clamp(56px, 14vw, 84px);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(158, 27, 50, 0.78));
+      border-color: var(--amber-orange);
+      color: var(--gold-light);
+    }
+
+    .wordle-key:hover:not(:disabled) {
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .wordle-key.correct {
+      background: #15803D;
+      border-color: #86EFAC;
+      color: #ECFDF5;
+    }
+
+    .wordle-key.present {
+      background: #D97706;
+      border-color: #FDE047;
+      color: #FFFBEB;
+    }
+
+    .wordle-key.absent {
+      background: #1F1F23;
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #71717A;
+    }
+
+    .wordle-reveal-card {
+      margin-top: 16px;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(42, 10, 20, 0.94), rgba(18, 4, 9, 0.98));
+      border: 1px solid var(--amber-orange);
+      text-align: center;
+    }
+
+    .wordle-reveal-name {
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 1.5px;
+      margin: 8px 0 14px;
+    }
+
     .leaderboard-card {
       background: rgba(15, 3, 7, 0.65);
       border: 1px solid rgba(253, 224, 71, 0.28);
@@ -1182,6 +1324,15 @@
             <p>İyi bilen mi, iyi sallayan mı?</p>
           </div>
           <button class="btn-primary">Quize Gir</button>
+        </div>
+
+        <div class="game-card" onclick="openGame('wordle')">
+          <div>
+            <span class="game-icon">🔠</span>
+            <h3>HARF-SPACE</h3>
+            <p>Bulduğun harflerle futbolcunun adını ortaya çıkarabilicek misin ? Cevabın evetse hadi göster kendini !</p>
+          </div>
+          <button class="btn-primary">Harfleri Çöz</button>
         </div>
       </div>
     </main>
@@ -1582,6 +1733,68 @@
       </div>
     </section>
 
+    <!-- OYUN 8: HARF-SPACE -->
+    <section id="game-wordle" class="game-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>🔠 HARF-SPACE</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Bulduğun harflerle futbolcunun adını ortaya çıkarabilicek misin ? Cevabın evetse hadi göster kendini !</p>
+        </div>
+        <div class="score-pill">Tahmin: <span id="wordle-attempt-num">0</span>/6 | Puan: <span id="wordle-score">0</span></div>
+      </div>
+
+      <div id="wordle-username-step" class="closest-box">
+        <div class="match-meta">
+          <span>KULLANICI GİRİŞİ</span>
+          <span>6 HAK • İPUÇSUZ</span>
+        </div>
+        <div class="closest-question-title">Başlamadan önce sıralamada görünecek kullanıcı adını yaz:</div>
+        <div class="guess-controls">
+          <input type="text" id="wordle-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
+          <button class="btn-primary" onclick="startWordleGame()">Oyuna Başla</button>
+        </div>
+        <div id="wordle-username-error" class="error-msg"></div>
+      </div>
+
+      <div id="wordle-play-step" class="closest-box hidden">
+        <div class="match-meta">
+          <span>OYUNCU: <strong id="wordle-active-user"></strong></span>
+          <span>KALAN HAK: <strong id="wordle-remaining">6</strong></span>
+        </div>
+
+        <div id="wordle-board" class="wordle-board"></div>
+        <div id="wordle-feedback" style="min-height:24px;"></div>
+        <div id="wordle-keyboard" class="wordle-keyboard"></div>
+
+        <div id="wordle-reveal-screen" class="wordle-reveal-card hidden">
+          <div style="font-size:0.9rem; font-weight:800; color:var(--gold-light); letter-spacing:1px;" id="wordle-reveal-heading">CEVABI GÖR</div>
+          <div class="wordle-reveal-name" id="wordle-reveal-name"></div>
+          <p style="color:var(--text-muted); margin-bottom:16px;" id="wordle-reveal-summary"></p>
+          <button class="btn-primary" onclick="resetWordleForNewPlayer()">Yeni Oyuncu</button>
+        </div>
+      </div>
+
+      <div class="leaderboard-card">
+        <div class="leaderboard-title">
+          <span>🏆 HARF-SPACE Liderlik Sıralaması</span>
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="wordle-storage-badge">Yüksek Puan Zirvede</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kullanıcı Adı</th>
+                <th>Puan</th>
+                <th>Tahmin</th>
+              </tr>
+            </thead>
+            <tbody id="wordle-leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <button class="btn-secondary" onclick="logout()">Çıkış</button>
       <span>BACKOYUN &copy; 2026</span>
@@ -1601,7 +1814,8 @@
       quizTable: "quiz_leaderboard",
       top10Table: "top10_leaderboard",
       eksikimTable: "eksikim_leaderboard",
-      fastTable: "fast_attack_leaderboard"
+      fastTable: "fast_attack_leaderboard",
+      wordleTable: "wordle_leaderboard"
     };
 
     function isCloudEnabled() {
@@ -1655,7 +1869,8 @@
       "game-top10",
       "game-eksikim",
       "game-fast",
-      "game-quiz"
+      "game-quiz",
+      "game-wordle"
     ];
 
     function showMenu() {
@@ -1690,6 +1905,9 @@
       } else if (gameName === "quiz") {
         document.getElementById("game-quiz").classList.remove("hidden");
         initQuizGame();
+      } else if (gameName === "wordle") {
+        document.getElementById("game-wordle").classList.remove("hidden");
+        initWordleGame();
       }
     }
 
@@ -3931,6 +4149,446 @@
       if (e.key === "Enter") {
         e.preventDefault();
         startQuizGame();
+      }
+    });
+
+    // ==========================================
+    // 10. OYUN 8: HARF-SPACE (BERKAN KUTLU)
+    // ==========================================
+    const WORDLE_TARGET_DISPLAY = "BERKAN KUTLU";
+    const WORDLE_WORDS = WORDLE_TARGET_DISPLAY.split(" ");
+    const WORDLE_TOTAL_LETTERS = WORDLE_WORDS.reduce((sum, w) => sum + w.length, 0);
+    const WORDLE_MAX_GUESSES = 6;
+    const WORDLE_POINTS_BY_ATTEMPT = [100, 90, 80, 70, 60, 50];
+    const WORDLE_STORAGE_KEY = "backoyun_wordle_leaderboard_v1";
+
+    const WORDLE_KEYBOARD_ROWS = [
+      ["E", "R", "T", "Y", "U", "I", "O", "P", "Ğ", "Ü"],
+      ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ş", "İ"],
+      ["ENTER", "Z", "C", "V", "B", "N", "M", "Ö", "Ç", "DEL"]
+    ];
+
+    let wordleActiveUser = "";
+    let wordleGuesses = [];
+    let wordleCurrentInput = "";
+    let wordleKeyStates = {};
+    let wordleGameOver = false;
+    let wordleScore = 0;
+    let wordleLeaderboardCache = [];
+
+    function toTrUpper(ch) {
+      return ch.toLocaleUpperCase("tr-TR");
+    }
+
+    function isValidWordleLetter(ch) {
+      const upper = toTrUpper(ch);
+      return WORDLE_KEYBOARD_ROWS.flat().includes(upper) && upper !== "ENTER" && upper !== "DEL";
+    }
+
+    function getWordleTargetLetters() {
+      return WORDLE_WORDS.join("").split("").map(toTrUpper);
+    }
+
+    function evaluateWordleGuess(guessLetters) {
+      const target = getWordleTargetLetters();
+      const states = Array(target.length).fill("absent");
+      const remainingCounts = {};
+
+      for (let i = 0; i < target.length; i++) {
+        if (guessLetters[i] === target[i]) {
+          states[i] = "correct";
+        } else {
+          const ch = target[i];
+          remainingCounts[ch] = (remainingCounts[ch] || 0) + 1;
+        }
+      }
+
+      for (let i = 0; i < target.length; i++) {
+        if (states[i] === "correct") continue;
+        const ch = guessLetters[i];
+        if (remainingCounts[ch] > 0) {
+          states[i] = "present";
+          remainingCounts[ch]--;
+        }
+      }
+
+      return states;
+    }
+
+    function updateWordleKeyboardStates(guessLetters, states) {
+      const priority = { absent: 1, present: 2, correct: 3 };
+      for (let i = 0; i < guessLetters.length; i++) {
+        const ch = guessLetters[i];
+        const nextState = states[i];
+        const prevState = wordleKeyStates[ch];
+        if (!prevState || priority[nextState] > priority[prevState]) {
+          wordleKeyStates[ch] = nextState;
+        }
+      }
+    }
+
+    function sortWordleEntries(list) {
+      return [...list].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.attempts !== b.attempts) return a.attempts - b.attempts;
+        return b.timestamp - a.timestamp;
+      });
+    }
+
+    function readLocalWordleLeaderboard() {
+      try {
+        const raw = localStorage.getItem(WORDLE_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocalWordleLeaderboard(list) {
+      localStorage.setItem(WORDLE_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    async function fetchWordleLeaderboard() {
+      const localList = readLocalWordleLeaderboard();
+      if (!isCloudEnabled()) {
+        wordleLeaderboardCache = sortWordleEntries(localList);
+        return wordleLeaderboardCache;
+      }
+
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.wordleTable}?select=*&order=score.desc,attempts.asc,created_at.desc`;
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("Wordle read failed");
+        const rows = await res.json();
+        const normalized = rows.map(r => ({
+          id: r.id,
+          username: r.username,
+          score: Number(r.score),
+          attempts: Number(r.attempts),
+          timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+        }));
+        wordleLeaderboardCache = sortWordleEntries(normalized);
+        writeLocalWordleLeaderboard(wordleLeaderboardCache);
+        return wordleLeaderboardCache;
+      } catch (e) {
+        wordleLeaderboardCache = sortWordleEntries(localList);
+        return wordleLeaderboardCache;
+      }
+    }
+
+    async function persistWordleEntry(entry) {
+      const updatedLocal = sortWordleEntries([...readLocalWordleLeaderboard(), entry]);
+      writeLocalWordleLeaderboard(updatedLocal);
+      wordleLeaderboardCache = updatedLocal;
+
+      if (!isCloudEnabled()) return;
+
+      const summaryEl = document.getElementById("wordle-reveal-summary");
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.wordleTable}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            username: entry.username,
+            score: entry.score,
+            attempts: entry.attempts
+          })
+        });
+        const responseText = await res.text();
+        if (!res.ok) {
+          if (summaryEl) {
+            summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
+          }
+          return;
+        }
+        await fetchWordleLeaderboard();
+        renderWordleLeaderboard();
+      } catch (e) {
+        if (summaryEl) {
+          summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
+        }
+      }
+    }
+
+    async function initWordleGame() {
+      const badge = document.getElementById("wordle-storage-badge");
+      badge.textContent = isCloudEnabled()
+        ? "Ortak Veritabanı Aktif (Herkes Görür)"
+        : "Yerel Mod";
+
+      await fetchWordleLeaderboard();
+      renderWordleLeaderboard();
+
+      if (!wordleActiveUser) {
+        document.getElementById("wordle-username-step").classList.remove("hidden");
+        document.getElementById("wordle-play-step").classList.add("hidden");
+        document.getElementById("wordle-attempt-num").textContent = "0";
+        document.getElementById("wordle-score").textContent = "0";
+      }
+    }
+
+    function startWordleGame() {
+      const input = document.getElementById("wordle-username-input");
+      const errEl = document.getElementById("wordle-username-error");
+      const username = input.value.trim();
+
+      if (!username) {
+        errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
+        return;
+      }
+
+      errEl.textContent = "";
+      wordleActiveUser = username;
+      wordleGuesses = [];
+      wordleCurrentInput = "";
+      wordleKeyStates = {};
+      wordleGameOver = false;
+      wordleScore = 0;
+
+      document.getElementById("wordle-username-step").classList.add("hidden");
+      document.getElementById("wordle-play-step").classList.remove("hidden");
+      document.getElementById("wordle-reveal-screen").classList.add("hidden");
+      document.getElementById("wordle-active-user").textContent = wordleActiveUser;
+      document.getElementById("wordle-feedback").innerHTML = "";
+      document.getElementById("wordle-score").textContent = "0";
+
+      renderWordleBoard();
+      renderWordleKeyboard();
+    }
+
+    function renderWordleBoard() {
+      const boardEl = document.getElementById("wordle-board");
+      document.getElementById("wordle-attempt-num").textContent = wordleGuesses.length;
+      document.getElementById("wordle-remaining").textContent = Math.max(0, WORDLE_MAX_GUESSES - wordleGuesses.length);
+
+      let html = "";
+      for (let rowIdx = 0; rowIdx < WORDLE_MAX_GUESSES; rowIdx++) {
+        const isSubmittedRow = rowIdx < wordleGuesses.length;
+        const isActiveRow = rowIdx === wordleGuesses.length && !wordleGameOver;
+        const submitted = isSubmittedRow ? wordleGuesses[rowIdx] : null;
+
+        let cursor = 0;
+        let groupsHtml = "";
+
+        for (const word of WORDLE_WORDS) {
+          let tilesHtml = "";
+          for (let i = 0; i < word.length; i++) {
+            const flatIdx = cursor + i;
+            let letter = "";
+            let cls = "wordle-tile";
+
+            if (isSubmittedRow) {
+              letter = submitted.letters[flatIdx] || "";
+              cls += ` ${submitted.states[flatIdx]}`;
+            } else if (isActiveRow && flatIdx < wordleCurrentInput.length) {
+              letter = wordleCurrentInput[flatIdx];
+              cls += " filled";
+            }
+            tilesHtml += `<div class="${cls}">${letter}</div>`;
+          }
+          cursor += word.length;
+          groupsHtml += `<div class="wordle-word-group">${tilesHtml}</div>`;
+        }
+
+        html += `<div class="wordle-row">${groupsHtml}</div>`;
+      }
+
+      boardEl.innerHTML = html;
+    }
+
+    function renderWordleKeyboard() {
+      const kbEl = document.getElementById("wordle-keyboard");
+      kbEl.innerHTML = WORDLE_KEYBOARD_ROWS.map(row => `
+        <div class="wordle-key-row">
+          ${row.map(key => {
+            const isWide = key === "ENTER" || key === "DEL";
+            const stateCls = !isWide && wordleKeyStates[key] ? ` ${wordleKeyStates[key]}` : "";
+            const label = key === "DEL" ? "⌫" : key === "ENTER" ? "GÖNDER" : key;
+            const disabledAttr = wordleGameOver ? "disabled" : "";
+            return `<button type="button" class="wordle-key${isWide ? " wide" : ""}${stateCls}" ${disabledAttr} onclick="handleWordleKey('${key}')">${label}</button>`;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    function handleWordleKey(key) {
+      if (wordleGameOver) return;
+
+      const feedbackEl = document.getElementById("wordle-feedback");
+      feedbackEl.innerHTML = "";
+
+      if (key === "DEL") {
+        wordleCurrentInput = wordleCurrentInput.slice(0, -1);
+        renderWordleBoard();
+        return;
+      }
+
+      if (key === "ENTER") {
+        submitWordleGuess();
+        return;
+      }
+
+      const upper = toTrUpper(key);
+      if (isValidWordleLetter(upper) && wordleCurrentInput.length < WORDLE_TOTAL_LETTERS) {
+        wordleCurrentInput += upper;
+        renderWordleBoard();
+      }
+    }
+
+    async function submitWordleGuess() {
+      if (wordleGameOver) return;
+
+      const feedbackEl = document.getElementById("wordle-feedback");
+      if (wordleCurrentInput.length < WORDLE_TOTAL_LETTERS) {
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">Eksik harf var! ${WORDLE_TOTAL_LETTERS} harfi tamamla.</div>`;
+        return;
+      }
+
+      const guessLetters = wordleCurrentInput.split("");
+      const states = evaluateWordleGuess(guessLetters);
+      const attemptIndex = wordleGuesses.length;
+
+      wordleGuesses.push({ letters: guessLetters, states });
+      updateWordleKeyboardStates(guessLetters, states);
+      wordleCurrentInput = "";
+
+      const isWin = states.every(s => s === "correct");
+      const isLastAttempt = wordleGuesses.length >= WORDLE_MAX_GUESSES;
+
+      if (isWin) {
+        wordleGameOver = true;
+        wordleScore = WORDLE_POINTS_BY_ATTEMPT[attemptIndex] || 50;
+        document.getElementById("wordle-score").textContent = wordleScore;
+        renderWordleBoard();
+        renderWordleKeyboard();
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-success">✅ Tebrikler! ${attemptIndex + 1}. tahminde bildin (+${wordleScore} Puan)</div>`;
+
+        await persistWordleEntry({
+          id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          username: wordleActiveUser,
+          score: wordleScore,
+          attempts: attemptIndex + 1,
+          timestamp: Date.now()
+        });
+        renderWordleLeaderboard();
+
+        document.getElementById("wordle-reveal-heading").textContent = "TEBRİKLER • CEVAP";
+        document.getElementById("wordle-reveal-name").textContent = WORDLE_TARGET_DISPLAY;
+        document.getElementById("wordle-reveal-summary").innerHTML =
+          `<strong>${wordleActiveUser}</strong>, <strong>${attemptIndex + 1}. tahminde</strong> bilerek <strong>${wordleScore} puan</strong> kazandı.`;
+        document.getElementById("wordle-reveal-screen").classList.remove("hidden");
+        return;
+      }
+
+      if (isLastAttempt) {
+        wordleGameOver = true;
+        wordleScore = 0;
+        document.getElementById("wordle-score").textContent = "0";
+        renderWordleBoard();
+        renderWordleKeyboard();
+        feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⛔ 6. tahminde bilinemedi! 0 Puan.</div>`;
+
+        await persistWordleEntry({
+          id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          username: wordleActiveUser,
+          score: 0,
+          attempts: WORDLE_MAX_GUESSES,
+          timestamp: Date.now()
+        });
+        renderWordleLeaderboard();
+
+        document.getElementById("wordle-reveal-heading").textContent = "CEVABI GÖR";
+        document.getElementById("wordle-reveal-name").textContent = WORDLE_TARGET_DISPLAY;
+        document.getElementById("wordle-reveal-summary").innerHTML =
+          `<strong>${wordleActiveUser}</strong> için haklar bitti (<strong>0 puan</strong>).`;
+        document.getElementById("wordle-reveal-screen").classList.remove("hidden");
+        return;
+      }
+
+      renderWordleBoard();
+      renderWordleKeyboard();
+    }
+
+    function resetWordleForNewPlayer() {
+      wordleActiveUser = "";
+      wordleGuesses = [];
+      wordleCurrentInput = "";
+      wordleKeyStates = {};
+      wordleGameOver = false;
+      wordleScore = 0;
+      document.getElementById("wordle-username-input").value = "";
+      document.getElementById("wordle-reveal-screen").classList.add("hidden");
+      document.getElementById("wordle-play-step").classList.add("hidden");
+      document.getElementById("wordle-username-step").classList.remove("hidden");
+      document.getElementById("wordle-username-input").focus();
+    }
+
+    function renderWordleLeaderboard() {
+      const tbody = document.getElementById("wordle-leaderboard-body");
+      const board = wordleLeaderboardCache.length > 0 ? wordleLeaderboardCache : sortWordleEntries(readLocalWordleLeaderboard());
+
+      if (board.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+              Henüz kayıt yok. İlk kullanıcı adını yazıp zirveye yerleş!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = board.map((entry, idx) => {
+        const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+        return `
+          <tr class="${idx === 0 ? 'rank-1' : ''}">
+            <td>${medal}</td>
+            <td>${entry.username}</td>
+            <td>${entry.score}</td>
+            <td>${entry.attempts} / ${WORDLE_MAX_GUESSES}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("wordle-username-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startWordleGame();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const wordlePanel = document.getElementById("game-wordle");
+      if (!wordlePanel || wordlePanel.classList.contains("hidden")) return;
+      if (document.getElementById("wordle-play-step").classList.contains("hidden")) return;
+      if (wordleGameOver) return;
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        handleWordleKey("DEL");
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        handleWordleKey("ENTER");
+      } else if (e.key.length === 1) {
+        const upper = toTrUpper(e.key);
+        if (isValidWordleLetter(upper)) {
+          e.preventDefault();
+          handleWordleKey(upper);
+        }
       }
     });
   </script>
