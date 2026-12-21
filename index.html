@@ -454,7 +454,7 @@
       color: #FECACA;
     }
 
-    /* OYUN 6: Quizball */
+    /* OYUN 6: QUİZBALL */
     .quiz-question {
       font-size: 1.35rem;
       font-weight: 700;
@@ -817,6 +817,140 @@
       font-weight: 700;
     }
 
+    /* OYUN 7: HIZLI ATAK */
+    .fast-timer-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .fast-ring-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fast-ring-svg {
+      width: 92px;
+      height: 92px;
+      transform: rotate(-90deg);
+    }
+
+    .fast-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 7;
+    }
+
+    .fast-ring-progress {
+      fill: none;
+      stroke: #10B981;
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
+    }
+
+    .fast-ring-time {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #ECFDF5;
+      line-height: 1;
+    }
+
+    .fast-ring-time span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #A7F3D0;
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .fast-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fast-input-wrap input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .fast-answers-feed {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      min-height: 36px;
+    }
+
+    .fast-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fast-chip.correct {
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid #10B981;
+      color: #A7F3D0;
+    }
+
+    .fast-chip.wrong {
+      background: rgba(239, 68, 68, 0.24);
+      border: 1px solid #EF4444;
+      color: #FECACA;
+    }
+
+    .fast-all-answers {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(15, 3, 7, 0.72);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+    }
+
+    .fast-all-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .fast-answer-tag {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(255, 251, 235, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.2);
+      color: #FFFBEB;
+    }
+
+    .fast-answer-tag.hit {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #10B981;
+      color: #ECFDF5;
+    }
+
     .leaderboard-card {
       background: rgba(15, 3, 7, 0.65);
       border: 1px solid rgba(253, 224, 71, 0.28);
@@ -955,10 +1089,19 @@
           <button class="btn-primary">Kadroya Gir</button>
         </div>
 
+        <div class="game-card" onclick="openGame('fast')">
+          <div>
+            <span class="game-icon">⚡️</span>
+            <h3>HIZLI ATAK</h3>
+            <p>Bilgini zamana karşı test et. Hızlı olan kazanır. Her cevapta +5 saniye avantajı kap.</p>
+          </div>
+          <button class="btn-primary">Atağa Kalk</button>
+        </div>
+
         <div class="game-card" onclick="openGame('quiz')">
           <div>
             <span class="game-icon">🧠</span>
-            <h3>Quizball</h3>
+            <h3>QUİZBALL</h3>
             <p>İyi bilen mi, iyi sallayan mı?</p>
           </div>
           <button class="btn-primary">Quize Gir</button>
@@ -1222,11 +1365,99 @@
       </div>
     </section>
 
-    <!-- OYUN 6: QUIZBALL -->
+    <!-- OYUN 6: HIZLI ATAK -->
+    <section id="game-fast" class="game-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>⚡️ HIZLI ATAK</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Bilgini zamana karşı test et. Hızlı olan kazanır. Her cevapta +5 saniye avantajı kap.</p>
+        </div>
+        <div class="score-pill">Puan: <span id="fast-score">0</span> | Doğru: <span id="fast-correct-count">0</span> | Yanlış: <span id="fast-wrong-count">0</span></div>
+      </div>
+
+      <div id="fast-username-step" class="closest-box">
+        <div class="match-meta">
+          <span>KULLANICI GİRİŞİ</span>
+          <span>100 SANİYE • DOĞRU CEVAP +5 SN &amp; +10 PUAN</span>
+        </div>
+        <div class="closest-question-title">Son 20 yılda (2006–2026) dört büyüklerde oynamış Brezilyalı futbolcular</div>
+        <div class="guess-controls">
+          <input type="text" id="fast-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
+          <button class="btn-primary" onclick="startFastAttack()">Başla</button>
+        </div>
+        <div id="fast-username-error" class="error-msg"></div>
+      </div>
+
+      <div id="fast-play-step" class="closest-box hidden">
+        <div class="match-meta">
+          <span>OYUNCU: <strong id="fast-active-user"></strong></span>
+          <span>SORU: 2006–2026 DÖRT BÜYÜKLERDEKİ BREZİLYALILAR</span>
+        </div>
+
+        <div class="fast-timer-row">
+          <div class="fast-ring-wrap">
+            <svg class="fast-ring-svg" viewBox="0 0 100 100">
+              <circle class="fast-ring-track" cx="50" cy="50" r="44"></circle>
+              <circle class="fast-ring-progress" id="fast-ring-progress" cx="50" cy="50" r="44"></circle>
+            </svg>
+            <div class="fast-ring-time">
+              <div id="fast-time-text">100</div>
+              <span>SANİYE</span>
+            </div>
+          </div>
+
+          <div class="fast-input-wrap">
+            <input type="text" id="fast-guess-input" placeholder="Futbolcu adını yaz ve Enter'a bas..." autocomplete="off" />
+            <button class="btn-primary" id="fast-guess-btn" onclick="submitFastGuess()">Gönder</button>
+          </div>
+        </div>
+
+        <div id="fast-answers-feed" class="fast-answers-feed"></div>
+
+        <div id="fast-finished-actions" class="hidden" style="margin-top:20px; text-align:center;">
+          <h3 style="font-size:1.5rem; color:var(--gold-light); margin-bottom:8px;">⏱️ Süre Doldu!</h3>
+          <p style="color:var(--text-muted); margin-bottom:14px;" id="fast-summary"></p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-secondary" id="fast-reveal-btn" onclick="toggleFastAllAnswers()">Tüm Doğru Cevapları Gör</button>
+            <button class="btn-primary" onclick="resetFastAttack()">Başka Oyuncu Gir</button>
+          </div>
+        </div>
+
+        <div id="fast-all-answers" class="fast-all-answers hidden">
+          <div style="font-weight:800; color:var(--gold-light); font-size:0.95rem;">
+            Tüm Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
+          </div>
+          <div id="fast-all-grid" class="fast-all-grid"></div>
+        </div>
+      </div>
+
+      <div class="leaderboard-card">
+        <div class="leaderboard-title">
+          <span>🏆 HIZLI ATAK Liderlik Sıralaması</span>
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="fast-storage-badge">Yüksek Puan Zirvede</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kullanıcı Adı</th>
+                <th>Puan</th>
+                <th>Doğru</th>
+                <th>Yanlış</th>
+              </tr>
+            </thead>
+            <tbody id="fast-leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OYUN 7: QUİZBALL -->
     <section id="game-quiz" class="game-panel hidden">
       <div class="panel-header">
         <div>
-          <h2>🧠 Quizball</h2>
+          <h2>🧠 QUİZBALL</h2>
           <p style="color: var(--text-muted); font-size: 0.9rem;">İyi bilen mi, iyi sallayan mı?</p>
         </div>
         <div class="score-pill">Soru: <span id="quiz-progress">0/10</span> | Puan: <span id="quiz-score">0</span></div>
@@ -1256,7 +1487,7 @@
 
       <div class="leaderboard-card">
         <div class="leaderboard-title">
-          <span>🏆 Quizball Liderlik Sıralaması</span>
+          <span>🏆 QUİZBALL Liderlik Sıralaması</span>
           <span style="font-size:0.82rem; color:var(--text-muted);" id="quiz-storage-badge">Yüksek Puan Zirvede</span>
         </div>
         <div style="overflow-x:auto;">
@@ -1293,7 +1524,8 @@
       table: "closest_leaderboard",
       quizTable: "quiz_leaderboard",
       top10Table: "top10_leaderboard",
-      eksikimTable: "eksikim_leaderboard"
+      eksikimTable: "eksikim_leaderboard",
+      fastTable: "fast_attack_leaderboard"
     };
 
     function isCloudEnabled() {
@@ -1346,16 +1578,19 @@
       "game-closest",
       "game-top10",
       "game-eksikim",
+      "game-fast",
       "game-quiz"
     ];
 
     function showMenu() {
+      stopFastTimer();
       document.getElementById("menu-view").classList.remove("hidden");
       document.getElementById("back-menu-btn").classList.add("hidden");
       ALL_GAME_PANELS.forEach(id => document.getElementById(id).classList.add("hidden"));
     }
 
     function openGame(gameName) {
+      stopFastTimer();
       document.getElementById("menu-view").classList.add("hidden");
       document.getElementById("back-menu-btn").classList.remove("hidden");
       ALL_GAME_PANELS.forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -1375,6 +1610,9 @@
       } else if (gameName === "eksikim") {
         document.getElementById("game-eksikim").classList.remove("hidden");
         initEksikimGame();
+      } else if (gameName === "fast") {
+        document.getElementById("game-fast").classList.remove("hidden");
+        initFastAttackGame();
       } else if (gameName === "quiz") {
         document.getElementById("game-quiz").classList.remove("hidden");
         initQuizGame();
@@ -1390,7 +1628,13 @@
         .replace(/ı/g, "i")
         .replace(/ö/g, "o")
         .replace(/ç/g, "c")
+        .replace(/á|à|â|ã/g, "a")
+        .replace(/é|è|ê/g, "e")
+        .replace(/í|ì|î/g, "i")
+        .replace(/ó|ò|ô|õ/g, "o")
+        .replace(/ú|ù|û/g, "u")
         .replace(/[^a-z0-9\s]/g, "")
+        .replace(/\s+/g, " ")
         .trim();
     }
 
@@ -2416,7 +2660,7 @@
     });
 
     // ==========================================
-    // 7. OYUN 5: EKSİKİM ? (AYRI GÖRSELLER ÜZERİNDE OVERLAY)
+    // 7. OYUN 5: EKSİKİM ? (GÜNCEL KOORDİNATLAR)
     // ==========================================
     const eksikimMatches = [
       {
@@ -2873,7 +3117,422 @@
     });
 
     // ==========================================
-    // 8. OYUN 6: QUIZBALL (LİDERLİKLİ)
+    // 8. OYUN 6: HIZLI ATAK
+    // ==========================================
+    const FAST_PLAYERS_LIST = [
+      { display: "Alex de Souza", aliases: ["alex", "alex de souza"] },
+      { display: "Roberto Carlos", aliases: ["roberto carlos", "carlos"] },
+      { display: "Edu Dracena", aliases: ["edu dracena", "dracena"] },
+      { display: "Deivid de Souza", aliases: ["deivid", "deivid de souza"] },
+      { display: "Gökçek Vederson", aliases: ["vederson", "wederson", "gokcek vederson"] },
+      { display: "Fabio Bilica", aliases: ["bilica", "fabio bilica"] },
+      { display: "André Santos", aliases: ["andre santos"] },
+      { display: "Cristian Baroni", aliases: ["cristian", "cristian baroni", "baroni"] },
+      { display: "Diego Ribas", aliases: ["diego ribas", "diego"] },
+      { display: "Fabiano Ribeiro", aliases: ["fabiano ribeiro", "fabiano"] },
+      { display: "Fernandão", aliases: ["fernandao"] },
+      { display: "Josef de Souza", aliases: ["josef", "josef de souza", "souza"] },
+      { display: "Giuliano", aliases: ["giuliano"] },
+      { display: "Jailson", aliases: ["jailson"] },
+      { display: "Luiz Gustavo", aliases: ["luiz gustavo"] },
+      { display: "Mauricio Lemos", aliases: ["lemos", "mauricio lemos"] },
+      { display: "Lincoln Henrique", aliases: ["lincoln henrique"] },
+      { display: "Gustavo Henrique", aliases: ["gustavo henrique"] },
+      { display: "Rodrigo Becão", aliases: ["becao", "rodrigo becao"] },
+      { display: "Fred", aliases: ["fred"] },
+      { display: "Diego Carlos", aliases: ["diego carlos"] },
+      { display: "Anderson Talisca", aliases: ["talisca", "anderson talisca"] },
+      { display: "Cassio Lincoln", aliases: ["cassio lincoln", "lincoln"] },
+      { display: "Elano Blumer", aliases: ["elano", "elano blumer"] },
+      { display: "Jô", aliases: ["jo"] },
+      { display: "Felipe Melo", aliases: ["felipe melo", "melo"] },
+      { display: "Cris", aliases: ["cris"] },
+      { display: "Alex Telles", aliases: ["alex telles", "telles"] },
+      { display: "Maicon Roque", aliases: ["maicon", "maicon roque"] },
+      { display: "Mariano Filho", aliases: ["mariano", "mariano filho"] },
+      { display: "Fernando Reges", aliases: ["fernando", "fernando reges"] },
+      { display: "Marcão Teixeira", aliases: ["marcao", "marcao teixeira"] },
+      { display: "Gustavo Assunção", aliases: ["gustavo assuncao", "assuncao"] },
+      { display: "Tetê", aliases: ["tete"] },
+      { display: "Carlos Vinícius", aliases: ["carlos vinicius"] },
+      { display: "Gabriel Sara", aliases: ["gabriel sara", "sara"] },
+      { display: "Bobô", aliases: ["bobo"] },
+      { display: "Mert Nobre", aliases: ["mert nobre", "marcio nobre", "nobre"] },
+      { display: "Ricardinho", aliases: ["ricardinho"] },
+      { display: "Rodrigo Tabata", aliases: ["tabata", "rodrigo tabata"] },
+      { display: "Sidnei", aliases: ["sidnei"] },
+      { display: "Edú", aliases: ["edu"] },
+      { display: "Dentinho", aliases: ["dentinho"] },
+      { display: "Ramon Motta", aliases: ["ramon motta", "ramon"] },
+      { display: "Rhodolfo", aliases: ["rhodolfo"] },
+      { display: "Marcelo Guedes", aliases: ["marcelo", "marcelo guedes"] },
+      { display: "Adriano Correia", aliases: ["adriano", "adriano correia"] },
+      { display: "Vágner Love", aliases: ["vagner love", "love"] },
+      { display: "Douglas", aliases: ["douglas"] },
+      { display: "Victor Ruiz", aliases: ["victor ruiz", "ruiz"] },
+      { display: "Welinton", aliases: ["welinton", "wellington"] },
+      { display: "Alex Teixeira", aliases: ["alex teixeira", "teixeira"] },
+      { display: "Gabriel Paulista", aliases: ["gabriel paulista", "paulista"] },
+      { display: "Jefferson", aliases: ["jefferson"] },
+      { display: "Fabiano Eller", aliases: ["fabiano eller", "eller"] },
+      { display: "Marcelinho", aliases: ["marcelinho"] },
+      { display: "Alanzinho", aliases: ["alanzinho"] },
+      { display: "Henrique", aliases: ["henrique"] },
+      { display: "Flávio", aliases: ["flavio"] },
+      { display: "Marlon", aliases: ["marlon"] },
+      { display: "Vitor Hugo", aliases: ["vitor hugo"] },
+      { display: "Bruno Peres", aliases: ["bruno peres", "peres"] },
+      { display: "Joaquim", aliases: ["joaquim"] },
+      { display: "Felipe Augusto", aliases: ["felipe augusto"] },
+      { display: "Fabinho", aliases: ["fabinho"] }
+    ];
+
+    const FAST_STORAGE_KEY = "backoyun_fast_attack_leaderboard_v1";
+    const FAST_RING_CIRCUMFERENCE = 2 * Math.PI * 44;
+    const FAST_INITIAL_SECONDS = 100;
+
+    let fastActiveUser = "";
+    let fastTimeLeft = FAST_INITIAL_SECONDS;
+    let fastMaxTimeRef = FAST_INITIAL_SECONDS;
+    let fastTimerInterval = null;
+    let fastScore = 0;
+    let fastCorrectCount = 0;
+    let fastWrongCount = 0;
+    let fastFoundNames = new Set();
+    let fastRunning = false;
+    let fastLeaderboardCache = [];
+
+    function stopFastTimer() {
+      if (fastTimerInterval) {
+        clearInterval(fastTimerInterval);
+        fastTimerInterval = null;
+      }
+    }
+
+    function updateFastRingUI() {
+      const ringEl = document.getElementById("fast-ring-progress");
+      const timeText = document.getElementById("fast-time-text");
+      if (!ringEl || !timeText) return;
+
+      timeText.textContent = Math.max(0, Math.ceil(fastTimeLeft));
+      const ratio = Math.max(0, Math.min(1, fastTimeLeft / Math.max(fastMaxTimeRef, FAST_INITIAL_SECONDS)));
+      ringEl.style.strokeDasharray = `${FAST_RING_CIRCUMFERENCE}`;
+      ringEl.style.strokeDashoffset = `${FAST_RING_CIRCUMFERENCE * (1 - ratio)}`;
+
+      if (fastTimeLeft <= 15) {
+        ringEl.style.stroke = "#EF4444";
+      } else if (fastTimeLeft <= 35) {
+        ringEl.style.stroke = "#F59E0B";
+      } else {
+        ringEl.style.stroke = "#10B981";
+      }
+    }
+
+    function sortFastEntries(list) {
+      return [...list].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.correctCount !== a.correctCount) return b.correctCount - a.correctCount;
+        return a.wrongCount - b.wrongCount;
+      });
+    }
+
+    function readLocalFastLeaderboard() {
+      try {
+        const raw = localStorage.getItem(FAST_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocalFastLeaderboard(list) {
+      localStorage.setItem(FAST_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    async function fetchFastLeaderboard() {
+      const localList = readLocalFastLeaderboard();
+      if (!isCloudEnabled()) {
+        fastLeaderboardCache = sortFastEntries(localList);
+        return fastLeaderboardCache;
+      }
+
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.fastTable}?select=*&order=score.desc,correct_count.desc,wrong_count.asc,created_at.desc`;
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("Fast read failed");
+        const rows = await res.json();
+        const normalized = rows.map(r => ({
+          id: r.id,
+          username: r.username,
+          score: Number(r.score),
+          correctCount: Number(r.correct_count),
+          wrongCount: Number(r.wrong_count),
+          timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+        }));
+        fastLeaderboardCache = sortFastEntries(normalized);
+        writeLocalFastLeaderboard(fastLeaderboardCache);
+        return fastLeaderboardCache;
+      } catch (e) {
+        fastLeaderboardCache = sortFastEntries(localList);
+        return fastLeaderboardCache;
+      }
+    }
+
+    async function persistFastEntry(entry) {
+      const updatedLocal = sortFastEntries([...readLocalFastLeaderboard(), entry]);
+      writeLocalFastLeaderboard(updatedLocal);
+      fastLeaderboardCache = updatedLocal;
+
+      if (!isCloudEnabled()) return;
+
+      const summaryEl = document.getElementById("fast-summary");
+      try {
+        const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.fastTable}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "apikey": CLOUD_CONFIG.anonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            username: entry.username,
+            score: entry.score,
+            correct_count: entry.correctCount,
+            wrong_count: entry.wrongCount
+          })
+        });
+        const responseText = await res.text();
+        if (!res.ok) {
+          if (summaryEl) {
+            summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
+          }
+          return;
+        }
+        await fetchFastLeaderboard();
+        renderFastLeaderboard();
+      } catch (e) {
+        if (summaryEl) {
+          summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
+        }
+      }
+    }
+
+    async function initFastAttackGame() {
+      const badge = document.getElementById("fast-storage-badge");
+      badge.textContent = isCloudEnabled()
+        ? "Ortak Veritabanı Aktif (Herkes Görür)"
+        : "Yerel Mod";
+
+      await fetchFastLeaderboard();
+      renderFastLeaderboard();
+
+      if (!fastRunning && !fastActiveUser) {
+        document.getElementById("fast-username-step").classList.remove("hidden");
+        document.getElementById("fast-play-step").classList.add("hidden");
+      }
+    }
+
+    function startFastAttack() {
+      const input = document.getElementById("fast-username-input");
+      const errEl = document.getElementById("fast-username-error");
+      const username = input.value.trim();
+
+      if (!username) {
+        errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
+        return;
+      }
+
+      errEl.textContent = "";
+      stopFastTimer();
+
+      fastActiveUser = username;
+      fastTimeLeft = FAST_INITIAL_SECONDS;
+      fastMaxTimeRef = FAST_INITIAL_SECONDS;
+      fastScore = 0;
+      fastCorrectCount = 0;
+      fastWrongCount = 0;
+      fastFoundNames = new Set();
+      fastRunning = true;
+
+      document.getElementById("fast-username-step").classList.add("hidden");
+      document.getElementById("fast-play-step").classList.remove("hidden");
+      document.getElementById("fast-active-user").textContent = fastActiveUser;
+      document.getElementById("fast-score").textContent = "0";
+      document.getElementById("fast-correct-count").textContent = "0";
+      document.getElementById("fast-wrong-count").textContent = "0";
+      document.getElementById("fast-answers-feed").innerHTML = "";
+      document.getElementById("fast-finished-actions").classList.add("hidden");
+      document.getElementById("fast-all-answers").classList.add("hidden");
+      document.getElementById("fast-reveal-btn").textContent = "Tüm Doğru Cevapları Gör";
+
+      const guessInput = document.getElementById("fast-guess-input");
+      const guessBtn = document.getElementById("fast-guess-btn");
+      guessInput.disabled = false;
+      guessBtn.disabled = false;
+      guessInput.value = "";
+      guessInput.focus();
+
+      updateFastRingUI();
+
+      fastTimerInterval = setInterval(() => {
+        fastTimeLeft -= 1;
+        updateFastRingUI();
+        if (fastTimeLeft <= 0) {
+          finishFastAttack();
+        }
+      }, 1000);
+    }
+
+    function submitFastGuess() {
+      if (!fastRunning) return;
+
+      const input = document.getElementById("fast-guess-input");
+      const rawText = input.value.trim();
+      const normGuess = normalizeText(rawText);
+      if (!normGuess) return;
+
+      input.value = "";
+      const feed = document.getElementById("fast-answers-feed");
+
+      const matched = FAST_PLAYERS_LIST.find(p => {
+        const valid = [normalizeText(p.display), ...p.aliases.map(normalizeText)];
+        return valid.includes(normGuess);
+      });
+
+      if (matched && !fastFoundNames.has(matched.display)) {
+        fastFoundNames.add(matched.display);
+        fastScore += 10;
+        fastCorrectCount++;
+        fastTimeLeft += 5;
+        if (fastTimeLeft > fastMaxTimeRef) fastMaxTimeRef = fastTimeLeft;
+
+        feed.innerHTML = `<span class="fast-chip correct">✅ ${matched.display} (+5sn / +10P)</span>` + feed.innerHTML;
+      } else if (matched && fastFoundNames.has(matched.display)) {
+        fastWrongCount++;
+        feed.innerHTML = `<span class="fast-chip wrong">⚠️ ${matched.display} (Zaten girildi)</span>` + feed.innerHTML;
+      } else {
+        fastWrongCount++;
+        feed.innerHTML = `<span class="fast-chip wrong">❌ ${rawText}</span>` + feed.innerHTML;
+      }
+
+      document.getElementById("fast-score").textContent = fastScore;
+      document.getElementById("fast-correct-count").textContent = fastCorrectCount;
+      document.getElementById("fast-wrong-count").textContent = fastWrongCount;
+      updateFastRingUI();
+      input.focus();
+    }
+
+    async function finishFastAttack() {
+      if (!fastRunning) return;
+      fastRunning = false;
+      stopFastTimer();
+      fastTimeLeft = 0;
+      updateFastRingUI();
+
+      document.getElementById("fast-guess-input").disabled = true;
+      document.getElementById("fast-guess-btn").disabled = true;
+      document.getElementById("fast-finished-actions").classList.remove("hidden");
+      document.getElementById("fast-summary").innerHTML =
+        `<strong>${fastActiveUser}</strong> için süre doldu! Puan: <strong>${fastScore}</strong> • Doğru: <strong>${fastCorrectCount}</strong> • Yanlış: <strong>${fastWrongCount}</strong>`;
+
+      const entry = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        username: fastActiveUser,
+        score: fastScore,
+        correctCount: fastCorrectCount,
+        wrongCount: fastWrongCount,
+        timestamp: Date.now()
+      };
+
+      await persistFastEntry(entry);
+      renderFastLeaderboard();
+    }
+
+    function toggleFastAllAnswers() {
+      const box = document.getElementById("fast-all-answers");
+      const btn = document.getElementById("fast-reveal-btn");
+      const isHidden = box.classList.contains("hidden");
+
+      if (isHidden) {
+        document.getElementById("fast-total-answers-count").textContent = FAST_PLAYERS_LIST.length;
+        document.getElementById("fast-all-grid").innerHTML = FAST_PLAYERS_LIST.map(p => {
+          const isHit = fastFoundNames.has(p.display);
+          return `<span class="fast-answer-tag ${isHit ? 'hit' : ''}">${isHit ? '✅ ' : ''}${p.display}</span>`;
+        }).join("");
+        box.classList.remove("hidden");
+        btn.textContent = "Cevapları Gizle";
+      } else {
+        box.classList.add("hidden");
+        btn.textContent = "Tüm Doğru Cevapları Gör";
+      }
+    }
+
+    function resetFastAttack() {
+      stopFastTimer();
+      fastActiveUser = "";
+      fastRunning = false;
+      document.getElementById("fast-username-input").value = "";
+      document.getElementById("fast-play-step").classList.add("hidden");
+      document.getElementById("fast-username-step").classList.remove("hidden");
+      document.getElementById("fast-score").textContent = "0";
+      document.getElementById("fast-correct-count").textContent = "0";
+      document.getElementById("fast-wrong-count").textContent = "0";
+      document.getElementById("fast-username-input").focus();
+    }
+
+    function renderFastLeaderboard() {
+      const tbody = document.getElementById("fast-leaderboard-body");
+      const board = fastLeaderboardCache.length > 0 ? fastLeaderboardCache : sortFastEntries(readLocalFastLeaderboard());
+
+      if (board.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">
+              Henüz kayıt yok. İlk kullanıcı adını yazıp zirveye yerleş!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = board.map((entry, idx) => {
+        const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+        return `
+          <tr class="${idx === 0 ? 'rank-1' : ''}">
+            <td>${medal}</td>
+            <td>${entry.username}</td>
+            <td>${entry.score}</td>
+            <td>${entry.correctCount}</td>
+            <td>${entry.wrongCount}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("fast-username-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startFastAttack();
+      }
+    });
+
+    document.getElementById("fast-guess-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitFastGuess();
+      }
+    });
+
+    // ==========================================
+    // 9. OYUN 7: QUİZBALL (LİDERLİKLİ)
     // ==========================================
     const quizQuestions = [
       {
