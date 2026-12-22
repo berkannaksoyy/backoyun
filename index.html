@@ -10150,13 +10150,9 @@ const q = normalizeText(rawName);
 
 if (!q) return null;
 
-// Önce tam eşleşme ara
-
 const exact = ENLER_TURKEY_PLAYERS.find(p => normalizeText(p.name) === q);
 
 if (exact) return exact;
-
-// Sonra soyad / tek kelime veya kapsama eşleşmesi ara
 
 return ENLER_TURKEY_PLAYERS.find(p => {
 
@@ -10172,35 +10168,28 @@ return parts.includes(q) || (q.length >= 4 && norm.includes(q));
 
 
 
-// HİBRİT DOĞRULAMA: Önce 120 kişilik yerel liste, yoksa Supabase Gemini Edge Function
+// Sadece yerel listede YOKSA Edge Function'a source: "html" ile git
+async function verifyPlayerWithGemini(playerName, slot) {
 
-async function verifyPlayerHybrid(playerName, slot) {
-
-const localHit = findLocalTurkeyPlayer(playerName);
-
-if (localHit) {
-
-const positionOk = localHit.groups.includes(slot.group);
+if (!isCloudEnabled()) {
 
 return {
 
-name: localHit.name,
+name: playerName,
 
-height: localHit.height,
+height: 0,
 
-playedInTurkey: true,
+playedInTurkey: false,
 
-positionOk,
+positionOk: false,
 
-reason: positionOk ? "Doğrulandı" : `Mevki uyuşmuyor (${slot.label}). Tekrar dene.`
+reason: "Oyuncu 120 kişilik yerel listede bulunamadı."
 
 };
 
 }
 
 
-
-if (isCloudEnabled()) {
 
 try {
 
@@ -10226,7 +10215,9 @@ playerName,
 
 slotLabel: slot.label,
 
-topic: ENLER_TOPIC
+topic: ENLER_TOPIC,
+
+source: "html"
 
 })
 
@@ -10260,8 +10251,6 @@ reason: String(data.reason ?? (data.playedInTurkey ? "Doğrulandı" : "Türkiye 
 
 
 
-if (!res.ok) {
-
 return {
 
 name: playerName,
@@ -10275,8 +10264,6 @@ positionOk: false,
 reason: `Sunucu hatası (${res.status}): ${data?.error || data?.reason || "Tekrar dene."}`
 
 };
-
-}
 
 } catch (e) {
 
@@ -10300,19 +10287,35 @@ reason: `Bağlantı hatası: ${e.message}`
 
 
 
+// HİBRİT DOĞRULAMA: Önce 120 kişilik yerel liste (Edge Function'a hiç istek atmaz), yoksa Gemini fallback
+
+async function verifyPlayerHybrid(playerName, slot) {
+
+const localHit = findLocalTurkeyPlayer(playerName);
+
+if (localHit) {
+
+const positionOk = localHit.groups.includes(slot.group);
+
 return {
 
-name: playerName,
+name: localHit.name,
 
-height: 0,
+height: localHit.height,
 
-playedInTurkey: false,
+playedInTurkey: true,
 
-positionOk: false,
+positionOk,
 
-reason: "Oyuncu doğrulanamadı."
+reason: positionOk ? "120 kişilik listeden doğrulandı" : `Mevki uyuşmuyor (${slot.label}). Tekrar dene.`
 
 };
+
+}
+
+
+
+return verifyPlayerWithGemini(playerName, slot);
 
 }
 
@@ -10471,8 +10474,6 @@ if (!isCloudEnabled()) return;
 try {
 
 const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.enlerTable}`;
-
-// Önce squad sütunu ile kaydetmeyi dene; tabloda yoksa sütunsuz tekrar dene
 
 let res = await fetch(endpoint, {
 
@@ -10641,8 +10642,6 @@ function focusEnlerSlot(slotId) {
 if (enlerSubmitted) return;
 
 const entry = enlerSquad[slotId];
-
-// Sadece DOĞRU (yeşil) kilitli mevkiye tekrar tahmin yapılamaz
 
 if (entry && entry.valid && entry.locked) return;
 
@@ -10924,8 +10923,6 @@ return;
 
 
 
-// Gemini düşünürken "oyuncu doğrulanıyor" yazısı gösterilmez
-
 enlerChecking = true;
 
 const result = await verifyPlayerHybrid(rawName, slot);
@@ -10990,8 +10987,6 @@ document.getElementById("enler-feedback").innerHTML =
 
 } else {
 
-// Yanlış tahminde kırmızı yanar ama kilitlenmez, tekrar tahmin edilebilir
-
 enlerSquad[slot.id] = {
 
 rawName,
@@ -11030,8 +11025,6 @@ renderEnlerCircles();
 
 
 
-// Tüm 6 mevki doğru tahmin edildiyse otomatik hesapla ve kaydet
-
 const allValid = ENLER_SLOTS.every(s => enlerSquad[s.id] && enlerSquad[s.id].valid && enlerSquad[s.id].locked);
 
 if (allValid) {
@@ -11055,8 +11048,6 @@ focusEnlerSlot(nextUnlocked.id);
 }
 
 } else {
-
-// Yanlış tahminde aynı mevki seçili kalsın, kullanıcı tekrar yazabilsin
 
 enlerGhostInput.focus();
 
