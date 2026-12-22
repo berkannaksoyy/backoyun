@@ -1033,39 +1033,37 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      margin: 14px auto 20px;
+      gap: 7px;
+      margin: 14px auto 18px;
       width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      padding: 4px 2px 10px;
+      max-width: 680px;
+      padding: 4px 0;
     }
 
     .wordle-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(7px, 1.5vw, 14px);
+      gap: clamp(10px, 3vw, 22px);
+      width: 100%;
       flex-wrap: nowrap;
-      width: max-content;
-      min-width: max-content;
     }
 
     .wordle-word-group {
       display: flex;
-      flex: 0 0 auto;
-      gap: clamp(3px, 0.7vw, 6px);
+      align-items: center;
+      gap: clamp(2px, 0.65vw, 6px);
     }
 
     .wordle-tile {
-      width: clamp(27px, 5.5vw, 48px);
-      height: clamp(36px, 7vw, 54px);
+      width: clamp(20px, 6.2vw, 44px);
+      height: clamp(24px, 7.2vw, 48px);
       flex: 0 0 auto;
-      border-radius: 10px;
-      border: 2px solid rgba(253, 224, 71, 0.28);
-      background: rgba(15, 3, 7, 0.72);
+      border-radius: 7px;
+      border: 1.5px solid rgba(253, 224, 71, 0.28);
+      background: rgba(28, 7, 15, 0.78);
       color: #FFFBEB;
-      font-size: clamp(1.05rem, 3.2vw, 1.45rem);
+      font-size: clamp(0.75rem, 3.2vw, 1.35rem);
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -1077,7 +1075,7 @@
 
     .wordle-tile.filled {
       border-color: var(--amber-orange);
-      background: rgba(60, 14, 28, 0.9);
+      background: rgba(68, 16, 32, 0.92);
       transform: scale(1.03);
     }
 
@@ -1094,29 +1092,29 @@
     }
 
     .wordle-tile.absent {
-      background: #27272A;
-      border-color: rgba(255, 255, 255, 0.16);
-      color: #A1A1AA;
+      background: #2C121B;
+      border-color: rgba(253, 224, 71, 0.14);
+      color: #A88A92;
     }
 
     .wordle-keyboard {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      margin: 16px auto 8px;
+      gap: 7px;
+      margin: 14px auto 8px;
       width: 100%;
       max-width: 680px;
       padding: 12px 8px;
-      border: 1px solid rgba(253, 224, 71, 0.18);
+      border: 1px solid rgba(253, 224, 71, 0.24);
       border-radius: 16px;
-      background: linear-gradient(145deg, rgba(10, 13, 22, 0.96), rgba(30, 13, 22, 0.96));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 24px rgba(0,0,0,.25);
+      background: linear-gradient(145deg, rgba(44, 10, 22, 0.94), rgba(24, 6, 13, 0.96));
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.12), 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .wordle-key-row {
       display: flex;
-      gap: clamp(3px, .7vw, 6px);
+      gap: clamp(3px, 0.7vw, 6px);
       justify-content: center;
       width: 100%;
       flex-wrap: nowrap;
@@ -1129,13 +1127,13 @@
       height: clamp(38px, 6vw, 48px);
       padding: 0 2px;
       border-radius: 8px;
-      border: 1px solid rgba(180, 190, 210, 0.22);
-      background: linear-gradient(180deg, #394252, #252d3a);
-      color: #F8FAFC;
+      border: 1px solid rgba(253, 224, 71, 0.22);
+      background: linear-gradient(180deg, #5C172B, #3B0D1B);
+      color: #FFFBEB;
       font-size: clamp(0.68rem, 2vw, 0.96rem);
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 3px 0 #151b25, 0 5px 10px rgba(0,0,0,.22);
+      box-shadow: 0 3px 0 #1E050D, 0 5px 10px rgba(0, 0, 0, 0.28);
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
       user-select: none;
     }
@@ -1144,20 +1142,30 @@
       flex: 1.65 1 0;
       max-width: 88px;
       min-width: 0;
-      font-size: clamp(.58rem, 1.6vw, .78rem);
-      background: linear-gradient(180deg, #D97706, #9A3412);
-      border-color: #FBBF24;
-      color: #FFFBEB;
+      font-size: clamp(0.56rem, 1.5vw, 0.76rem);
+      background: linear-gradient(180deg, var(--amber-orange), var(--amber-warm));
+      border-color: var(--gold-light);
+      color: #1F050B;
+      box-shadow: 0 3px 0 #7C2D12, 0 5px 10px rgba(0, 0, 0, 0.28);
     }
 
-    .wordle-key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #151b25; }
-    .wordle-key:disabled { opacity: .72; cursor: default; }
+    .wordle-key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #1E050D; }
+    .wordle-key:disabled { opacity: 0.72; cursor: default; }
+
+    @media (max-width: 600px) {
+      #game-wordle { padding: 20px 12px; }
+      #game-wordle .closest-box { padding: 16px 10px; }
+    }
 
     @media (max-width: 480px) {
-      .wordle-keyboard { padding: 9px 5px; gap: 7px; }
+      .wordle-board { gap: 6px; }
+      .wordle-row { gap: 10px; }
+      .wordle-word-group { gap: 2px; }
+      .wordle-tile { width: clamp(19px, 6.2vw, 28px); height: clamp(23px, 7.2vw, 34px); border-radius: 6px; font-size: clamp(0.72rem, 3.2vw, 1rem); }
+      .wordle-keyboard { padding: 9px 5px; gap: 6px; }
       .wordle-key-row { gap: 3px; }
       .wordle-key { height: 39px; border-radius: 6px; }
-      .wordle-key.wide { font-size: .56rem; }
+      .wordle-key.wide { font-size: 0.54rem; }
     }
 
     .wordle-key:hover:not(:disabled) {
@@ -1169,18 +1177,21 @@
       background: #15803D;
       border-color: #86EFAC;
       color: #ECFDF5;
+      box-shadow: 0 3px 0 #0A3D1E;
     }
 
     .wordle-key.present {
       background: #D97706;
       border-color: #FDE047;
       color: #FFFBEB;
+      box-shadow: 0 3px 0 #78350F;
     }
 
     .wordle-key.absent {
-      background: #1F1F23;
-      border-color: rgba(255, 255, 255, 0.12);
-      color: #71717A;
+      background: #220B13;
+      border-color: rgba(253, 224, 71, 0.1);
+      color: #7D5E67;
+      box-shadow: 0 3px 0 #14040A;
     }
 
     .wordle-reveal-card {
@@ -1787,7 +1798,6 @@
       <div id="wordle-play-step" class="closest-box hidden">
         <div class="match-meta">
           <span>OYUNCU: <strong id="wordle-active-user"></strong></span>
-          <span>KALAN HAK: <strong id="wordle-remaining">6</strong></span>
         </div>
 
         <div id="wordle-board" class="wordle-board"></div>
@@ -4396,7 +4406,6 @@
     function renderWordleBoard() {
       const boardEl = document.getElementById("wordle-board");
       document.getElementById("wordle-attempt-num").textContent = wordleGuesses.length;
-      document.getElementById("wordle-remaining").textContent = Math.max(0, WORDLE_MAX_GUESSES - wordleGuesses.length);
 
       let html = "";
       for (let rowIdx = 0; rowIdx < WORDLE_MAX_GUESSES; rowIdx++) {
