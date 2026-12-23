@@ -10233,7 +10233,9 @@ const data = raw?.data && typeof raw.data === "object" ? raw.data : raw;
 
 if (res.ok && data && typeof data === "object" && !data.error) {
 
-return {
+return { 
+
+ok: data.ok,
 
 name: String(data.canonicalName ?? data.name ?? playerName),
 
