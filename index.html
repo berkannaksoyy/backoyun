@@ -10933,8 +10933,7 @@ enlerChecking = false;
 
 
 
-const isOk = result.playedInTurkey && result.positionOk && Number(result.height) > 0;
-
+const isOk = Boolean(result.ok ?? (result.playedInTurkey && result.positionOk));
 
 
 if (isOk) {
