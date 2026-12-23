@@ -2704,6 +2704,26 @@ color: var(--gold-light);
 
 
 
+.enler-status-badge {
+
+font-size: 0.78rem;
+
+font-weight: 700;
+
+color: var(--text-muted);
+
+background: rgba(245, 158, 11, 0.14);
+
+border: 1px solid rgba(253, 224, 71, 0.28);
+
+padding: 6px 12px;
+
+border-radius: 999px;
+
+}
+
+
+
 .enler-total-box {
 
 font-size: 1.25rem;
@@ -3172,7 +3192,7 @@ gap: 14px;
 
 <h3>HARF-SPACE</h3>
 
-<p>Bulduğun harflerle futbolcunun adını ortaya çıkarabilicek misin ? Cevabın evetse hadi göster kendini !</p>
+<p>Bulduğun harflerle futbolcunun adını ortaya çıkarabilecek misin? Cevabın evetse hadi göster kendini!</p>
 
 </div>
 
@@ -4006,7 +4026,7 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 <h2>🔠 HARF-SPACE</h2>
 
-<p style="color: var(--text-muted); font-size: 0.9rem;">Bulduğun harflerle futbolcunun adını ortaya çıkarabilicek misin ? Cevabın evetse hadi göster kendini !</p>
+<p style="color: var(--text-muted); font-size: 0.9rem;">Bulduğun harflerle futbolcunun adını ortaya çıkarabilecek misin? Cevabın evetse hadi göster kendini!</p>
 
 </div>
 
@@ -4146,7 +4166,7 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
-<div class="closest-question-title">Kulanıcı adınızı yazınız</div>
+<div class="closest-question-title">Kullanıcı adınızı yazınız</div>
 
 <div class="guess-controls">
 
@@ -4173,6 +4193,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 <div class="enler-topic-badge" id="enler-topic-text">Türkiye'de oynamış en kısa oyunculardan takım kurun</div>
 
 </div>
+
+<div class="enler-status-badge" id="enler-data-status">Havuz: 120 yerel oyuncu</div>
 
 </div>
 
@@ -4522,7 +4544,7 @@ initEnlerGame();
 
 function normalizeText(str) {
 
-return str
+return String(str || "")
 
 .toLowerCase()
 
@@ -9894,7 +9916,7 @@ handleWordleKey(upper);
 
 // ==========================================
 
-// 11. OYUN 9: FUTBOLUN ENLERİ 🔝 (HİBRİT 120 OYUNCULU)
+// 11. OYUN 9: FUTBOLUN ENLERİ 🔝 (query.json + 120 YEREL + GEMİNİ)
 
 // ==========================================
 
@@ -9903,6 +9925,8 @@ const ENLER_TOPIC = "Türkiye'de oynamış en kısa oyunculardan takım kurun";
 const ENLER_MODE = "shortest";
 
 const ENLER_STORAGE_KEY = "backoyun_enler_leaderboard_v2";
+
+const ENLER_JSON_URL = "query.json";
 
 
 
@@ -9924,9 +9948,7 @@ const ENLER_SLOTS = [
 
 
 
-// 120 kişilik doğrulanmış yerel futbolcu veri tabanı
-
-// groups: "MID_WING" (ORT/OS, SLA, SĞA, kanatlar), "DEF_BACK" (DEF/STP, SLB, SĞB, bek/stoper), "FWD" (ST/SF), "GK" (GK)
+// 120 kişilik doğrulanmış yerel futbolcu veri tabanı (yedek + mevki/ekstra temel)
 
 const ENLER_TURKEY_PLAYERS = [
 
@@ -10172,6 +10194,14 @@ const ENLER_TURKEY_PLAYERS = [
 
 
 
+let enlerQueryPlayersMap = new Map();
+
+let enlerQueryLoaded = false;
+
+let enlerQueryCount = 0;
+
+
+
 let enlerActiveUser = "";
 
 let enlerSelectedSlotId = "st";
@@ -10188,17 +10218,365 @@ let enlerChecking = false;
 
 
 
+function parseHeightToCm(val) {
+
+if (typeof val === "number" && Number.isFinite(val)) {
+
+if (val > 0 && val < 3) return Math.round(val * 100);
+
+if (val >= 120 && val <= 230) return Math.round(val);
+
+return 0;
+
+}
+
+if (typeof val === "string") {
+
+const cleaned = val.trim().replace(",", ".");
+
+const num = parseFloat(cleaned);
+
+if (!Number.isFinite(num) || num <= 0) return 0;
+
+if (num < 3) return Math.round(num * 100);
+
+if (num >= 120 && num <= 230) return Math.round(num);
+
+}
+
+return 0;
+
+}
+
+
+
+function mapPositionLabelToGroups(posText) {
+
+const p = normalizeText(posText);
+
+const groups = new Set();
+
+if (!p) return [];
+
+if (p.includes("goalkeeper") || p.includes("kaleci") || p === "gk") groups.add("GK");
+
+if (p.includes("forward") || p.includes("striker") || p.includes("forvet") || p.includes("santrfor") || p === "st" || p === "sf") groups.add("FWD");
+
+if (p.includes("midfield") || p.includes("winger") || p.includes("orta") || p.includes("kanat") || p.includes("wing") || p === "os" || p === "sla" || p === "sga") groups.add("MID_WING");
+
+if (p.includes("back") || p.includes("defender") || p.includes("defans") || p.includes("stoper") || p.includes("bek") || p === "stp" || p === "slb" || p === "sgb") groups.add("DEF_BACK");
+
+return Array.from(groups);
+
+}
+
+
+
+function extractPlayerNameFromRecord(rec) {
+
+if (!rec || typeof rec !== "object") return "";
+
+const raw = rec.name || rec.playerName || rec.player_name || rec.fullName || rec.full_name || rec.displayName || "";
+
+if (typeof raw === "string" && raw.trim()) return raw.trim();
+
+const first = rec.firstName || rec.first_name || "";
+
+const last = rec.lastName || rec.last_name || "";
+
+return `${first} ${last}`.trim();
+
+}
+
+
+
+function extractHeightFromRecord(rec) {
+
+if (!rec || typeof rec !== "object") return 0;
+
+const candidates = [rec.heightCm, rec.height_cm, rec.height, rec.cm, rec.boy];
+
+for (const c of candidates) {
+
+const cm = parseHeightToCm(c);
+
+if (cm > 0) return cm;
+
+}
+
+return 0;
+
+}
+
+
+
+function extractGroupsFromRecord(rec) {
+
+if (!rec || typeof rec !== "object") return [];
+
+const set = new Set();
+
+if (Array.isArray(rec.groups)) {
+
+rec.groups.forEach(g => set.add(String(g)));
+
+}
+
+const labelCandidates = [
+
+rec.positionLabel,
+
+rec.position_label,
+
+rec.position,
+
+rec.pos,
+
+rec.role,
+
+rec.mevki
+
+];
+
+labelCandidates.forEach(lbl => {
+
+if (typeof lbl === "string") {
+
+mapPositionLabelToGroups(lbl).forEach(g => set.add(g));
+
+}
+
+});
+
+return Array.from(set);
+
+}
+
+
+
+async function loadQueryJsonDatabase() {
+
+if (enlerQueryLoaded) return enlerQueryPlayersMap;
+
+const statusEl = document.getElementById("enler-data-status");
+
+
+
+try {
+
+const res = await fetch(`${ENLER_JSON_URL}?v=${Date.now()}`, { cache: "no-store" });
+
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+const data = await res.json();
+
+
+
+const records = Array.isArray(data)
+
+? data
+
+: Array.isArray(data?.players)
+
+? data.players
+
+: Array.isArray(data?.data)
+
+? data.data
+
+: Array.isArray(data?.items)
+
+? data.items
+
+: [];
+
+
+
+const map = new Map();
+
+
+
+for (const rec of records) {
+
+const name = extractPlayerNameFromRecord(rec);
+
+const norm = normalizeText(name);
+
+if (!norm) continue;
+
+
+
+const height = extractHeightFromRecord(rec);
+
+const groups = extractGroupsFromRecord(rec);
+
+const positionLabel = rec.positionLabel || rec.position_label || rec.position || "";
+
+
+
+const existing = map.get(norm);
+
+if (!existing) {
+
+map.set(norm, {
+
+name,
+
+height,
+
+groups,
+
+positionLabels: positionLabel ? [positionLabel] : []
+
+});
+
+} else {
+
+if (!existing.height && height) existing.height = height;
+
+if (height && existing.height && height < existing.height) existing.height = height;
+
+groups.forEach(g => {
+
+if (!existing.groups.includes(g)) existing.groups.push(g);
+
+});
+
+if (positionLabel && !existing.positionLabels.includes(positionLabel)) {
+
+existing.positionLabels.push(positionLabel);
+
+}
+
+}
+
+}
+
+
+
+enlerQueryPlayersMap = map;
+
+enlerQueryCount = map.size;
+
+enlerQueryLoaded = true;
+
+
+
+if (statusEl) {
+
+statusEl.textContent = `Havuz: query.json (${enlerQueryCount} kayıt) + 120 yerel`;
+
+}
+
+} catch (e) {
+
+enlerQueryLoaded = false;
+
+enlerQueryCount = 0;
+
+if (statusEl) {
+
+statusEl.textContent = "Havuz: 120 yerel oyuncu (query.json okunamadı)";
+
+}
+
+}
+
+
+
+return enlerQueryPlayersMap;
+
+}
+
+
+
 function findLocalTurkeyPlayer(rawName) {
 
 const q = normalizeText(rawName);
 
 if (!q) return null;
 
+
+
+// 1. Önce query.json havuzunda ara (sadece isim, soyisim, boy + skor hesaplama)
+
+if (enlerQueryPlayersMap.size > 0) {
+
+const qExact = enlerQueryPlayersMap.get(q);
+
+if (qExact) {
+
+const localFallback = ENLER_TURKEY_PLAYERS.find(p => normalizeText(p.name) === q);
+
+const mergedGroups = qExact.groups.length > 0
+
+? qExact.groups
+
+: (localFallback ? localFallback.groups : []);
+
+const mergedHeight = qExact.height || (localFallback ? localFallback.height : 0);
+
+return {
+
+name: qExact.name,
+
+height: mergedHeight,
+
+groups: mergedGroups,
+
+source: "query.json"
+
+};
+
+}
+
+
+
+for (const [norm, entry] of enlerQueryPlayersMap.entries()) {
+
+const parts = norm.split(" ");
+
+if (parts.includes(q) || (q.length >= 4 && norm.includes(q))) {
+
+const localFallback = ENLER_TURKEY_PLAYERS.find(p => normalizeText(p.name) === norm);
+
+const mergedGroups = entry.groups.length > 0
+
+? entry.groups
+
+: (localFallback ? localFallback.groups : []);
+
+const mergedHeight = entry.height || (localFallback ? localFallback.height : 0);
+
+return {
+
+name: entry.name,
+
+height: mergedHeight,
+
+groups: mergedGroups,
+
+source: "query.json"
+
+};
+
+}
+
+}
+
+}
+
+
+
+// 2. Sonra 120 kişilik yerel listede ara
+
 const exact = ENLER_TURKEY_PLAYERS.find(p => normalizeText(p.name) === q);
 
-if (exact) return exact;
+if (exact) return { ...exact, source: "local-120" };
 
-return ENLER_TURKEY_PLAYERS.find(p => {
+
+
+const partial = ENLER_TURKEY_PLAYERS.find(p => {
 
 const norm = normalizeText(p.name);
 
@@ -10206,13 +10584,16 @@ const parts = norm.split(" ");
 
 return parts.includes(q) || (q.length >= 4 && norm.includes(q));
 
-}) || null;
+});
+
+return partial ? { ...partial, source: "local-120" } : null;
 
 }
 
 
 
-// Sadece yerel listede YOKSA Edge Function'a source: "html" ile git
+// Sadece query.json ve 120 kişilik yerel listede YOKSA Edge Function'a git
+
 async function verifyPlayerWithGemini(playerName, slot) {
 
 if (!isCloudEnabled()) {
@@ -10227,7 +10608,9 @@ playedInTurkey: false,
 
 positionOk: false,
 
-reason: "Oyuncu 120 kişilik yerel listede bulunamadı."
+source: "none",
+
+reason: "Oyuncu query.json ve 120 kişilik yerel listede bulunamadı."
 
 };
 
@@ -10277,17 +10660,19 @@ const data = raw?.data && typeof raw.data === "object" ? raw.data : raw;
 
 if (res.ok && data && typeof data === "object" && !data.error) {
 
-return { 
+return {
 
 ok: data.ok,
 
 name: String(data.canonicalName ?? data.name ?? playerName),
 
-height: Number(data.heightCm ?? data.height ?? 0) || 0,
+height: parseHeightToCm(data.heightCm ?? data.height ?? 0) || 0,
 
 playedInTurkey: Boolean(data.playedInTurkey ?? data.inTurkey ?? data.valid),
 
 positionOk: Boolean(data.positionOk ?? true),
+
+source: "gemini",
 
 reason: String(data.reason ?? (data.playedInTurkey ? "Doğrulandı" : "Türkiye geçmişi bulunamadı"))
 
@@ -10307,6 +10692,8 @@ playedInTurkey: false,
 
 positionOk: false,
 
+source: "gemini-error",
+
 reason: `Sunucu hatası (${res.status}): ${data?.error || data?.reason || "Tekrar dene."}`
 
 };
@@ -10323,6 +10710,8 @@ playedInTurkey: false,
 
 positionOk: false,
 
+source: "network-error",
+
 reason: `Bağlantı hatası: ${e.message}`
 
 };
@@ -10333,29 +10722,47 @@ reason: `Bağlantı hatası: ${e.message}`
 
 
 
-// HİBRİT DOĞRULAMA: Önce 120 kişilik yerel liste (Edge Function'a hiç istek atmaz), yoksa Gemini fallback
+// HİBRİT DOĞRULAMA: Önce query.json -> 120 yerel liste -> Gemini Edge Function fallback
 
 async function verifyPlayerHybrid(playerName, slot) {
+
+await loadQueryJsonDatabase();
 
 const localHit = findLocalTurkeyPlayer(playerName);
 
 if (localHit) {
 
-const positionOk = localHit.groups.includes(slot.group);
+const hasGroupInfo = Array.isArray(localHit.groups) && localHit.groups.length > 0;
+
+const positionOk = hasGroupInfo ? localHit.groups.includes(slot.group) : true;
+
+const hasHeight = Number(localHit.height) > 0;
+
+
+
+if (hasHeight) {
 
 return {
 
 name: localHit.name,
 
-height: localHit.height,
+height: Number(localHit.height),
 
 playedInTurkey: true,
 
 positionOk,
 
-reason: positionOk ? "120 kişilik listeden doğrulandı" : `Mevki uyuşmuyor (${slot.label}). Tekrar dene.`
+source: localHit.source || "local",
+
+reason: positionOk
+
+? `${localHit.source === "query.json" ? "query.json" : "120 kişilik liste"} üzerinden doğrulandı`
+
+: `Mevki uyuşmuyor (${slot.label}). Tekrar dene.`
 
 };
+
+}
 
 }
 
@@ -10601,7 +11008,7 @@ renderEnlerLeaderboard();
 
 async function initEnlerGame() {
 
-await fetchEnlerLeaderboard();
+await Promise.all([loadQueryJsonDatabase(), fetchEnlerLeaderboard()]);
 
 renderEnlerLeaderboard();
 
@@ -10676,6 +11083,8 @@ document.getElementById("enler-new-player-btn").disabled = true;
 document.getElementById("enler-total-cm").textContent = "0";
 
 
+
+loadQueryJsonDatabase();
 
 renderEnlerCircles();
 
@@ -10809,6 +11218,26 @@ ${heightText ? `<span class="enler-circle-height">${heightText}</span>` : ""}
 
 
 
+function renderEnlerReport() {
+
+const reportEl = document.getElementById("enler-report");
+
+const items = ENLER_SLOTS.map(slot => {
+
+const item = enlerSquad[slot.id];
+
+if (!item || !item.valid) return "";
+
+return `<div class="enler-report-item ok"><strong>${slot.label}:</strong> ${item.name} (${item.height} cm)</div>`;
+
+}).filter(Boolean);
+
+reportEl.innerHTML = items.join("");
+
+}
+
+
+
 function updateEnlerTotalScore() {
 
 const totalCm = Object.values(enlerSquad)
@@ -10857,8 +11286,6 @@ height: Number(item.height)
 
 
 
-document.getElementById("enler-report").innerHTML = "";
-
 document.getElementById("enler-feedback").innerHTML = "";
 
 
@@ -10872,6 +11299,8 @@ overlayEl.classList.remove("hidden");
 
 
 renderEnlerCircles();
+
+renderEnlerReport();
 
 renderEnlerLeaderboard();
 
@@ -11013,6 +11442,8 @@ name: result.name,
 
 height: Number(result.height),
 
+source: result.source || "local",
+
 locked: true,
 
 valid: true,
@@ -11037,6 +11468,8 @@ name: rawName,
 
 height: 0,
 
+source: result.source || "none",
+
 locked: false,
 
 valid: false,
@@ -11049,7 +11482,7 @@ reason: result.reason
 
 
 
-document.getElementById("enler-feedback").innerHTML = "";
+document.getElementById("enler-feedback").innerHTML = `<div class="feedback-banner feedback-error">${result.reason}</div>`;
 
 }
 
@@ -11062,6 +11495,8 @@ enlerDraftName = "";
 updateEnlerTotalScore();
 
 renderEnlerCircles();
+
+renderEnlerReport();
 
 
 
