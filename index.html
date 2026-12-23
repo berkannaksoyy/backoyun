@@ -2604,6 +2604,48 @@ letter-spacing: 0.2px;
 
 
 
+.enler-pitch-overlay {
+
+position: absolute;
+
+top: 50%;
+
+left: 50%;
+
+transform: translate(-50%, -50%);
+
+z-index: 10;
+
+background: rgba(15, 3, 7, 0.9);
+
+border: 2px solid var(--gold-light);
+
+border-radius: 18px;
+
+padding: 18px 26px;
+
+text-align: center;
+
+color: #FFFBEB;
+
+font-size: clamp(1.05rem, 3.4vw, 1.45rem);
+
+font-weight: 900;
+
+line-height: 1.4;
+
+box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(253, 224, 71, 0.35);
+
+white-space: nowrap;
+
+pointer-events: none;
+
+animation: popIn 0.25s ease;
+
+}
+
+
+
 .ghost-input {
 
 position: fixed;
@@ -4145,6 +4187,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 <img id="enler-pitch-img" src="assets/enler-saha.jpeg" alt="Futbolun Enleri Sahası" />
 
 <div id="enler-circles-layer"></div>
+
+<div id="enler-pitch-overlay" class="enler-pitch-overlay hidden"></div>
 
 </div>
 
@@ -9866,13 +9910,13 @@ const ENLER_SLOTS = [
 
 { id: "st", label: "ST", group: "FWD", top: 15.2, left: 50.0 },
 
-{ id: "ml", label: "ORT/SLA", group: "MID_WING", top: 37.2, left: 22.4 },
+{ id: "ml", label: "OS/SLA", group: "MID_WING", top: 37.2, left: 22.4 },
 
-{ id: "mr", label: "ORT/SĞA", group: "MID_WING", top: 37.2, left: 77.6 },
+{ id: "mr", label: "OS/SĞA", group: "MID_WING", top: 37.2, left: 77.6 },
 
-{ id: "dl", label: "DEF/SLB", group: "DEF_BACK", top: 65.8, left: 31.2 },
+{ id: "dl", label: "STP/SLB", group: "DEF_BACK", top: 65.8, left: 31.2 },
 
-{ id: "dr", label: "DEF/SĞB", group: "DEF_BACK", top: 65.8, left: 68.8 },
+{ id: "dr", label: "STP/SĞB", group: "DEF_BACK", top: 65.8, left: 68.8 },
 
 { id: "gk", label: "GK", group: "GK", top: 91.5, left: 50.0 }
 
@@ -9882,7 +9926,7 @@ const ENLER_SLOTS = [
 
 // 120 kişilik doğrulanmış yerel futbolcu veri tabanı
 
-// groups: "MID_WING" (ORT/SLA, ORT/SĞA, kanatlar), "DEF_BACK" (DEF/SLB, DEF/SĞB, bek/stoper), "FWD" (ST/SF), "GK" (GK)
+// groups: "MID_WING" (ORT/OS, SLA, SĞA, kanatlar), "DEF_BACK" (DEF/STP, SLB, SĞB, bek/stoper), "FWD" (ST/SF), "GK" (GK)
 
 const ENLER_TURKEY_PLAYERS = [
 
@@ -10625,6 +10669,8 @@ document.getElementById("enler-feedback").innerHTML = "";
 
 document.getElementById("enler-report").innerHTML = "";
 
+document.getElementById("enler-pitch-overlay").classList.add("hidden");
+
 document.getElementById("enler-new-player-btn").disabled = true;
 
 document.getElementById("enler-total-cm").textContent = "0";
@@ -10632,6 +10678,8 @@ document.getElementById("enler-total-cm").textContent = "0";
 
 
 renderEnlerCircles();
+
+renderEnlerLeaderboard();
 
 focusEnlerSlot("st");
 
@@ -10809,25 +10857,23 @@ height: Number(item.height)
 
 
 
-document.getElementById("enler-report").innerHTML = squadSummary.map(item => `
+document.getElementById("enler-report").innerHTML = "";
 
-<div class="enler-report-item ok">
-
-<strong>${item.slot}:</strong> ${item.name} (${item.height} cm)
-
-</div>
-
-`).join("");
+document.getElementById("enler-feedback").innerHTML = "";
 
 
 
-document.getElementById("enler-feedback").innerHTML =
+const overlayEl = document.getElementById("enler-pitch-overlay");
 
-`<div class="feedback-banner feedback-success">✅ Kadro tamamlandı! Skor: <strong>${totalCm}</strong> liderlik tablosuna kaydedildi.</div>`;
+overlayEl.innerHTML = `Kadro Tamamlandı<br>Skor : ${totalCm}`;
+
+overlayEl.classList.remove("hidden");
 
 
 
 renderEnlerCircles();
+
+renderEnlerLeaderboard();
 
 
 
@@ -10909,9 +10955,7 @@ const isDuplicate = Object.entries(enlerSquad).some(
 
 if (isDuplicate) {
 
-document.getElementById("enler-feedback").innerHTML =
-
-`<div class="feedback-banner feedback-error">⛔ Bu oyuncu zaten başka bir mevkide kilitlendi!</div>`;
+document.getElementById("enler-feedback").innerHTML = "";
 
 enlerGhostInput.value = "";
 
@@ -10936,6 +10980,7 @@ enlerChecking = false;
 const isOk = Boolean(result.ok ?? (result.playedInTurkey && result.positionOk));
 
 
+
 if (isOk) {
 
 const dupCanonical = Object.entries(enlerSquad).some(
@@ -10946,9 +10991,7 @@ const dupCanonical = Object.entries(enlerSquad).some(
 
 if (dupCanonical) {
 
-document.getElementById("enler-feedback").innerHTML =
-
-`<div class="feedback-banner feedback-error">⛔ ${result.name} zaten başka bir mevkide seçildi!</div>`;
+document.getElementById("enler-feedback").innerHTML = "";
 
 enlerGhostInput.value = "";
 
@@ -10982,9 +11025,7 @@ reason: result.reason
 
 
 
-document.getElementById("enler-feedback").innerHTML =
-
-`<div class="feedback-banner feedback-success">✅ ${slot.label}: <strong>${result.name}</strong> (${result.height} cm) onaylandı.</div>`;
+document.getElementById("enler-feedback").innerHTML = "";
 
 } else {
 
@@ -11008,9 +11049,7 @@ reason: result.reason
 
 
 
-document.getElementById("enler-feedback").innerHTML =
-
-`<div class="feedback-banner feedback-error">❌ ${slot.label}: ${result.reason}</div>`;
+document.getElementById("enler-feedback").innerHTML = "";
 
 }
 
@@ -11074,11 +11113,15 @@ enlerChecking = false;
 
 document.getElementById("enler-username-input").value = "";
 
+document.getElementById("enler-pitch-overlay").classList.add("hidden");
+
 document.getElementById("enler-play-step").classList.add("hidden");
 
 document.getElementById("enler-username-step").classList.remove("hidden");
 
 document.getElementById("enler-total-cm").textContent = "0";
+
+renderEnlerLeaderboard();
 
 document.getElementById("enler-username-input").focus();
 
@@ -11087,6 +11130,8 @@ document.getElementById("enler-username-input").focus();
 
 
 function openEnlerSquadModal(index) {
+
+if (!enlerSubmitted) return;
 
 const board = enlerLeaderboardCache.length > 0 ? enlerLeaderboardCache : sortEnlerEntries(readLocalEnlerLeaderboard());
 
@@ -11178,13 +11223,19 @@ tbody.innerHTML = board.map((entry, idx) => {
 
 const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
 
+const userCell = enlerSubmitted
+
+? `<button type="button" class="enler-user-link" onclick="openEnlerSquadModal(${idx})">${entry.username}</button>`
+
+: `<span>${entry.username}</span>`;
+
 return `
 
 <tr class="${idx === 0 ? 'rank-1' : ''}">
 
 <td>${medal}</td>
 
-<td><button type="button" class="enler-user-link" onclick="openEnlerSquadModal(${idx})">${entry.username}</button></td>
+<td>${userCell}</td>
 
 <td>${entry.totalCm}</td>
 
