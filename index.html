@@ -11263,6 +11263,87 @@ startEnlerGame();
 
 </script>
 
+<script>
+let playersDatabase = [];
+
+async function initPlayersFromJSON() {
+  try {
+    const response = await fetch('./query.json');
+    const rawData = await response.json();
+    const playerMap = new Map();
+
+    rawData.forEach(item => {
+      const name = item.playerLabel;
+      if (!name || (name.startsWith("Q") && !isNaN(name.substring(1)))) return;
+
+      let rawHeight = parseFloat(item.height);
+      const height = rawHeight < 3 ? Math.round(rawHeight * 100) : Math.round(rawHeight);
+      const rawPos = (item.positionLabel || "").toLowerCase();
+
+      if (!playerMap.has(name)) {
+        playerMap.set(name, {
+          name: name,
+          searchKey: normalizeText(name),
+          height: height,
+          positions: new Set()
+        });
+      }
+
+      const player = playerMap.get(name);
+
+      if (rawPos.includes("kaleci") || rawPos.includes("goalkeeper")) {
+        player.positions.add("GK");
+      }
+      if (rawPos.includes("stoper") || rawPos.includes("defans") || rawPos.includes("defender") || rawPos.includes("bek")) {
+        if (rawPos.includes("sol") || rawPos.includes("left")) player.positions.add("STP/SLB");
+        else if (rawPos.includes("sağ") || rawPos.includes("right")) player.positions.add("STP/SĞB");
+        else {
+          player.positions.add("STP/SLB");
+          player.positions.add("STP/SĞB");
+        }
+      }
+      if (rawPos.includes("orta saha") || rawPos.includes("midfielder") || rawPos.includes("kanat") || rawPos.includes("winger")) {
+        if (rawPos.includes("sol") || rawPos.includes("left")) player.positions.add("OS/SLA");
+        else if (rawPos.includes("sağ") || rawPos.includes("right")) player.positions.add("OS/SĞA");
+        else {
+          player.positions.add("OS/SLA");
+          player.positions.add("OS/SĞA");
+        }
+      }
+      if (rawPos.includes("forvet") || rawPos.includes("forward") || rawPos.includes("striker")) {
+        player.positions.add("ST");
+      }
+    });
+
+    playersDatabase = Array.from(playerMap.values()).map(p => ({
+      ...p,
+      positions: Array.from(p.positions)
+    })).filter(p => p.positions.length > 0 && p.height > 140 && p.height < 220);
+
+    console.log("Hazır oyuncu sayısı:", playersDatabase.length);
+  } catch (err) {
+    console.error("JSON yüklenemedi:", err);
+  }
+}
+
+function normalizeText(text) {
+  return text.toLowerCase()
+    .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+    .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c').trim();
+}
+
+function validatePlayerPick(inputName, slotCode) {
+  const clean = normalizeText(inputName);
+  const player = playersDatabase.find(p => p.searchKey === clean);
+  if (!player) return { ok: false, msg: "Oyuncu bulunamadı!" };
+  if (!player.positions.includes(slotCode)) return { ok: false, msg: `${player.name} bu mevkide oynamıyor!` };
+  return { ok: true, player };
+}
+
+initPlayersFromJSON();
+</script>
+
+  
 </body>
 
 </html>
