@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Penaltı Oyunu</title>
+  <style>
+    :root {
+      --bg-dark: #2A0C0E;
+      --bg-darker: #180607;
+      --accent: #F59E0B;
+      --accent-hover: #FBBF24;
+      --text-light: #FFF8E7;
+      --danger: #EF4444;
+      --success: #22C55E;
+      --card-bg: rgba(42, 12, 14, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #3D1215 0%, var(--bg-dark) 45%, var(--bg-darker) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    /* Üst Bilgi Çubuğu (HUD) */
+    .hud {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 20;
+    }
+
+    .hud-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+    }
+
+    .hud-label {
+      color: rgba(255, 248, 231, 0.72);
+      font-weight: 500;
+      font-size: 0.85em;
+    }
+
+    .hud-value {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .shots-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .shot-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid #FFF8E7;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    .shot-dot.used-goal {
+      background: var(--success);
+      border-color: #BBF7D0;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+
+    .shot-dot.used-save {
+      background: var(--danger);
+      border-color: #FECACA;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+      opacity: 0.75;
+    }
+
+    /* Oyun Sahnesi (Yüzdelik Konumlandırma ile Sabit Oran) */
+    .stage-wrapper {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+      min-height: 0;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-darker);
+      background-image: url('saha.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 16px;
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    /* Dikey telefonlarda sahanın rahat sığması için */
+    @media (max-aspect-ratio: 4 / 3) {
+      .stage {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    /* Tıklanabilir Kale Hedef Bölgeleri */
+    .goal-targets {
+      position: absolute;
+      top: 18%;
+      left: 22%;
+      width: 56%;
+      height: 30%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 10;
+    }
+
+    .target-zone {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed transparent;
+      border-radius: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .target-zone::after {
+      content: "";
+      width: clamp(18px, 3.2vw, 34px);
+      height: clamp(18px, 3.2vw, 34px);
+      border-radius: 50%;
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+      opacity: 0.7;
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .target-zone:hover::after,
+    .target-zone:active::after {
+      opacity: 1;
+      transform: scale(1.2);
+      background: rgba(245, 158, 11, 0.35);
+    }
+
+    .stage.is-animating .target-zone {
+      pointer-events: none;
+    }
+
+    .stage.is-animating .target-zone::after {
+      opacity: 0;
+    }
+
+    /* Kaleci */
+    .keeper {
+      position: absolute;
+      left: 50%;
+      top: 41%;
+      width: 19%;
+      transform: translate(-50%, -50%);
+      transform-origin: center bottom;
+      transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    .keeper.dive-sol {
+      left: 33%;
+      top: 42%;
+      width: 24%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+    }
+
+    .keeper.dive-sag {
+      left: 67%;
+      top: 42%;
+      width: 24%;
+      transform: translate(-50%, -50%) rotate(8deg);
+    }
+
+    .keeper.dive-orta {
+      left: 50%;
+      top: 40%;
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    /* Top */
+    .ball {
+      position: absolute;
+      left: 50%;
+      top: 76%;
+      width: 7.5%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+      transition: left 0.52s cubic-bezier(0.25, 0.85, 0.35, 1),
+                  top 0.52s cubic-bezier(0.25, 0.85, 0.35, 1),
+                  transform 0.52s cubic-bezier(0.25, 0.85, 0.35, 1);
+      z-index: 7;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+    }
+
+    .ball.shoot-sol {
+      left: 30%;
+      top: 34%;
+      transform: translate(-50%, -50%) rotate(-540deg) scale(0.46);
+    }
+
+    .ball.shoot-orta {
+      left: 50%;
+      top: 33%;
+      transform: translate(-50%, -50%) rotate(420deg) scale(0.46);
+    }
+
+    .ball.shoot-sag {
+      left: 70%;
+      top: 34%;
+      transform: translate(-50%, -50%) rotate(540deg) scale(0.46);
+    }
+
+    .ball.rebound {
+      transition: left 0.35s ease-out, top 0.35s ease-out, transform 0.35s ease-out;
+      top: 52%;
+      transform: translate(-50%, -50%) rotate(720deg) scale(0.62);
+    }
+
+    /* Oyuncu */
+    .player {
+      position: absolute;
+      left: 46%;
+      top: 78%;
+      width: 24%;
+      transform: translate(-50%, -50%);
+      transition: left 0.25s ease-out, top 0.25s ease-out, transform 0.25s ease-out;
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+    }
+
+    .player.kicking {
+      left: 49%;
+      top: 74%;
+      transform: translate(-50%, -50%) scale(0.95) rotate(-3deg);
+    }
+
+    /* Sonuç Efekti (GOOOL! / KURTARIŞ!) */
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .banner-text {
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 10px 28px;
+      border-radius: 16px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .banner-text.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .banner-text.goal {
+      color: var(--accent);
+      background: rgba(42, 12, 14, 0.85);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.6);
+    }
+
+    .banner-text.save {
+      color: #FCA5A5;
+      background: rgba(42, 12, 14, 0.88);
+      border: 3px solid var(--danger);
+      box-shadow: 0 0 35px rgba(239, 68, 68, 0.55);
+    }
+
+    /* Alt Kontrol Butonları */
+    .controls {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .btn-shoot {
+      appearance: none;
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #431417 0%, #2A0C0E 100%);
+      color: var(--text-light);
+      font-weight: 800;
+      font-size: clamp(0.9rem, 2.8vw, 1.1rem);
+      padding: 12px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-shoot:hover:not(:disabled) {
+      background: linear-gradient(180deg, var(--accent-hover) 0%, var(--accent) 100%);
+      color: #2A0C0E;
+      transform: translateY(-2px);
+    }
+
+    .btn-shoot:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-shoot:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Oyun Sonu Ekranı (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 4, 5, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(180deg, #3B1114 0%, #22090B 100%);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .modal-score {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--text-light);
+      margin: 12px 0;
+    }
+
+    .modal-stats {
+      font-size: 0.98rem;
+      color: rgba(255, 248, 231, 0.82);
+      margin-bottom: 22px;
+    }
+
+    .btn-restart {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--accent-hover) 0%, var(--accent) 100%);
+      color: #2A0C0E;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-restart:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Bilgi Paneli -->
+  <header class="hud">
+    <div class="hud-item">
+      <span class="hud-label">ŞUT:</span>
+      <div class="shots-dots" id="shotsDots"></div>
+      <span class="hud-value" id="shotsText">5</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">PUAN:</span>
+      <span class="hud-value" id="scoreText">0</span>
+    </div>
+  </header>
+
+  <!-- Oyun Sahnesi -->
+  <main class="stage-wrapper">
+    <div class="stage" id="stage">
+      <!-- Tıklanabilir Kale Bölgeleri -->
+      <div class="goal-targets">
+        <div class="target-zone" data-dir="sol" title="Sol Köşe"></div>
+        <div class="target-zone" data-dir="orta" title="Orta"></div>
+        <div class="target-zone" data-dir="sag" title="Sağ Köşe"></div>
+      </div>
+
+      <!-- Kaleci, Top ve Oyuncu -->
+      <img src="kaleci-orta.png" alt="Kaleci" class="keeper" id="keeper" />
+      <img src="top.png" alt="Top" class="ball" id="ball" />
+      <img src="oyuncu.png" alt="Oyuncu" class="player" id="player" />
+
+      <!-- Sonuç Efekti -->
+      <div class="banner-overlay">
+        <div class="banner-text" id="bannerText">GOOOL!</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Alt Yön Butonları -->
+  <footer class="controls">
+    <button class="btn-shoot" data-dir="sol">⬅ Sol Köşe</button>
+    <button class="btn-shoot" data-dir="orta">⬆ Orta</button>
+    <button class="btn-shoot" data-dir="sag">Sağ Köşe ➡</button>
+  </footer>
+
+  <!-- Oyun Sonu Modalı -->
+  <div class="modal-backdrop" id="gameOverModal">
+    <div class="modal-card">
+      <h2 class="modal-title">OYUN BİTTİ</h2>
+      <div class="modal-score" id="finalScore">0</div>
+      <div class="modal-stats" id="finalStats">5 şutta 0 gol</div>
+      <button class="btn-restart" id="restartBtn">Tekrar Oyna</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       OYUN AYARLARI (Kolayca düzenlemek için burayı değiştirin)
+       ===================================================================== */
+    // Kalecinin sırayla atlayacağı yönler ("sol", "orta" veya "sag")
+    const kaleciSirasi = ["orta", "sag", "sol", "orta", "sol"];
+
+    // Her gol için kazanılacak puan
+    const GOL_PUANI = 100;
+
+    // Toplam şut hakkı (varsayılan olarak dizi uzunluğu: 5)
+    const TOPLAM_SUT = 5;
+    /* ===================================================================== */
+
+    const GÖRSELLER = {
+      sol: "kaleci-sol.png",
+      orta: "kaleci-orta.png",
+      sag: "kaleci-sag.png"
+    };
+
+    const stage = document.getElementById("stage");
+    const keeper = document.getElementById("keeper");
+    const ball = document.getElementById("ball");
+    const player = document.getElementById("player");
+    const bannerText = document.getElementById("bannerText");
+    const shotsDots = document.getElementById("shotsDots");
+    const shotsText = document.getElementById("shotsText");
+    const scoreText = document.getElementById("scoreText");
+    const shootButtons = document.querySelectorAll(".btn-shoot");
+    const targetZones = document.querySelectorAll(".target-zone");
+    const gameOverModal = document.getElementById("gameOverModal");
+    const finalScore = document.getElementById("finalScore");
+    const finalStats = document.getElementById("finalStats");
+    const restartBtn = document.getElementById("restartBtn");
+
+    let currentShotIndex = 0;
+    let score = 0;
+    let goals = 0;
+    let isAnimating = false;
+    let shotResults = [];
+
+    function renderHUD() {
+      const remaining = TOPLAM_SUT - currentShotIndex;
+      shotsText.textContent = remaining;
+      scoreText.textContent = score;
+
+      shotsDots.innerHTML = "";
+      for (let i = 0; i < TOPLAM_SUT; i++) {
+        const dot = document.createElement("span");
+        dot.className = "shot-dot";
+        if (shotResults[i] === "goal") dot.classList.add("used-goal");
+        if (shotResults[i] === "save") dot.classList.add("used-save");
+        shotsDots.appendChild(dot);
+      }
+    }
+
+    function setControlsEnabled(enabled) {
+      shootButtons.forEach((btn) => (btn.disabled = !enabled));
+      stage.classList.toggle("is-animating", !enabled);
+    }
+
+    function resetPositions() {
+      keeper.src = GÖRSELLER.orta;
+      keeper.className = "keeper";
+      ball.className = "ball";
+      player.className = "player";
+      bannerText.className = "banner-text";
+    }
+
+    function takeShot(playerDir) {
+      if (isAnimating || currentShotIndex >= TOPLAM_SUT) return;
+
+      isAnimating = true;
+      setControlsEnabled(false);
+
+      // Kalecinin sabit sıradan bu şut için yönünü al
+      const keeperDir = kaleciSirasi[currentShotIndex % kaleciSirasi.length];
+      const isSaved = playerDir === keeperDir;
+
+      // Oyuncu hamlesi
+      player.classList.add("kicking");
+
+      // Top ve kaleci hareketi
+      requestAnimationFrame(() => {
+        ball.classList.add(`shoot-${playerDir}`);
+        keeper.src = GÖRSELLER[keeperDir];
+        keeper.classList.add(`dive-${keeperDir}`);
+      });
+
+      // Top kaleye ulaştığında sonuç
+      setTimeout(() => {
+        if (isSaved) {
+          shotResults[currentShotIndex] = "save";
+          ball.classList.add("rebound");
+          bannerText.textContent = "KURTARIŞ!";
+          bannerText.className = "banner-text save show";
+        } else {
+          shotResults[currentShotIndex] = "goal";
+          score += GOL_PUANI;
+          goals += 1;
+          bannerText.textContent = "GOOOL!";
+          bannerText.className = "banner-text goal show";
+        }
+
+        currentShotIndex += 1;
+        renderHUD();
+
+        // Bir sonraki şuta veya oyun sonuna geçiş
+        setTimeout(() => {
+          if (currentShotIndex >= TOPLAM_SUT) {
+            finalScore.textContent = `${score} Puan`;
+            finalStats.textContent = `${TOPLAM_SUT} şutta ${goals} gol kaydettin.`;
+            gameOverModal.classList.add("open");
+            isAnimating = false;
+          } else {
+            resetPositions();
+            setTimeout(() => {
+              isAnimating = false;
+              setControlsEnabled(true);
+            }, 220);
+          }
+        }, 1250);
+      }, 520);
+    }
+
+    function restartGame() {
+      currentShotIndex = 0;
+      score = 0;
+      goals = 0;
+      shotResults = [];
+      isAnimating = false;
+      gameOverModal.classList.remove("open");
+      resetPositions();
+      renderHUD();
+      setControlsEnabled(true);
+    }
+
+    // Etkileşimler (Buton, Dokunma/Tıklama ve Klavye Ok Tuşları)
+    shootButtons.forEach((btn) => {
+      btn.addEventListener("click", () => takeShot(btn.dataset.dir));
+    });
+
+    targetZones.forEach((zone) => {
+      zone.addEventListener("click", () => takeShot(zone.dataset.dir));
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (isAnimating || currentShotIndex >= TOPLAM_SUT) return;
+      if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") takeShot("sol");
+      if (e.key === "ArrowUp" || e.key.toLowerCase() === "w") takeShot("orta");
+      if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") takeShot("sag");
+    });
+
+    restartBtn.addEventListener("click", restartGame);
+
+    // Başlangıç
+    renderHUD();
+  </script>
+</body>
+</html>
