@@ -3548,6 +3548,120 @@ gap: 14px;
 
 }
 
+
+/* OYUN 11: LOGOMOTİF */
+.lm-logo-box {
+  position: relative;
+  width: min(100%, 310px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 18px;
+  background: rgba(15, 3, 7, 0.85);
+  border: 2px solid rgba(253, 224, 71, 0.35);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+}
+
+.lm-logo-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  clip-path: circle(15% at 50% 50%);
+  transition: clip-path 0.4s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lm-logo-img.instant {
+  transition: none;
+}
+
+.lm-dropdown-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.lm-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  background: rgba(24, 6, 12, 0.98);
+  border: 1px solid var(--amber-orange);
+  border-radius: 14px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65);
+  z-index: 40;
+}
+
+.lm-dropdown-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(253, 224, 71, 0.12);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.lm-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.lm-dropdown-item:hover:not(.used) {
+  background: rgba(245, 158, 11, 0.24);
+  color: var(--gold-light);
+}
+
+.lm-dropdown-item.used {
+  opacity: 0.48;
+  cursor: not-allowed;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.lm-used-badge {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #FCA5A5;
+}
+
+.lm-guesses-wrap {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(253, 224, 71, 0.16);
+}
+
+.lm-guesses-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.lm-guesses-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lm-guess-chip {
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #FECACA;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 </style>
 
 </head>
@@ -3793,6 +3907,21 @@ gap: 14px;
 </div>
 
 <button class="btn-primary">Penaltı Atışları</button>
+
+
+<div class="game-card" onclick="openGame('logomotif')">
+
+<div>
+
+<span class="game-icon">🛡️</span>
+
+<h3>LOGOMOTİF</h3>
+
+<p>Logoları nerde görsem tanırım diyenler buraya !</p>
+
+</div>
+
+<button class="btn-primary">Logoyu Çöz</button>
 
 </div>
 
@@ -4998,6 +5127,157 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 
 
+
+<!-- OYUN 11: LOGOMOTİF -->
+
+<section id="game-logomotif" class="game-panel hidden">
+
+<div class="panel-header">
+
+<div>
+
+<h2>🛡️ LOGOMOTİF</h2>
+
+<p style="color: var(--text-muted); font-size: 0.9rem;">Logoları nerde görsem tanırım diyenler buraya !</p>
+
+</div>
+
+<div class="score-pill">Deneme: <span id="lm-attempt-num">0</span>/6 | Puan: <span id="lm-score">0</span></div>
+
+</div>
+
+
+
+<div id="lm-username-step" class="closest-box">
+
+<div class="match-meta">
+
+<span>KULLANICI GİRİŞİ</span>
+
+<span>5 YANLIŞ HAKKI • 100→50 PUAN</span>
+
+</div>
+
+<div class="closest-question-title">Başlamadan önce liderlik tablosunda görünecek kullanıcı adını yaz:</div>
+
+<div class="guess-controls">
+
+<input type="text" id="lm-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
+
+<button class="btn-primary" onclick="startLogomotifGame()">Oyuna Başla</button>
+
+</div>
+
+<div id="lm-username-error" class="error-msg"></div>
+
+</div>
+
+
+
+<div id="lm-play-step" class="closest-box hidden">
+
+<div class="match-meta">
+
+<span>OYUNCU: <strong id="lm-active-user"></strong></span>
+
+<span>MASKE: <strong id="lm-mask-text">%15</strong></span>
+
+</div>
+
+
+
+<div class="lm-logo-box">
+
+<img id="lm-logo-img" class="lm-logo-img" src="assets/logo1.PNG" alt="Gizli Kulüp Logosu" />
+
+<div id="lm-logo-fallback" class="hidden" style="text-align:center; padding:16px; color:var(--text-muted); font-size:0.9rem;">
+
+Logo bulunamadı.<br /><code>assets/logo1.PNG</code> kontrol edin.
+
+</div>
+
+</div>
+
+
+
+<div class="guess-controls">
+
+<div class="lm-dropdown-wrap" id="lm-dropdown-wrap">
+
+<input type="text" id="lm-team-input" placeholder="Kulüp adı yaz (en az 3 harf)..." autocomplete="off" />
+
+<div id="lm-dropdown" class="lm-dropdown hidden" role="listbox"></div>
+
+</div>
+
+<button class="btn-primary" id="lm-guess-btn" onclick="submitLogomotifGuess()">Tahmin Et</button>
+
+</div>
+
+
+
+<div id="lm-feedback"></div>
+
+
+
+<div class="lm-guesses-wrap">
+
+<div class="lm-guesses-title">Tahminlerin</div>
+
+<div id="lm-guesses-list" class="lm-guesses-chips"></div>
+
+</div>
+
+
+
+<div id="lm-finished-box" class="hidden" style="margin-top:18px; text-align:center;">
+
+<p style="color:var(--text-muted); margin-bottom:14px;" id="lm-summary"></p>
+
+<button class="btn-primary" onclick="resetLogomotifForNewPlayer()">Yeni Oyuncu</button>
+
+</div>
+
+</div>
+
+
+
+<div class="leaderboard-card">
+
+<div class="leaderboard-title">LİDERLİK SIRALAMASI</div>
+
+<div style="overflow-x:auto;">
+
+<table class="leaderboard-table">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Kullanıcı Adı</th>
+
+<th>Puan</th>
+
+<th>Tahmin</th>
+
+</tr>
+
+</thead>
+
+<tbody id="lm-leaderboard-body"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+
 <!-- FUTBOLUN ENLERİ: KADRO GÖRÜNTÜLEME MODALI -->
 
 <div id="enler-squad-modal" class="enler-modal-backdrop hidden" onclick="closeEnlerSquadModal(event)">
@@ -5070,7 +5350,9 @@ wordleTable: "wordle_leaderboard",
 
 enlerTable: "enler_leaderboard",
 
-penaltyTable: "ters_kose_leaderboard"
+penaltyTable: "ters_kose_leaderboard",
+
+logomotifTable: "logomotif_leaderboard"
 
 };
 
@@ -5271,6 +5553,12 @@ initEnlerGame();
 document.getElementById("game-terskose").classList.remove("hidden");
 
 initTersKoseGame();
+
+} else if (gameName === "logomotif") {
+
+document.getElementById("game-logomotif").classList.remove("hidden");
+
+initLogomotifGame();
 
 }
 
@@ -13073,6 +13361,981 @@ startTersKoseGame();
 }
 
 });
+
+
+
+// ==========================================
+
+// 13. OYUN 11: LOGOMOTİF 🛡️
+
+// ==========================================
+
+const LOGOMOTIF_DOGRU_CEVAP = "Gaziantep FK";
+
+const LOGOMOTIF_JSON_URL = "query1.json";
+
+const LOGOMOTIF_LOGO_CANDIDATES = [
+
+"assets/logo1.PNG",
+
+"assets/logo1.png",
+
+"assets/logo1.jpg",
+
+"assets/logo1.jpeg",
+
+"assets/logo1.webp"
+
+];
+
+const LOGOMOTIF_MASK_STEPS = [15, 25, 35, 45, 60, 100];
+
+const LOGOMOTIF_MAX_WRONG = 5;
+
+const LOGOMOTIF_POINTS = [100, 80, 70, 60, 50];
+
+const LOGOMOTIF_STORAGE_KEY = "backoyun_logomotif_leaderboard_v1";
+
+
+
+let lmTeams = [];
+
+let lmTeamsLoaded = false;
+
+let lmActiveUser = "";
+
+let lmWrongGuesses = [];
+
+let lmAttempts = 0;
+
+let lmScore = 0;
+
+let lmGameOver = false;
+
+let lmSelectedTeam = null;
+
+let lmLeaderboardCache = [];
+
+
+
+function normalizeTrSearch(str) {
+
+return String(str || "")
+
+.replace(/İ/g, "i")
+
+.replace(/I/g, "ı")
+
+.toLocaleLowerCase("tr")
+
+.normalize("NFD")
+
+.replace(/[\u0300-\u036f]/g, "")
+
+.replace(/ğ/g, "g")
+
+.replace(/ü/g, "u")
+
+.replace(/ş/g, "s")
+
+.replace(/ı/g, "i")
+
+.replace(/ö/g, "o")
+
+.replace(/ç/g, "c")
+
+.replace(/\s+/g, " ")
+
+.trim();
+
+}
+
+
+
+function extractLogomotifTeams(data) {
+
+let rawList = [];
+
+if (Array.isArray(data)) {
+
+rawList = data;
+
+} else if (Array.isArray(data?.results?.bindings)) {
+
+rawList = data.results.bindings.map(b =>
+
+b?.teamLabel?.value || b?.clubLabel?.value || b?.label?.value || b?.name?.value || ""
+
+);
+
+} else if (Array.isArray(data?.teams)) {
+
+rawList = data.teams;
+
+} else if (Array.isArray(data?.data)) {
+
+rawList = data.data;
+
+}
+
+
+
+const names = rawList
+
+.map(item => {
+
+if (typeof item === "string") return item;
+
+if (item && typeof item === "object") {
+
+return item.name || item.label || item.takim || item.title || item.club || "";
+
+}
+
+return "";
+
+})
+
+.map(s => String(s).trim())
+
+.filter(Boolean);
+
+
+
+if (!names.some(n => normalizeTrSearch(n) === normalizeTrSearch(LOGOMOTIF_DOGRU_CEVAP))) {
+
+names.unshift(LOGOMOTIF_DOGRU_CEVAP);
+
+}
+
+
+
+const seen = new Set();
+
+return names.filter(n => {
+
+const key = normalizeTrSearch(n);
+
+if (seen.has(key)) return false;
+
+seen.add(key);
+
+return true;
+
+});
+
+}
+
+
+
+async function loadQuery1JsonTeams() {
+
+if (lmTeamsLoaded && lmTeams.length > 0) return lmTeams;
+
+
+
+const urls = [`./${LOGOMOTIF_JSON_URL}?v=${Date.now()}`, `${LOGOMOTIF_JSON_URL}?v=${Date.now()}`];
+
+for (const url of urls) {
+
+try {
+
+const res = await fetch(url, { cache: "no-store" });
+
+if (!res.ok) continue;
+
+const data = await res.json();
+
+lmTeams = extractLogomotifTeams(data);
+
+lmTeamsLoaded = true;
+
+return lmTeams;
+
+} catch (e) {}
+
+}
+
+
+
+lmTeams = extractLogomotifTeams([
+
+LOGOMOTIF_DOGRU_CEVAP, "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor",
+
+"Real Madrid", "Barcelona", "Benfica", "Porto", "Sporting CP", "Madeirense"
+
+]);
+
+return lmTeams;
+
+}
+
+
+
+function loadLogomotifLogo() {
+
+const imgEl = document.getElementById("lm-logo-img");
+
+const fallbackEl = document.getElementById("lm-logo-fallback");
+
+if (!imgEl || !fallbackEl) return;
+
+
+
+let idx = 0;
+
+fallbackEl.classList.add("hidden");
+
+imgEl.classList.remove("hidden");
+
+
+
+function tryNext() {
+
+if (idx >= LOGOMOTIF_LOGO_CANDIDATES.length) {
+
+imgEl.classList.add("hidden");
+
+fallbackEl.classList.remove("hidden");
+
+return;
+
+}
+
+imgEl.onerror = () => {
+
+idx += 1;
+
+tryNext();
+
+};
+
+imgEl.src = LOGOMOTIF_LOGO_CANDIDATES[idx];
+
+}
+
+
+
+tryNext();
+
+}
+
+
+
+function setLogomotifMask(percent, instant = false) {
+
+const imgEl = document.getElementById("lm-logo-img");
+
+const maskTextEl = document.getElementById("lm-mask-text");
+
+if (!imgEl) return;
+
+imgEl.classList.toggle("instant", instant);
+
+imgEl.style.clipPath = `circle(${percent}% at 50% 50%)`;
+
+if (instant) void imgEl.offsetWidth;
+
+if (maskTextEl) maskTextEl.textContent = `%${percent}`;
+
+}
+
+
+
+function sortLogomotifEntries(list) {
+
+return [...list].sort((a, b) => {
+
+if (b.score !== a.score) return b.score - a.score;
+
+if (a.attempts !== b.attempts) return a.attempts - b.attempts;
+
+return b.timestamp - a.timestamp;
+
+});
+
+}
+
+
+
+function readLocalLogomotifLeaderboard() {
+
+try {
+
+const raw = localStorage.getItem(LOGOMOTIF_STORAGE_KEY);
+
+const parsed = raw ? JSON.parse(raw) : [];
+
+return Array.isArray(parsed) ? parsed : [];
+
+} catch (e) {
+
+return [];
+
+}
+
+}
+
+
+
+function writeLocalLogomotifLeaderboard(list) {
+
+localStorage.setItem(LOGOMOTIF_STORAGE_KEY, JSON.stringify(list));
+
+}
+
+
+
+async function fetchLogomotifLeaderboard() {
+
+const localList = readLocalLogomotifLeaderboard();
+
+if (!isCloudEnabled()) {
+
+lmLeaderboardCache = sortLogomotifEntries(localList);
+
+return lmLeaderboardCache;
+
+}
+
+
+
+try {
+
+const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.logomotifTable}?select=*&order=score.desc,attempts.asc,created_at.desc`;
+
+const res = await fetch(endpoint, {
+
+headers: {
+
+"apikey": CLOUD_CONFIG.anonKey,
+
+"Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`
+
+}
+
+});
+
+if (!res.ok) throw new Error("Logomotif read failed");
+
+const rows = await res.json();
+
+const normalized = rows.map(r => ({
+
+id: r.id,
+
+username: r.username,
+
+score: Number(r.score),
+
+attempts: Number(r.attempts),
+
+timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+
+}));
+
+lmLeaderboardCache = sortLogomotifEntries(normalized);
+
+writeLocalLogomotifLeaderboard(lmLeaderboardCache);
+
+return lmLeaderboardCache;
+
+} catch (e) {
+
+lmLeaderboardCache = sortLogomotifEntries(localList);
+
+return lmLeaderboardCache;
+
+}
+
+}
+
+
+
+async function persistLogomotifEntry(entry) {
+
+const updatedLocal = sortLogomotifEntries([...readLocalLogomotifLeaderboard(), entry]);
+
+writeLocalLogomotifLeaderboard(updatedLocal);
+
+lmLeaderboardCache = updatedLocal;
+
+
+
+if (!isCloudEnabled()) return;
+
+
+
+const summaryEl = document.getElementById("lm-summary");
+
+try {
+
+const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.logomotifTable}`;
+
+const res = await fetch(endpoint, {
+
+method: "POST",
+
+headers: {
+
+"apikey": CLOUD_CONFIG.anonKey,
+
+"Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`,
+
+"Content-Type": "application/json",
+
+"Prefer": "return=representation"
+
+},
+
+body: JSON.stringify({
+
+username: entry.username,
+
+score: entry.score,
+
+attempts: entry.attempts,
+
+target_team: LOGOMOTIF_DOGRU_CEVAP
+
+})
+
+});
+
+const responseText = await res.text();
+
+if (!res.ok) {
+
+if (summaryEl) {
+
+summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
+
+}
+
+return;
+
+}
+
+await fetchLogomotifLeaderboard();
+
+renderLogomotifLeaderboard();
+
+} catch (e) {
+
+if (summaryEl) {
+
+summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
+
+}
+
+}
+
+}
+
+
+
+async function initLogomotifGame() {
+
+loadLogomotifLogo();
+
+await Promise.all([loadQuery1JsonTeams(), fetchLogomotifLeaderboard()]);
+
+renderLogomotifLeaderboard();
+
+
+
+if (!lmActiveUser) {
+
+document.getElementById("lm-username-step").classList.remove("hidden");
+
+document.getElementById("lm-play-step").classList.add("hidden");
+
+document.getElementById("lm-attempt-num").textContent = "0";
+
+document.getElementById("lm-score").textContent = "0";
+
+}
+
+}
+
+
+
+function startLogomotifGame() {
+
+const input = document.getElementById("lm-username-input");
+
+const errEl = document.getElementById("lm-username-error");
+
+const username = input.value.trim();
+
+
+
+if (!username) {
+
+errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
+
+return;
+
+}
+
+
+
+errEl.textContent = "";
+
+lmActiveUser = username;
+
+lmWrongGuesses = [];
+
+lmAttempts = 0;
+
+lmScore = 0;
+
+lmGameOver = false;
+
+lmSelectedTeam = null;
+
+
+
+document.getElementById("lm-username-step").classList.add("hidden");
+
+document.getElementById("lm-play-step").classList.remove("hidden");
+
+document.getElementById("lm-finished-box").classList.add("hidden");
+
+document.getElementById("lm-active-user").textContent = lmActiveUser;
+
+document.getElementById("lm-attempt-num").textContent = "0";
+
+document.getElementById("lm-score").textContent = "0";
+
+document.getElementById("lm-feedback").innerHTML = "";
+
+document.getElementById("lm-guesses-list").innerHTML = "";
+
+
+
+const teamInput = document.getElementById("lm-team-input");
+
+teamInput.disabled = false;
+
+teamInput.value = "";
+
+document.getElementById("lm-guess-btn").disabled = false;
+
+closeLogomotifDropdown();
+
+loadLogomotifLogo();
+
+setLogomotifMask(LOGOMOTIF_MASK_STEPS[0], true);
+
+teamInput.focus();
+
+}
+
+
+
+function isLogomotifAlreadyGuessed(teamName) {
+
+const target = normalizeTrSearch(teamName);
+
+return lmWrongGuesses.some(g => normalizeTrSearch(g) === target);
+
+}
+
+
+
+function closeLogomotifDropdown() {
+
+const dd = document.getElementById("lm-dropdown");
+
+if (!dd) return;
+
+dd.classList.add("hidden");
+
+dd.innerHTML = "";
+
+}
+
+
+
+function renderLogomotifDropdown(query) {
+
+const dd = document.getElementById("lm-dropdown");
+
+const q = normalizeTrSearch(query);
+
+if (q.length < 3 || lmGameOver) {
+
+closeLogomotifDropdown();
+
+return;
+
+}
+
+
+
+const matches = lmTeams
+
+.filter(team => normalizeTrSearch(team).includes(q))
+
+.slice(0, 25);
+
+
+
+if (matches.length === 0) {
+
+dd.innerHTML = `<div class="lm-dropdown-item used">Eşleşen kulüp bulunamadı</div>`;
+
+dd.classList.remove("hidden");
+
+return;
+
+}
+
+
+
+dd.innerHTML = matches.map(team => {
+
+const used = isLogomotifAlreadyGuessed(team);
+
+return `
+
+<div class="lm-dropdown-item ${used ? "used" : ""}" data-team="${escapeHtml(team)}" role="option">
+
+<span>${escapeHtml(team)}</span>
+
+${used ? `<span class="lm-used-badge">Denedin</span>` : ""}
+
+</div>
+
+`;
+
+}).join("");
+
+
+
+dd.classList.remove("hidden");
+
+}
+
+
+
+function renderLogomotifGuesses() {
+
+const listEl = document.getElementById("lm-guesses-list");
+
+listEl.innerHTML = lmWrongGuesses
+
+.map(g => `<span class="lm-guess-chip">${escapeHtml(g)}</span>`)
+
+.join("");
+
+}
+
+
+
+async function submitLogomotifGuess(rawOverride = null, fromDropdown = false) {
+
+if (lmGameOver) return;
+
+
+
+const teamInput = document.getElementById("lm-team-input");
+
+const feedbackEl = document.getElementById("lm-feedback");
+
+const guess = String(rawOverride !== null ? rawOverride : (lmSelectedTeam || teamInput.value)).trim();
+
+
+
+if (!guess) {
+
+feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">Lütfen bir kulüp adı yaz veya listeden seç.</div>`;
+
+return;
+
+}
+
+
+
+if (isLogomotifAlreadyGuessed(guess)) {
+
+feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">"${escapeHtml(guess)}" zaten yanlış tahminler arasında. Başka bir kulüp seç.</div>`;
+
+return;
+
+}
+
+
+
+closeLogomotifDropdown();
+
+lmAttempts += 1;
+
+document.getElementById("lm-attempt-num").textContent = String(lmAttempts);
+
+
+
+const isCorrect = normalizeTrSearch(guess) === normalizeTrSearch(LOGOMOTIF_DOGRU_CEVAP);
+
+
+
+if (isCorrect) {
+
+lmScore = LOGOMOTIF_POINTS[lmAttempts - 1] ?? 50;
+
+lmGameOver = true;
+
+setLogomotifMask(100, true);
+
+document.getElementById("lm-score").textContent = String(lmScore);
+
+feedbackEl.innerHTML = `<div class="feedback-banner feedback-success">✅ Doğru! ${LOGOMOTIF_DOGRU_CEVAP} (${lmAttempts}. tahminde bildin, +${lmScore} Puan)</div>`;
+
+await finishLogomotifGame(lmScore);
+
+return;
+
+}
+
+
+
+lmWrongGuesses.push(guess);
+
+renderLogomotifGuesses();
+
+
+
+const wrongCount = lmWrongGuesses.length;
+
+const nextMask = LOGOMOTIF_MASK_STEPS[Math.min(wrongCount, LOGOMOTIF_MASK_STEPS.length - 1)];
+
+setLogomotifMask(nextMask, false);
+
+
+
+if (wrongCount >= LOGOMOTIF_MAX_WRONG) {
+
+lmGameOver = true;
+
+lmScore = 0;
+
+setLogomotifMask(100, false);
+
+document.getElementById("lm-score").textContent = "0";
+
+feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⛔ Hakların bitti! Doğru cevap: <strong>${LOGOMOTIF_DOGRU_CEVAP}</strong> (0 Puan)</div>`;
+
+await finishLogomotifGame(0);
+
+} else {
+
+const remaining = LOGOMOTIF_MAX_WRONG - wrongCount;
+
+const prefix = fromDropdown ? `"${escapeHtml(guess)}" seçildi ve yanlış! ` : `"${escapeHtml(guess)}" yanlış! `;
+
+feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">${prefix}Kalan yanlış hakkı: <strong>${remaining}</strong></div>`;
+
+}
+
+
+
+teamInput.value = "";
+
+lmSelectedTeam = null;
+
+}
+
+
+
+async function finishLogomotifGame(score) {
+
+document.getElementById("lm-team-input").disabled = true;
+
+document.getElementById("lm-guess-btn").disabled = true;
+
+document.getElementById("lm-finished-box").classList.remove("hidden");
+
+document.getElementById("lm-summary").innerHTML =
+
+`<strong>${escapeHtml(lmActiveUser)}</strong> için LOGOMOTİF bitti! Puan: <strong>${score}</strong> (Tahmin: <strong>${lmAttempts} / 6</strong> • Doğru Cevap: <strong>${LOGOMOTIF_DOGRU_CEVAP}</strong>).`;
+
+
+
+await persistLogomotifEntry({
+
+id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+
+username: lmActiveUser,
+
+score,
+
+attempts: lmAttempts,
+
+timestamp: Date.now()
+
+});
+
+renderLogomotifLeaderboard();
+
+}
+
+
+
+function resetLogomotifForNewPlayer() {
+
+lmActiveUser = "";
+
+lmWrongGuesses = [];
+
+lmAttempts = 0;
+
+lmScore = 0;
+
+lmGameOver = false;
+
+lmSelectedTeam = null;
+
+document.getElementById("lm-username-input").value = "";
+
+document.getElementById("lm-play-step").classList.add("hidden");
+
+document.getElementById("lm-username-step").classList.remove("hidden");
+
+document.getElementById("lm-username-input").focus();
+
+}
+
+
+
+function renderLogomotifLeaderboard() {
+
+const tbody = document.getElementById("lm-leaderboard-body");
+
+const board = lmLeaderboardCache.length > 0 ? lmLeaderboardCache : sortLogomotifEntries(readLocalLogomotifLeaderboard());
+
+
+
+if (board.length === 0) {
+
+tbody.innerHTML = `
+
+<tr>
+
+<td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+
+Henüz kayıt yok. İlk kullanıcı adını yazıp zirveye yerleş!
+
+</td>
+
+</tr>
+
+`;
+
+return;
+
+}
+
+
+
+tbody.innerHTML = board.map((entry, idx) => {
+
+const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+
+return `
+
+<tr class="${idx === 0 ? 'rank-1' : ''}">
+
+<td>${medal}</td>
+
+<td>${escapeHtml(entry.username)}</td>
+
+<td>${entry.score}</td>
+
+<td>${entry.attempts} / 6</td>
+
+</tr>
+
+`;
+
+}).join("");
+
+}
+
+
+
+document.getElementById("lm-username-input").addEventListener("keypress", (e) => {
+
+if (e.key === "Enter") {
+
+e.preventDefault();
+
+startLogomotifGame();
+
+}
+
+});
+
+
+
+document.getElementById("lm-team-input").addEventListener("input", (e) => {
+
+lmSelectedTeam = null;
+
+renderLogomotifDropdown(e.target.value);
+
+});
+
+
+
+document.getElementById("lm-team-input").addEventListener("keydown", (e) => {
+
+if (e.key === "Enter") {
+
+e.preventDefault();
+
+submitLogomotifGuess(lmSelectedTeam || e.target.value, false);
+
+} else if (e.key === "Escape") {
+
+closeLogomotifDropdown();
+
+}
+
+});
+
+
+
+document.getElementById("lm-dropdown").addEventListener("click", (e) => {
+
+const item = e.target.closest(".lm-dropdown-item");
+
+if (!item || item.classList.contains("used")) return;
+
+const teamName = item.getAttribute("data-team");
+
+if (!teamName) return;
+
+document.getElementById("lm-team-input").value = teamName;
+
+lmSelectedTeam = teamName;
+
+submitLogomotifGuess(teamName, true);
+
+});
+
+
+
+document.addEventListener("click", (e) => {
+
+if (!e.target.closest("#lm-dropdown-wrap")) {
+
+closeLogomotifDropdown();
+
+}
+
+});
+
 
 </script>
 
