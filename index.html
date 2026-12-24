@@ -4152,8 +4152,6 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
-<div class="score-pill">Skor: <span id="enler-total-cm">0</span></div>
-
 </div>
 
 
@@ -4190,11 +4188,11 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">OYUNCU: <strong id="enler-active-user"></strong></div>
 
-<div class="enler-topic-badge" id="enler-topic-text">Türkiye'de oynamış en kısa oyunculardan takım kurun</div>
+<div class="enler-topic-badge" id="enler-topic-text">2000 sonrası Türkiyede oynamış oyunculardan en kısa takımı oluşturun</div>
 
 </div>
 
-<div class="enler-status-badge" id="enler-data-status">Havuz: 120 yerel oyuncu</div>
+<div class="score-pill">Skor: <span id="enler-total-cm">0</span></div>
 
 </div>
 
@@ -4225,8 +4223,6 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 
 <div id="enler-feedback"></div>
-
-<div id="enler-report" class="enler-report-list"></div>
 
 </div>
 
@@ -9918,7 +9914,7 @@ handleWordleKey(upper);
 
 // ==========================================
 
-const ENLER_TOPIC = "Türkiye'de oynamış en kısa oyunculardan takım kurun";
+const ENLER_TOPIC = "2000 sonrası Türkiyede oynamış oyunculardan en kısa takımı oluşturun";
 
 const ENLER_MODE = "shortest";
 
@@ -10386,8 +10382,6 @@ async function loadQueryJsonDatabase() {
 
 if (enlerQueryLoaded) return enlerQueryPlayersMap;
 
-const statusEl = document.getElementById("enler-data-status");
-
 
 
 const urls = [`./${ENLER_JSON_URL}?v=${Date.now()}`, `${ENLER_JSON_URL}?v=${Date.now()}`];
@@ -10419,12 +10413,6 @@ if (!data) {
 enlerQueryLoaded = false;
 
 enlerQueryCount = 0;
-
-if (statusEl) {
-
-statusEl.textContent = "Havuz: 120 yerel oyuncu (query.json okunamadı)";
-
-}
 
 return enlerQueryPlayersMap;
 
@@ -10554,14 +10542,6 @@ enlerQueryLoaded = true;
 
 
 
-if (statusEl) {
-
-statusEl.textContent = `Havuz: query.json (${enlerQueryCount} kayıt) + 120 yerel`;
-
-}
-
-
-
 return enlerQueryPlayersMap;
 
 }
@@ -10575,8 +10555,6 @@ const q = normalizeText(rawName);
 if (!q) return null;
 
 
-
-// 1. Önce query.json havuzunda ara (sadece isim, soyisim, boy + skor hesaplama)
 
 if (enlerQueryPlayersMap.size > 0) {
 
@@ -10646,8 +10624,6 @@ source: "query.json"
 
 
 
-// 2. Sonra 120 kişilik yerel listede ara
-
 const exact = ENLER_TURKEY_PLAYERS.find(p => normalizeText(p.name) === q);
 
 if (exact) return { ...exact, source: "local-120" };
@@ -10669,8 +10645,6 @@ return partial ? { ...partial, source: "local-120" } : null;
 }
 
 
-
-// Edge Function silindiği için yalnızca query.json ve 120 kişilik yerel havuz kullanılır
 
 async function verifyPlayerLocalOnly(playerName, slot) {
 
@@ -10696,7 +10670,7 @@ positionOk: false,
 
 source: "none",
 
-reason: "Oyuncu query.json ve 120 kişilik yerel listede bulunamadı."
+reason: ""
 
 };
 
@@ -10728,7 +10702,7 @@ positionOk,
 
 source: hit.source || "local",
 
-reason: "Bu oyuncu için boy bilgisi bulunamadı."
+reason: ""
 
 };
 
@@ -11062,8 +11036,6 @@ document.getElementById("enler-topic-text").textContent = ENLER_TOPIC;
 
 document.getElementById("enler-feedback").innerHTML = "";
 
-document.getElementById("enler-report").innerHTML = "";
-
 document.getElementById("enler-pitch-overlay").classList.add("hidden");
 
 document.getElementById("enler-new-player-btn").disabled = true;
@@ -11206,26 +11178,6 @@ ${heightText ? `<span class="enler-circle-height">${heightText}</span>` : ""}
 
 
 
-function renderEnlerReport() {
-
-const reportEl = document.getElementById("enler-report");
-
-const items = ENLER_SLOTS.map(slot => {
-
-const item = enlerSquad[slot.id];
-
-if (!item || !item.valid) return "";
-
-return `<div class="enler-report-item ok"><strong>${slot.label}:</strong> ${item.name} (${item.height} cm)</div>`;
-
-}).filter(Boolean);
-
-reportEl.innerHTML = items.join("");
-
-}
-
-
-
 function updateEnlerTotalScore() {
 
 const totalCm = Object.values(enlerSquad)
@@ -11287,8 +11239,6 @@ overlayEl.classList.remove("hidden");
 
 
 renderEnlerCircles();
-
-renderEnlerReport();
 
 renderEnlerLeaderboard();
 
@@ -11470,7 +11420,15 @@ reason: result.reason
 
 
 
+if (result.reason) {
+
 document.getElementById("enler-feedback").innerHTML = `<div class="feedback-banner feedback-error">${result.reason}</div>`;
+
+} else {
+
+document.getElementById("enler-feedback").innerHTML = "";
+
+}
 
 }
 
@@ -11483,8 +11441,6 @@ enlerDraftName = "";
 updateEnlerTotalScore();
 
 renderEnlerCircles();
-
-renderEnlerReport();
 
 
 
