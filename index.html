@@ -3012,13 +3012,13 @@ aspect-ratio: 4 / 3;
 
 position: absolute;
 
-top: 18%;
+top: 19%;
 
-left: 22%;
+left: 25%;
 
-width: 56%;
+width: 50%;
 
-height: 30%;
+height: 28%;
 
 display: grid;
 
@@ -3100,15 +3100,17 @@ opacity: 0;
 
 
 
+/* Kaleci kale çizgisine daha yakın */
+
 .tk-keeper {
 
 position: absolute;
 
 left: 50%;
 
-top: 41%;
+top: 36.5%;
 
-width: 19%;
+width: 18%;
 
 transform: translate(-50%, -50%);
 
@@ -3132,11 +3134,11 @@ filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
 
 .tk-keeper.dive-sol {
 
-left: 33%;
+left: 39%;
 
-top: 42%;
+top: 37.5%;
 
-width: 24%;
+width: 22%;
 
 transform: translate(-50%, -50%) rotate(-8deg);
 
@@ -3146,11 +3148,11 @@ transform: translate(-50%, -50%) rotate(-8deg);
 
 .tk-keeper.dive-sag {
 
-left: 67%;
+left: 61%;
 
-top: 42%;
+top: 37.5%;
 
-width: 24%;
+width: 22%;
 
 transform: translate(-50%, -50%) rotate(8deg);
 
@@ -3162,7 +3164,7 @@ transform: translate(-50%, -50%) rotate(8deg);
 
 left: 50%;
 
-top: 40%;
+top: 36%;
 
 transform: translate(-50%, -50%) scale(1.04);
 
@@ -3170,15 +3172,17 @@ transform: translate(-50%, -50%) scale(1.04);
 
 
 
+/* Top penaltı noktasına yakın ve şutlar direk içine */
+
 .tk-ball {
 
 position: absolute;
 
 left: 50%;
 
-top: 76%;
+top: 66%;
 
-width: 7.5%;
+width: 7%;
 
 transform: translate(-50%, -50%) rotate(0deg) scale(1);
 
@@ -3200,11 +3204,11 @@ filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
 
 .tk-ball.shoot-sol {
 
-left: 30%;
+left: 39.5%;
 
-top: 34%;
+top: 35.5%;
 
-transform: translate(-50%, -50%) rotate(-540deg) scale(0.46);
+transform: translate(-50%, -50%) rotate(-540deg) scale(0.48);
 
 }
 
@@ -3214,9 +3218,9 @@ transform: translate(-50%, -50%) rotate(-540deg) scale(0.46);
 
 left: 50%;
 
-top: 33%;
+top: 35%;
 
-transform: translate(-50%, -50%) rotate(420deg) scale(0.46);
+transform: translate(-50%, -50%) rotate(420deg) scale(0.48);
 
 }
 
@@ -3224,11 +3228,11 @@ transform: translate(-50%, -50%) rotate(420deg) scale(0.46);
 
 .tk-ball.shoot-sag {
 
-left: 70%;
+left: 60.5%;
 
-top: 34%;
+top: 35.5%;
 
-transform: translate(-50%, -50%) rotate(540deg) scale(0.46);
+transform: translate(-50%, -50%) rotate(540deg) scale(0.48);
 
 }
 
@@ -3238,7 +3242,7 @@ transform: translate(-50%, -50%) rotate(540deg) scale(0.46);
 
 transition: left 0.35s ease-out, top 0.35s ease-out, transform 0.35s ease-out;
 
-top: 52%;
+top: 49%;
 
 transform: translate(-50%, -50%) rotate(720deg) scale(0.62);
 
@@ -3246,15 +3250,17 @@ transform: translate(-50%, -50%) rotate(720deg) scale(0.62);
 
 
 
+/* Oyuncu penaltı noktasına yakın */
+
 .tk-player {
 
 position: absolute;
 
-left: 46%;
+left: 46.5%;
 
-top: 78%;
+top: 70%;
 
-width: 24%;
+width: 22.5%;
 
 transform: translate(-50%, -50%);
 
@@ -3274,7 +3280,7 @@ filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
 
 left: 49%;
 
-top: 74%;
+top: 67.5%;
 
 transform: translate(-50%, -50%) scale(0.95) rotate(-3deg);
 
@@ -12330,7 +12336,7 @@ tbody.innerHTML = `
 
 <td colspan="3" style="text-align:center; color:var(--text-muted); padding:20px;">
 
-Henüz kayıt yok.
+Henüz kayıt yok. İlk kullanıcı adını yazıp zirveye yerleş!
 
 </td>
 
@@ -12344,17 +12350,13 @@ return;
 
 
 
-const canInspect = Boolean(enlerSubmitted);
-
-
-
 tbody.innerHTML = board.map((entry, idx) => {
 
 const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
 
-const nameCell = canInspect
+const userCell = enlerSubmitted
 
-? `<button type="button" class="enler-user-link" onclick="openEnlerSquadModal(${idx})" title="Kadroyu gör">${entry.username}</button>`
+? `<button type="button" class="enler-user-link" onclick="openEnlerSquadModal(${idx})" title="Kadroyu görmek için tıkla">${entry.username}</button>`
 
 : `<span>${entry.username}</span>`;
 
@@ -12364,7 +12366,7 @@ return `
 
 <td>${medal}</td>
 
-<td>${nameCell}</td>
+<td>${userCell}</td>
 
 <td>${entry.totalCm}</td>
 
@@ -12394,15 +12396,13 @@ startEnlerGame();
 
 // ==========================================
 
-// 12. OYUN 10: TERS KÖŞE (PENALTI)
+// 12. OYUN 10: TERS KÖŞE (PENALTI OYUNU)
 
 // ==========================================
 
-const TK_MAX_SHOTS = 5;
+const TK_TOTAL_SHOTS = 5;
 
 const TK_POINTS_PER_GOAL = 100;
-
-const TK_DIRECTIONS = ["sol", "orta", "sag"];
 
 const TK_STORAGE_KEY = "backoyun_terskose_leaderboard_v1";
 
@@ -12422,23 +12422,23 @@ sag: "assets/kaleci-sag.png"
 
 let tkActiveUser = "";
 
-let tkShotsUsed = 0;
+let tkShotIndex = 0;
 
 let tkGoals = 0;
 
 let tkScore = 0;
 
-let tkResults = [];
+let tkShotHistory = [];
 
-let tkAnimating = false;
+let tkIsAnimating = false;
 
-let tkSubmitted = false;
+let tkFinished = false;
 
 let tkLeaderboardCache = [];
 
 
 
-function sortTersKoseEntries(list) {
+function sortTkEntries(list) {
 
 return [...list].sort((a, b) => {
 
@@ -12454,7 +12454,7 @@ return b.timestamp - a.timestamp;
 
 
 
-function readLocalTersKoseLeaderboard() {
+function readLocalTkLeaderboard() {
 
 try {
 
@@ -12474,7 +12474,7 @@ return [];
 
 
 
-function writeLocalTersKoseLeaderboard(list) {
+function writeLocalTkLeaderboard(list) {
 
 localStorage.setItem(TK_STORAGE_KEY, JSON.stringify(list));
 
@@ -12482,13 +12482,13 @@ localStorage.setItem(TK_STORAGE_KEY, JSON.stringify(list));
 
 
 
-async function fetchTersKoseLeaderboard() {
+async function fetchTkLeaderboard() {
 
-const localList = readLocalTersKoseLeaderboard();
+const localList = readLocalTkLeaderboard();
 
 if (!isCloudEnabled()) {
 
-tkLeaderboardCache = sortTersKoseEntries(localList);
+tkLeaderboardCache = sortTkEntries(localList);
 
 return tkLeaderboardCache;
 
@@ -12512,7 +12512,7 @@ headers: {
 
 });
 
-if (!res.ok) throw new Error("TersKose read failed");
+if (!res.ok) throw new Error("TK read failed");
 
 const rows = await res.json();
 
@@ -12530,15 +12530,15 @@ timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
 
 }));
 
-tkLeaderboardCache = sortTersKoseEntries(normalized);
+tkLeaderboardCache = sortTkEntries(normalized);
 
-writeLocalTersKoseLeaderboard(tkLeaderboardCache);
+writeLocalTkLeaderboard(tkLeaderboardCache);
 
 return tkLeaderboardCache;
 
 } catch (e) {
 
-tkLeaderboardCache = sortTersKoseEntries(localList);
+tkLeaderboardCache = sortTkEntries(localList);
 
 return tkLeaderboardCache;
 
@@ -12548,11 +12548,11 @@ return tkLeaderboardCache;
 
 
 
-async function persistTersKoseEntry(entry) {
+async function persistTkEntry(entry) {
 
-const updatedLocal = sortTersKoseEntries([...readLocalTersKoseLeaderboard(), entry]);
+const updatedLocal = sortTkEntries([...readLocalTkLeaderboard(), entry]);
 
-writeLocalTersKoseLeaderboard(updatedLocal);
+writeLocalTkLeaderboard(updatedLocal);
 
 tkLeaderboardCache = updatedLocal;
 
@@ -12561,8 +12561,6 @@ tkLeaderboardCache = updatedLocal;
 if (!isCloudEnabled()) return;
 
 
-
-const summaryEl = document.getElementById("tk-summary");
 
 try {
 
@@ -12596,33 +12594,13 @@ goals: entry.goals
 
 });
 
-const responseText = await res.text();
+if (!res.ok) return;
 
-if (!res.ok) {
+await fetchTkLeaderboard();
 
-if (summaryEl) {
+renderTkLeaderboard();
 
-summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
-
-}
-
-return;
-
-}
-
-await fetchTersKoseLeaderboard();
-
-renderTersKoseLeaderboard();
-
-} catch (e) {
-
-if (summaryEl) {
-
-summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
-
-}
-
-}
+} catch (e) {}
 
 }
 
@@ -12630,9 +12608,9 @@ summaryEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İ
 
 async function initTersKoseGame() {
 
-await fetchTersKoseLeaderboard();
+await fetchTkLeaderboard();
 
-renderTersKoseLeaderboard();
+renderTkLeaderboard();
 
 
 
@@ -12641,10 +12619,6 @@ if (!tkActiveUser) {
 document.getElementById("tk-username-step").classList.remove("hidden");
 
 document.getElementById("tk-play-step").classList.add("hidden");
-
-document.getElementById("tk-score").textContent = "0";
-
-document.getElementById("tk-shots-left").textContent = String(TK_MAX_SHOTS);
 
 }
 
@@ -12676,17 +12650,17 @@ errEl.textContent = "";
 
 tkActiveUser = username;
 
-tkShotsUsed = 0;
+tkShotIndex = 0;
 
 tkGoals = 0;
 
 tkScore = 0;
 
-tkResults = [];
+tkShotHistory = [];
 
-tkAnimating = false;
+tkIsAnimating = false;
 
-tkSubmitted = false;
+tkFinished = false;
 
 
 
@@ -12700,17 +12674,63 @@ document.getElementById("tk-active-user").textContent = tkActiveUser;
 
 
 
-resetTersKoseStage();
+resetTkStageForNextShot();
 
-updateTersKoseHud();
+updateTkHud();
 
-setTersKoseControlsDisabled(false);
+setTkControlsDisabled(false);
 
 }
 
 
 
-function resetTersKoseStage() {
+function updateTkHud() {
+
+document.getElementById("tk-score").textContent = tkScore;
+
+document.getElementById("tk-shots-left").textContent = Math.max(0, TK_TOTAL_SHOTS - tkShotIndex);
+
+document.getElementById("tk-goals-text").textContent = tkGoals;
+
+
+
+const dotsEl = document.getElementById("tk-shots-dots");
+
+let html = "";
+
+for (let i = 0; i < TK_TOTAL_SHOTS; i++) {
+
+let cls = "tk-shot-dot";
+
+if (i < tkShotHistory.length) {
+
+cls += tkShotHistory[i] ? " used-goal" : " used-save";
+
+}
+
+html += `<span class="${cls}"></span>`;
+
+}
+
+dotsEl.innerHTML = html;
+
+}
+
+
+
+function setTkControlsDisabled(disabled) {
+
+document.querySelectorAll(".tk-btn-shoot").forEach(btn => {
+
+btn.disabled = disabled;
+
+});
+
+}
+
+
+
+function resetTkStageForNextShot() {
 
 const stage = document.getElementById("tk-stage");
 
@@ -12726,109 +12746,61 @@ const banner = document.getElementById("tk-banner-text");
 
 stage.classList.remove("is-animating");
 
-keeper.className = "tk-keeper";
+keeper.classList.remove("dive-sol", "dive-sag", "dive-orta");
 
 keeper.src = TK_KEEPER_SPRITES.orta;
 
-ball.className = "tk-ball";
-
-player.className = "tk-player";
-
-banner.className = "tk-banner-text";
-
-banner.textContent = "";
-
-}
 
 
+ball.style.transition = "none";
 
-function updateTersKoseHud() {
+ball.classList.remove("shoot-sol", "shoot-orta", "shoot-sag", "rebound");
 
-document.getElementById("tk-score").textContent = String(tkScore);
+void ball.offsetWidth;
 
-document.getElementById("tk-shots-left").textContent = String(TK_MAX_SHOTS - tkShotsUsed);
-
-document.getElementById("tk-goals-text").textContent = String(tkGoals);
+ball.style.transition = "";
 
 
 
-const dotsEl = document.getElementById("tk-shots-dots");
+player.classList.remove("kicking");
 
-let html = "";
-
-for (let i = 0; i < TK_MAX_SHOTS; i++) {
-
-let cls = "tk-shot-dot";
-
-if (i < tkResults.length) {
-
-cls += tkResults[i] ? " used-goal" : " used-save";
-
-}
-
-html += `<span class="${cls}"></span>`;
-
-}
-
-dotsEl.innerHTML = html;
+banner.classList.remove("show", "goal", "save");
 
 }
 
 
 
-function setTersKoseControlsDisabled(disabled) {
+function showTkBanner(text, type) {
 
-document.querySelectorAll(".tk-btn-shoot").forEach(btn => {
+const banner = document.getElementById("tk-banner-text");
 
-btn.disabled = disabled;
+banner.textContent = text;
 
-});
+banner.classList.remove("goal", "save");
+
+banner.classList.add(type);
+
+void banner.offsetWidth;
+
+banner.classList.add("show");
+
+}
+
+
+
+function shootTersKose(direction) {
+
+if (tkIsAnimating || tkFinished) return;
+
+
+
+tkIsAnimating = true;
+
+setTkControlsDisabled(true);
+
+
 
 const stage = document.getElementById("tk-stage");
-
-if (disabled) stage.classList.add("is-animating");
-
-else stage.classList.remove("is-animating");
-
-}
-
-
-
-function pickKeeperDirection(shotDir) {
-
-const others = TK_DIRECTIONS.filter(d => d !== shotDir);
-
-const isGoal = Math.random() < 0.72;
-
-if (isGoal) {
-
-return others[Math.floor(Math.random() * others.length)];
-
-}
-
-return shotDir;
-
-}
-
-
-
-function shootTersKosePenalty(shotDir) {
-
-if (tkAnimating || tkSubmitted || tkShotsUsed >= TK_MAX_SHOTS) return;
-
-
-
-tkAnimating = true;
-
-setTersKoseControlsDisabled(true);
-
-
-
-const keeperDir = pickKeeperDirection(shotDir);
-
-const isGoal = keeperDir !== shotDir;
-
-
 
 const keeper = document.getElementById("tk-keeper");
 
@@ -12836,7 +12808,17 @@ const ball = document.getElementById("tk-ball");
 
 const player = document.getElementById("tk-player");
 
-const banner = document.getElementById("tk-banner-text");
+
+
+stage.classList.add("is-animating");
+
+
+
+const dirs = ["sol", "orta", "sag"];
+
+const keeperDir = dirs[Math.floor(Math.random() * dirs.length)];
+
+const isGoal = direction !== keeperDir;
 
 
 
@@ -12844,29 +12826,19 @@ player.classList.add("kicking");
 
 
 
-requestAnimationFrame(() => {
+setTimeout(() => {
 
-ball.classList.add(`shoot-${shotDir}`);
+ball.classList.add(`shoot-${direction}`);
 
 keeper.src = TK_KEEPER_SPRITES[keeperDir];
 
 keeper.classList.add(`dive-${keeperDir}`);
 
-});
+}, 130);
 
 
 
 setTimeout(() => {
-
-player.classList.remove("kicking");
-
-
-
-tkShotsUsed++;
-
-tkResults.push(isGoal);
-
-
 
 if (isGoal) {
 
@@ -12874,45 +12846,43 @@ tkGoals++;
 
 tkScore += TK_POINTS_PER_GOAL;
 
-banner.textContent = "GOOOL!";
+tkShotHistory.push(true);
 
-banner.className = "tk-banner-text goal show";
+showTkBanner("GOOOL!", "goal");
 
 } else {
 
+tkShotHistory.push(false);
+
 ball.classList.add("rebound");
 
-banner.textContent = "KURTARDI!";
-
-banner.className = "tk-banner-text save show";
+showTkBanner("KURTARDI!", "save");
 
 }
 
 
 
-updateTersKoseHud();
+tkShotIndex++;
 
-}, 480);
+updateTkHud();
+
+}, 640);
 
 
 
 setTimeout(async () => {
 
-banner.classList.remove("show");
+if (tkShotIndex >= TK_TOTAL_SHOTS) {
+
+tkFinished = true;
+
+tkIsAnimating = false;
+
+stage.classList.remove("is-animating");
 
 
 
-if (tkShotsUsed >= TK_MAX_SHOTS) {
-
-tkSubmitted = true;
-
-tkAnimating = false;
-
-setTersKoseControlsDisabled(true);
-
-
-
-const entry = {
+await persistTkEntry({
 
 id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
 
@@ -12924,13 +12894,9 @@ goals: tkGoals,
 
 timestamp: Date.now()
 
-};
+});
 
-
-
-await persistTersKoseEntry(entry);
-
-renderTersKoseLeaderboard();
+renderTkLeaderboard();
 
 
 
@@ -12938,21 +12904,19 @@ document.getElementById("tk-finished-box").classList.remove("hidden");
 
 document.getElementById("tk-summary").innerHTML =
 
-`<strong>${tkActiveUser}</strong> için 5 penaltı tamamlandı. <strong>${tkGoals} / 5 Gol</strong> • Toplam Puan: <strong>${tkScore}</strong>.`;
+`<strong>${tkActiveUser}</strong> için 5 penaltı tamamlandı! Toplam Puan: <strong>${tkScore}</strong> (Gol: <strong>${tkGoals} / 5</strong>).`;
 
-return;
+} else {
+
+resetTkStageForNextShot();
+
+tkIsAnimating = false;
+
+setTkControlsDisabled(false);
 
 }
 
-
-
-resetTersKoseStage();
-
-tkAnimating = false;
-
-setTersKoseControlsDisabled(false);
-
-}, 1450);
+}, 1650);
 
 }
 
@@ -12962,21 +12926,19 @@ function resetTersKoseForNewPlayer() {
 
 tkActiveUser = "";
 
-tkShotsUsed = 0;
+tkShotIndex = 0;
 
 tkGoals = 0;
 
 tkScore = 0;
 
-tkResults = [];
+tkShotHistory = [];
 
-tkAnimating = false;
+tkIsAnimating = false;
 
-tkSubmitted = false;
+tkFinished = false;
 
 
-
-resetTersKoseStage();
 
 document.getElementById("tk-username-input").value = "";
 
@@ -12986,21 +12948,17 @@ document.getElementById("tk-play-step").classList.add("hidden");
 
 document.getElementById("tk-username-step").classList.remove("hidden");
 
-document.getElementById("tk-score").textContent = "0";
-
-document.getElementById("tk-shots-left").textContent = String(TK_MAX_SHOTS);
-
 document.getElementById("tk-username-input").focus();
 
 }
 
 
 
-function renderTersKoseLeaderboard() {
+function renderTkLeaderboard() {
 
 const tbody = document.getElementById("tk-leaderboard-body");
 
-const board = tkLeaderboardCache.length > 0 ? tkLeaderboardCache : sortTersKoseEntries(readLocalTersKoseLeaderboard());
+const board = tkLeaderboardCache.length > 0 ? tkLeaderboardCache : sortTkEntries(readLocalTkLeaderboard());
 
 
 
@@ -13012,7 +12970,7 @@ tbody.innerHTML = `
 
 <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
 
-Henüz kayıt yok. İlk penaltıyı atıp zirveye yerleş!
+Henüz kayıt yok. İlk kullanıcı adını yazıp zirveye yerleş!
 
 </td>
 
@@ -13040,7 +12998,7 @@ return `
 
 <td>${entry.score}</td>
 
-<td>${entry.goals} / ${TK_MAX_SHOTS}</td>
+<td>${entry.goals} / ${TK_TOTAL_SHOTS}</td>
 
 </tr>
 
@@ -13052,15 +13010,17 @@ return `
 
 
 
-document.querySelectorAll(".tk-btn-shoot, .tk-target-zone").forEach(el => {
+document.querySelectorAll(".tk-btn-shoot").forEach(btn => {
 
-el.addEventListener("click", () => {
-
-const dir = el.getAttribute("data-dir");
-
-if (dir) shootTersKosePenalty(dir);
+btn.addEventListener("click", () => shootTersKose(btn.dataset.dir));
 
 });
+
+
+
+document.querySelectorAll(".tk-target-zone").forEach(zone => {
+
+zone.addEventListener("click", () => shootTersKose(zone.dataset.dir));
 
 });
 
