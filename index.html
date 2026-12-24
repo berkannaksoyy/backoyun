@@ -3488,7 +3488,7 @@ height: 84%;
 
 object-fit: contain;
 
-clip-path: circle(15% at 50% 50%);
+clip-path: circle(7% at 50% 50%);
 
 transition: clip-path 0.4s ease;
 
@@ -3538,7 +3538,7 @@ margin: 0 auto;
 
 position: absolute;
 
-top: calc(100% + 6px);
+top: calc(100% + 4px);
 
 left: 0;
 
@@ -3612,35 +3612,13 @@ text-decoration: line-through;
 
 
 
-.logo-wrong-list {
+.logo-top-feedback {
 
-display: flex;
+width: 100%;
 
-flex-wrap: wrap;
+max-width: 560px;
 
-gap: 8px;
-
-margin-top: 14px;
-
-}
-
-
-
-.logo-wrong-chip {
-
-padding: 6px 12px;
-
-border-radius: 10px;
-
-font-size: 0.84rem;
-
-font-weight: 700;
-
-background: rgba(239, 68, 68, 0.2);
-
-border: 1px solid rgba(239, 68, 68, 0.55);
-
-color: #FECACA;
+margin: 0 auto 14px;
 
 }
 
@@ -5240,12 +5218,6 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 </div>
 
-<div class="score-pill">
-
-Tahmin: <span id="logo-attempt-display">1</span>/5 | Maske: <span id="logo-mask-display">%15</span>
-
-</div>
-
 </div>
 
 
@@ -5256,15 +5228,13 @@ Tahmin: <span id="logo-attempt-display">1</span>/5 | Maske: <span id="logo-mask-
 
 <span>KULLANICI GİRİŞİ</span>
 
-<span>5 HAK • 100 / 80 / 70 / 60 / 50 PUAN</span>
-
 </div>
 
-<div class="closest-question-title">Oyuna girmeden önce kullanıcı adını yaz:</div>
+<div class="closest-question-title">Kullanıcı adınızı yazınız</div>
 
 <div class="guess-controls">
 
-<input type="text" id="logo-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
+<input type="text" id="logo-username-input" placeholder="Kullanıcı adınız..." autocomplete="off" />
 
 <button class="btn-primary" onclick="startLogoGame()">Oyuna Başla</button>
 
@@ -5278,13 +5248,7 @@ Tahmin: <span id="logo-attempt-display">1</span>/5 | Maske: <span id="logo-mask-
 
 <div id="logo-play-step" class="closest-box hidden">
 
-<div class="match-meta">
-
-<span>OYUNCU: <strong id="logo-active-user"></strong></span>
-
-<span id="logo-clubs-status">Kulüp listesi yükleniyor...</span>
-
-</div>
+<div id="logo-feedback" class="logo-top-feedback"></div>
 
 
 
@@ -5298,11 +5262,7 @@ Tahmin: <span id="logo-attempt-display">1</span>/5 | Maske: <span id="logo-mask-
 
 <div class="logo-mask-meta">
 
-<span>Açıklık: <strong id="logo-radius-text">15%</strong></span>
-
-<span>•</span>
-
-<span>Kalan Hak: <strong id="logo-left-text">5</strong></span>
+<span>Kalan Tahmin: <strong id="logo-left-text">5</strong></span>
 
 </div>
 
@@ -5314,17 +5274,11 @@ Tahmin: <span id="logo-attempt-display">1</span>/5 | Maske: <span id="logo-mask-
 
 <div class="guess-controls">
 
-<input type="text" id="logo-search-input" placeholder="En az 3 harf yazarak kulüp ara..." autocomplete="off" />
-
-<button class="btn-primary" id="logo-guess-btn" onclick="submitLogoGuess()">Tahmin Et</button>
+<input type="text" id="logo-search-input" placeholder="Bir takım adı yazınız" autocomplete="off" />
 
 </div>
 
 <div id="logo-dropdown" class="logo-dropdown hidden"></div>
-
-<div id="logo-wrong-list" class="logo-wrong-list"></div>
-
-<div id="logo-feedback"></div>
 
 <div id="logo-finished-actions" class="hidden" style="margin-top:16px; text-align:center;">
 
@@ -5344,8 +5298,6 @@ Tahmin: <span id="logo-attempt-display">1</span>/5 | Maske: <span id="logo-mask-
 
 <span>🏆 Liderlik Sıralaması</span>
 
-<span style="font-size:0.82rem; color:var(--text-muted);" id="logo-storage-badge">Yüksek Puan Zirvede</span>
-
 </div>
 
 <div style="overflow-x:auto;">
@@ -5361,8 +5313,6 @@ Tahmin: <span id="logo-attempt-display">1</span>/5 | Maske: <span id="logo-mask-
 <th>Kullanıcı Adı</th>
 
 <th>Puan</th>
-
-<th>Tahmin</th>
 
 </tr>
 
@@ -12378,7 +12328,7 @@ enlerSquad[slot.id] = { name: trimmed, height: 0, valid: false, locked: false, i
 
 renderEnlerCircles();
 
-showEnlerPitchOverlay("Bu oyuncu zaten kadroda!", 1500);
+showEnlerPitchOverlay("Bu oyuncu zaten kadroda! ❌");
 
 return;
 
@@ -12388,7 +12338,7 @@ return;
 
 enlerChecking = true;
 
-renderEnlerCircles();
+document.getElementById("enler-feedback").innerHTML = "";
 
 
 
@@ -12396,39 +12346,15 @@ const result = await verifyPlayerLocalOnly(trimmed, slot);
 
 enlerChecking = false;
 
-
-
-if (result.ok) {
-
 enlerDraftName = "";
+
+
+
+if (!result.ok) {
 
 enlerSquad[slot.id] = {
 
-name: result.name,
-
-height: result.height,
-
-valid: true,
-
-locked: true,
-
-invalid: false,
-
-source: result.source
-
-};
-
-renderEnlerCircles();
-
-await maybeFinishEnlerGame();
-
-} else {
-
-enlerDraftName = "";
-
-enlerSquad[slot.id] = {
-
-name: trimmed,
+name: result.name || trimmed,
 
 height: 0,
 
@@ -12436,57 +12362,91 @@ valid: false,
 
 locked: false,
 
-invalid: true,
-
-source: result.source
+invalid: true
 
 };
 
 renderEnlerCircles();
 
-showEnlerPitchOverlay("Böyle bir oyuncu bulunamadı<br>veya mevki uyuşmuyor", 2000);
+document.getElementById("enler-feedback").innerHTML = "";
+
+if (result.playedInTurkey && !result.positionOk) {
+
+showEnlerPitchOverlay(`Mevki uyuşmuyor (${slot.label}) ❌`);
+
+} else if (result.playedInTurkey && result.height === 0) {
+
+showEnlerPitchOverlay("Boy bilgisi eksik ❌");
+
+} else {
+
+showEnlerPitchOverlay("Bu oyuncu yok ❌");
 
 }
 
+return;
+
 }
 
 
 
-async function maybeFinishEnlerGame() {
+enlerSquad[slot.id] = {
 
-const allLockedValid = ENLER_SLOTS.every(s => {
+name: result.name,
 
-const e = enlerSquad[s.id];
+height: Number(result.height),
 
-return e && e.valid && e.locked && e.height > 0;
+valid: true,
 
-});
+locked: true,
 
-if (!allLockedValid || enlerSubmitted) return;
+invalid: false
+
+};
+
+renderEnlerCircles();
+
+document.getElementById("enler-feedback").innerHTML = "";
 
 
 
-enlerSubmitted = true;
+const nextEmpty = ENLER_SLOTS.find(s => !(enlerSquad[s.id] && enlerSquad[s.id].valid && enlerSquad[s.id].locked));
+
+if (nextEmpty) {
+
+focusEnlerSlot(nextEmpty.id);
+
+return;
+
+}
+
+
 
 const totalCm = ENLER_SLOTS.reduce((sum, s) => sum + Number(enlerSquad[s.id].height || 0), 0);
 
+const squadPayload = ENLER_SLOTS.map(s => ({
 
-
-const squadSnapshot = ENLER_SLOTS.map(s => ({
-
-slotId: s.id,
-
-label: s.label,
+slot: s.label,
 
 name: enlerSquad[s.id].name,
 
-height: enlerSquad[s.id].height
+height: Number(enlerSquad[s.id].height || 0)
 
 }));
 
 
 
-const entry = {
+enlerSubmitted = true;
+
+enlerSelectedSlotId = null;
+
+renderEnlerCircles();
+
+document.getElementById("enler-new-player-btn").disabled = false;
+
+
+
+await persistEnlerEntry({
 
 id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
 
@@ -12494,25 +12454,15 @@ username: enlerActiveUser,
 
 totalCm,
 
-squad: squadSnapshot,
+squad: squadPayload,
 
 timestamp: Date.now()
 
-};
-
-
-
-await persistEnlerEntry(entry);
+});
 
 renderEnlerLeaderboard();
 
-renderEnlerCircles();
-
-
-
-document.getElementById("enler-new-player-btn").disabled = false;
-
-showEnlerPitchOverlay(`Kadro Tamamlandı!<br>Toplam: ${totalCm} cm`, 2600);
+showEnlerPitchOverlay(`Oyun Bitti!<br>Skor: ${totalCm}`, 3200);
 
 }
 
@@ -12524,6 +12474,8 @@ enlerActiveUser = "";
 
 enlerSquad = {};
 
+enlerSelectedSlotId = "st";
+
 enlerDraftName = "";
 
 enlerSubmitted = false;
@@ -12532,7 +12484,11 @@ enlerChecking = false;
 
 document.getElementById("enler-username-input").value = "";
 
+document.getElementById("enler-feedback").innerHTML = "";
+
 document.getElementById("enler-pitch-overlay").classList.add("hidden");
+
+document.getElementById("enler-total-cm").textContent = "0";
 
 document.getElementById("enler-play-step").classList.add("hidden");
 
@@ -12544,29 +12500,35 @@ document.getElementById("enler-username-input").focus();
 
 
 
-function openEnlerSquadModal(index) {
+function openEnlerSquadModal(idx) {
 
 const board = enlerLeaderboardCache.length > 0 ? enlerLeaderboardCache : sortEnlerEntries(readLocalEnlerLeaderboard());
 
-const entry = board[index];
+const entry = board[idx];
 
 if (!entry) return;
 
 
 
-document.getElementById("enler-modal-title").textContent = `${entry.username} (${entry.totalCm} cm)`;
+const modal = document.getElementById("enler-squad-modal");
 
-const bodyEl = document.getElementById("enler-modal-body");
+const title = document.getElementById("enler-modal-title");
+
+const body = document.getElementById("enler-modal-body");
+
+
+
+title.textContent = `${entry.username} • Skor: ${entry.totalCm}`;
 
 
 
 if (Array.isArray(entry.squad) && entry.squad.length > 0) {
 
-bodyEl.innerHTML = entry.squad.map(p => `
+body.innerHTML = entry.squad.map(p => `
 
 <div class="enler-report-item ok">
 
-${p.label}: <strong>${p.name}</strong> (${p.height} cm)
+<strong>${p.slot}:</strong> ${p.name} — ${p.height} cm
 
 </div>
 
@@ -12574,29 +12536,19 @@ ${p.label}: <strong>${p.name}</strong> (${p.height} cm)
 
 } else {
 
-bodyEl.innerHTML = `
-
-<div class="enler-report-item" style="grid-column: 1 / -1; color: var(--text-muted);">
-
-Bu kayıt için kadro detayı bulunamadı.
-
-</div>
-
-`;
+body.innerHTML = `<div class="enler-report-item">Bu kayıt için kadro detayı bulunamadı.</div>`;
 
 }
 
 
 
-document.getElementById("enler-squad-modal").classList.remove("hidden");
+modal.classList.remove("hidden");
 
 }
 
 
 
-function closeEnlerSquadModal(event) {
-
-if (event && event.target && event.target.id !== "enler-squad-modal") return;
+function closeEnlerSquadModal() {
 
 document.getElementById("enler-squad-modal").classList.add("hidden");
 
@@ -12620,7 +12572,7 @@ tbody.innerHTML = `
 
 <td colspan="3" style="text-align:center; color:var(--text-muted); padding:20px;">
 
-Henüz kayıt yok. İlk kadroyu kurup zirveye yerleş!
+Henüz skor yok. İlk kadroyu kur ve zirveye yerleş!
 
 </td>
 
@@ -12644,17 +12596,9 @@ return `
 
 <td>${medal}</td>
 
-<td>
+<td><button type="button" class="enler-user-link" onclick="openEnlerSquadModal(${idx})">${entry.username}</button></td>
 
-<button type="button" class="enler-user-link" onclick="openEnlerSquadModal(${idx})" title="Kadrosu gör">
-
-${entry.username}
-
-</button>
-
-</td>
-
-<td>${entry.totalCm}</td>
+<td><strong>${entry.totalCm}</strong></td>
 
 </tr>
 
@@ -12692,19 +12636,17 @@ renderEnlerCircles();
 
 });
 
-
-
 enlerGhostInput.addEventListener("keydown", (e) => {
 
 if (e.key === "Enter") {
 
 e.preventDefault();
 
-const val = enlerGhostInput.value.trim();
+const val = enlerGhostInput.value;
 
 enlerGhostInput.value = "";
 
-if (val) submitEnlerSlotName(val);
+submitEnlerSlotName(val);
 
 }
 
@@ -12720,13 +12662,15 @@ if (val) submitEnlerSlotName(val);
 
 const TK_STORAGE_KEY = "backoyun_ters_kose_leaderboard_v1";
 
-const TK_TOTAL_SHOTS = 5;
+const TK_MAX_SHOTS = 5;
 
 const TK_POINTS_PER_GOAL = 20;
 
 const TK_DIRECTIONS = ["sol", "orta", "sag"];
 
 const TK_KEEPER_IMAGES = {
+
+hazir: "assets/kaleci-orta.png",
 
 sol: "assets/kaleci-sol.png",
 
@@ -12740,23 +12684,21 @@ sag: "assets/kaleci-sag.png"
 
 let tkActiveUser = "";
 
-let tkShotIndex = 0;
+let tkShotsLeft = TK_MAX_SHOTS;
 
 let tkGoals = 0;
 
 let tkScore = 0;
 
-let tkResults = [];
+let tkIsAnimating = false;
 
-let tkAnimating = false;
-
-let tkFinished = false;
+let tkHistory = [];
 
 let tkLeaderboardCache = [];
 
 
 
-function sortTersKoseEntries(list) {
+function sortTkEntries(list) {
 
 return [...list].sort((a, b) => {
 
@@ -12772,7 +12714,7 @@ return b.timestamp - a.timestamp;
 
 
 
-function readLocalTersKoseLeaderboard() {
+function readLocalTkLeaderboard() {
 
 try {
 
@@ -12792,7 +12734,7 @@ return [];
 
 
 
-function writeLocalTersKoseLeaderboard(list) {
+function writeLocalTkLeaderboard(list) {
 
 localStorage.setItem(TK_STORAGE_KEY, JSON.stringify(list));
 
@@ -12800,13 +12742,13 @@ localStorage.setItem(TK_STORAGE_KEY, JSON.stringify(list));
 
 
 
-async function fetchTersKoseLeaderboard() {
+async function fetchTkLeaderboard() {
 
-const localList = readLocalTersKoseLeaderboard();
+const localList = readLocalTkLeaderboard();
 
 if (!isCloudEnabled()) {
 
-tkLeaderboardCache = sortTersKoseEntries(localList);
+tkLeaderboardCache = sortTkEntries(localList);
 
 return tkLeaderboardCache;
 
@@ -12830,7 +12772,7 @@ headers: {
 
 });
 
-if (!res.ok) throw new Error("Penalty read failed");
+if (!res.ok) throw new Error("TK read failed");
 
 const rows = await res.json();
 
@@ -12848,15 +12790,15 @@ timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
 
 }));
 
-tkLeaderboardCache = sortTersKoseEntries(normalized);
+tkLeaderboardCache = sortTkEntries(normalized);
 
-writeLocalTersKoseLeaderboard(tkLeaderboardCache);
+writeLocalTkLeaderboard(tkLeaderboardCache);
 
 return tkLeaderboardCache;
 
 } catch (e) {
 
-tkLeaderboardCache = sortTersKoseEntries(localList);
+tkLeaderboardCache = sortTkEntries(localList);
 
 return tkLeaderboardCache;
 
@@ -12866,11 +12808,11 @@ return tkLeaderboardCache;
 
 
 
-async function persistTersKoseEntry(entry) {
+async function persistTkEntry(entry) {
 
-const updatedLocal = sortTersKoseEntries([...readLocalTersKoseLeaderboard(), entry]);
+const updatedLocal = sortTkEntries([...readLocalTkLeaderboard(), entry]);
 
-writeLocalTersKoseLeaderboard(updatedLocal);
+writeLocalTkLeaderboard(updatedLocal);
 
 tkLeaderboardCache = updatedLocal;
 
@@ -12914,9 +12856,9 @@ goals: entry.goals
 
 if (!res.ok) return;
 
-await fetchTersKoseLeaderboard();
+await fetchTkLeaderboard();
 
-renderTersKoseLeaderboard();
+renderTkLeaderboard();
 
 } catch (e) {}
 
@@ -12924,27 +12866,55 @@ renderTersKoseLeaderboard();
 
 
 
-function renderTersKoseHud() {
+function renderTkLeaderboard() {
 
-document.getElementById("tk-score").textContent = tkScore;
+const tbody = document.getElementById("tk-leaderboard-body");
 
-document.getElementById("tk-shots-left").textContent = Math.max(0, TK_TOTAL_SHOTS - tkShotIndex);
-
-document.getElementById("tk-goals-text").textContent = tkGoals;
+const board = tkLeaderboardCache.length > 0 ? tkLeaderboardCache : sortTkEntries(readLocalTkLeaderboard());
 
 
 
-const dotsEl = document.getElementById("tk-shots-dots");
+if (board.length === 0) {
 
-dotsEl.innerHTML = Array.from({ length: TK_TOTAL_SHOTS }, (_, i) => {
+tbody.innerHTML = `
 
-let cls = "tk-shot-dot";
+<tr>
 
-if (tkResults[i] === "goal") cls += " used-goal";
+<td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
 
-else if (tkResults[i] === "save") cls += " used-save";
+Henüz kayıt yok. İlk penaltı serisini at ve zirveye yerleş!
 
-return `<span class="${cls}"></span>`;
+</td>
+
+</tr>
+
+`;
+
+return;
+
+}
+
+
+
+tbody.innerHTML = board.map((entry, idx) => {
+
+const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+
+return `
+
+<tr class="${idx === 0 ? 'rank-1' : ''}">
+
+<td>${medal}</td>
+
+<td>${entry.username}</td>
+
+<td><strong>${entry.score}</strong></td>
+
+<td>${entry.goals} / ${TK_MAX_SHOTS}</td>
+
+</tr>
+
+`;
 
 }).join("");
 
@@ -12952,11 +12922,45 @@ return `<span class="${cls}"></span>`;
 
 
 
-function setTersKoseButtonsDisabled(disabled) {
+function updateTkHud() {
+
+document.getElementById("tk-score").textContent = tkScore;
+
+document.getElementById("tk-shots-left").textContent = tkShotsLeft;
+
+document.getElementById("tk-goals-text").textContent = tkGoals;
+
+
+
+const dotsEl = document.getElementById("tk-shots-dots");
+
+dotsEl.innerHTML = "";
+
+for (let i = 0; i < TK_MAX_SHOTS; i++) {
+
+const dot = document.createElement("span");
+
+dot.className = "tk-shot-dot";
+
+if (i < tkHistory.length) {
+
+dot.classList.add(tkHistory[i] === "goal" ? "used-goal" : "used-save");
+
+}
+
+dotsEl.appendChild(dot);
+
+}
+
+}
+
+
+
+function setTkControlsEnabled(enabled) {
 
 document.querySelectorAll(".tk-btn-shoot").forEach(btn => {
 
-btn.disabled = disabled;
+btn.disabled = !enabled || tkShotsLeft <= 0;
 
 });
 
@@ -12964,7 +12968,9 @@ btn.disabled = disabled;
 
 
 
-function resetTersKoseFieldVisuals() {
+function resetTkPositions() {
+
+const stage = document.getElementById("tk-stage");
 
 const keeper = document.getElementById("tk-keeper");
 
@@ -12976,35 +12982,17 @@ const banner = document.getElementById("tk-banner-text");
 
 
 
-keeper.classList.remove("dive-sol", "dive-orta", "dive-sag");
+keeper.className = "tk-keeper";
 
-keeper.src = TK_KEEPER_IMAGES.orta;
+keeper.src = TK_KEEPER_IMAGES.hazir;
 
+ball.className = "tk-ball";
 
+player.className = "tk-player";
 
-ball.classList.remove("shoot-sol", "shoot-orta", "shoot-sag", "rebound");
+banner.className = "tk-banner-text";
 
-player.classList.remove("kicking");
-
-banner.classList.remove("show", "goal", "save");
-
-}
-
-
-
-function showTersKoseBanner(type, text) {
-
-const banner = document.getElementById("tk-banner-text");
-
-banner.classList.remove("goal", "save", "show");
-
-banner.textContent = text;
-
-banner.classList.add(type);
-
-void banner.offsetWidth;
-
-banner.classList.add("show");
+stage.classList.remove("is-animating");
 
 }
 
@@ -13012,9 +13000,9 @@ banner.classList.add("show");
 
 async function initTersKoseGame() {
 
-await fetchTersKoseLeaderboard();
+await fetchTkLeaderboard();
 
-renderTersKoseLeaderboard();
+renderTkLeaderboard();
 
 
 
@@ -13023,6 +13011,10 @@ if (!tkActiveUser) {
 document.getElementById("tk-username-step").classList.remove("hidden");
 
 document.getElementById("tk-play-step").classList.add("hidden");
+
+document.getElementById("tk-score").textContent = "0";
+
+document.getElementById("tk-shots-left").textContent = String(TK_MAX_SHOTS);
 
 }
 
@@ -13054,17 +13046,15 @@ errEl.textContent = "";
 
 tkActiveUser = username;
 
-tkShotIndex = 0;
+tkShotsLeft = TK_MAX_SHOTS;
 
 tkGoals = 0;
 
 tkScore = 0;
 
-tkResults = [];
+tkHistory = [];
 
-tkAnimating = false;
-
-tkFinished = false;
+tkIsAnimating = false;
 
 
 
@@ -13078,31 +13068,25 @@ document.getElementById("tk-active-user").textContent = tkActiveUser;
 
 
 
-resetTersKoseFieldVisuals();
+resetTkPositions();
 
-document.getElementById("tk-stage").classList.remove("is-animating");
+updateTkHud();
 
-setTersKoseButtonsDisabled(false);
-
-renderTersKoseHud();
+setTkControlsEnabled(true);
 
 }
 
 
 
-function handleTersKoseShoot(shotDir) {
+function shootTersKose(playerDir) {
 
-if (tkAnimating || tkFinished) return;
-
-if (!TK_DIRECTIONS.includes(shotDir)) return;
+if (tkIsAnimating || tkShotsLeft <= 0 || !tkActiveUser) return;
 
 
 
-tkAnimating = true;
+tkIsAnimating = true;
 
-setTersKoseButtonsDisabled(true);
-
-
+setTkControlsEnabled(false);
 
 const stage = document.getElementById("tk-stage");
 
@@ -13112,6 +13096,8 @@ const ball = document.getElementById("tk-ball");
 
 const player = document.getElementById("tk-player");
 
+const banner = document.getElementById("tk-banner-text");
+
 
 
 stage.classList.add("is-animating");
@@ -13120,7 +13106,7 @@ stage.classList.add("is-animating");
 
 const keeperDir = TK_DIRECTIONS[Math.floor(Math.random() * TK_DIRECTIONS.length)];
 
-const isGoal = shotDir !== keeperDir;
+const isSaved = playerDir === keeperDir;
 
 
 
@@ -13130,57 +13116,77 @@ player.classList.add("kicking");
 
 setTimeout(() => {
 
-ball.classList.add(`shoot-${shotDir}`);
-
 keeper.src = TK_KEEPER_IMAGES[keeperDir];
 
-keeper.classList.add(`dive-${keeperDir}`);
+keeper.classList.add("dive-" + keeperDir);
 
-}, 90);
+ball.classList.add("shoot-" + playerDir);
+
+}, 80);
 
 
 
 setTimeout(() => {
 
-if (isGoal) {
+tkShotsLeft--;
 
-tkGoals += 1;
+if (isSaved) {
 
-tkScore += TK_POINTS_PER_GOAL;
-
-tkResults.push("goal");
-
-showTersKoseBanner("goal", "GOOOL!");
-
-} else {
+tkHistory.push("save");
 
 ball.classList.add("rebound");
 
-tkResults.push("save");
+banner.textContent = "KURTARILDI!";
 
-showTersKoseBanner("save", "KURTARIŞ!");
+banner.className = "tk-banner-text save show";
+
+} else {
+
+tkHistory.push("goal");
+
+tkGoals++;
+
+tkScore += TK_POINTS_PER_GOAL;
+
+banner.textContent = "GOOOL!";
+
+banner.className = "tk-banner-text goal show";
 
 }
 
-tkShotIndex += 1;
+updateTkHud();
 
-renderTersKoseHud();
-
-}, 540);
+}, 560);
 
 
 
 setTimeout(async () => {
 
-if (tkShotIndex >= TK_TOTAL_SHOTS) {
+if (tkShotsLeft > 0) {
 
-tkFinished = true;
+resetTkPositions();
 
-tkAnimating = false;
+tkIsAnimating = false;
+
+setTkControlsEnabled(true);
+
+} else {
+
+tkIsAnimating = false;
 
 stage.classList.remove("is-animating");
 
+await finishTersKoseGame();
 
+}
+
+}, 1850);
+
+}
+
+
+
+async function finishTersKoseGame() {
 
 const entry = {
 
@@ -13198,9 +13204,9 @@ timestamp: Date.now()
 
 
 
-await persistTersKoseEntry(entry);
+await persistTkEntry(entry);
 
-renderTersKoseLeaderboard();
+renderTkLeaderboard();
 
 
 
@@ -13208,23 +13214,7 @@ document.getElementById("tk-finished-box").classList.remove("hidden");
 
 document.getElementById("tk-summary").innerHTML =
 
-`<strong>${tkActiveUser}</strong>, 5 penaltıda <strong>${tkGoals} gol</strong> attı ve <strong>${tkScore} puan</strong> kazandı!`;
-
-return;
-
-}
-
-
-
-resetTersKoseFieldVisuals();
-
-stage.classList.remove("is-animating");
-
-tkAnimating = false;
-
-setTersKoseButtonsDisabled(false);
-
-}, 1450);
+`<strong>${tkActiveUser}</strong> için 5 penaltı tamamlandı! Toplam Puan: <strong>${tkScore}</strong> (Gol: <strong>${tkGoals} / ${TK_MAX_SHOTS}</strong>).`;
 
 }
 
@@ -13234,21 +13224,19 @@ function resetTersKoseForNewPlayer() {
 
 tkActiveUser = "";
 
-tkShotIndex = 0;
+tkShotsLeft = TK_MAX_SHOTS;
 
 tkGoals = 0;
 
 tkScore = 0;
 
-tkResults = [];
+tkHistory = [];
 
-tkAnimating = false;
-
-tkFinished = false;
-
-
+tkIsAnimating = false;
 
 document.getElementById("tk-username-input").value = "";
+
+document.getElementById("tk-finished-box").classList.add("hidden");
 
 document.getElementById("tk-play-step").classList.add("hidden");
 
@@ -13256,79 +13244,9 @@ document.getElementById("tk-username-step").classList.remove("hidden");
 
 document.getElementById("tk-username-input").focus();
 
-}
-
-
-
-function renderTersKoseLeaderboard() {
-
-const tbody = document.getElementById("tk-leaderboard-body");
-
-const board = tkLeaderboardCache.length > 0 ? tkLeaderboardCache : sortTersKoseEntries(readLocalTersKoseLeaderboard());
-
-
-
-if (board.length === 0) {
-
-tbody.innerHTML = `
-
-<tr>
-
-<td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
-
-Henüz kayıt yok. İlk penaltıları çekip zirveye yerleş!
-
-</td>
-
-</tr>
-
-`;
-
-return;
+resetTkPositions();
 
 }
-
-
-
-tbody.innerHTML = board.map((entry, idx) => {
-
-const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
-
-return `
-
-<tr class="${idx === 0 ? 'rank-1' : ''}">
-
-<td>${medal}</td>
-
-<td>${entry.username}</td>
-
-<td>${entry.score}</td>
-
-<td>${entry.goals} / ${TK_TOTAL_SHOTS}</td>
-
-</tr>
-
-`;
-
-}).join("");
-
-}
-
-
-
-document.querySelectorAll(".tk-btn-shoot").forEach(btn => {
-
-btn.addEventListener("click", () => handleTersKoseShoot(btn.dataset.dir));
-
-});
-
-
-
-document.querySelectorAll(".tk-target-zone").forEach(zone => {
-
-zone.addEventListener("click", () => handleTersKoseShoot(zone.dataset.dir));
-
-});
 
 
 
@@ -13346,245 +13264,131 @@ startTersKoseGame();
 
 
 
+document.querySelectorAll(".tk-target-zone, .tk-btn-shoot").forEach(el => {
+
+el.addEventListener("click", () => {
+
+const dir = el.getAttribute("data-dir");
+
+if (dir) shootTersKose(dir);
+
+});
+
+});
+
+
+
 // ==========================================
 
-// 13. OYUN 11: LOGOMOTİF 🛡️
+// 13. OYUN 11: LOGOMOTİF
 
 // ==========================================
-
-const LOGO_ANSWER = "GAZİANTEP FK";
-
-const LOGO_IMAGE_CANDIDATES = [
-
-"assets/logo1.PNG",
-
-"assets/logo1.png",
-
-"assets/logo1.jpg",
-
-"assets/logo1.jpeg",
-
-"assets/logo1.webp"
-
-];
-
-const LOGO_RADIUS_STEPS = [15, 25, 35, 45, 60, 100];
-
-const LOGO_POINTS_BY_ATTEMPT = [100, 80, 70, 60, 50];
-
-const LOGO_MAX_ATTEMPTS = 5;
 
 const LOGO_STORAGE_KEY = "backoyun_logomotif_leaderboard_v1";
 
+const LOGO_TARGET = {
 
+display: "GAZİANTEP FK",
 
-const LOGO_FALLBACK_CLUBS = [
+image: "assets/logo1.PNG",
 
-"Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor", "Gaziantep FK",
+aliases: ["gaziantep fk", "gaziantep", "gaziantep futbol kulubu", "gfk"]
 
-"Başakşehir", "Alanyaspor", "Antalyaspor", "Kasımpaşa", "Konyaspor",
+};
 
-"Sivasspor", "Kayserispor", "Rizespor", "Göztepe", "Samsunspor",
+const LOGO_POINTS_BY_ATTEMPT = [100, 80, 60, 40, 20];
 
-"Adana Demirspor", "Hatayspor", "Eyüpspor", "Bodrum FK", "Real Madrid",
+const LOGO_MASK_STEPS = [7, 15, 22, 32, 45];
 
-"Barcelona", "Atlético Madrid", "Manchester City", "Manchester United",
-
-"Liverpool", "Arsenal", "Chelsea", "Tottenham Hotspur", "Bayern Munich",
-
-"Borussia Dortmund", "Inter", "AC Milan", "Juventus", "Napoli", "Roma",
-
-"Paris Saint-Germain", "Ajax", "Porto", "Benfica", "Sporting CP"
-
-];
+const LOGO_JSON_URL = "query1.json";
 
 
 
-let logoClubsList = [...LOGO_FALLBACK_CLUBS];
+let logoClubsList = [];
 
 let logoClubsLoaded = false;
 
 let logoActiveUser = "";
 
+let logoAttemptsLeft = 5;
+
 let logoWrongCount = 0;
 
-let logoWrongGuesses = new Set();
+let logoWrongSet = new Set();
 
 let logoGameOver = false;
 
-let logoScore = 0;
-
-let logoSubmitted = false;
+let logoSelectedClub = "";
 
 let logoLeaderboardCache = [];
 
-let logoImgCandidateIdx = 0;
 
 
+function readLogoClubNameFromBinding(binding) {
 
-function normalizeClubSearch(str) {
+if (!binding || typeof binding !== "object") return "";
 
-return String(str || "")
+const candidates = ["clubLabel", "teamLabel", "itemLabel", "name", "label", "club", "team"];
 
-.toLocaleLowerCase("tr-TR")
+for (const key of candidates) {
 
-.replace(/ğ/g, "g")
+const cell = binding[key];
 
-.replace(/ü/g, "u")
+if (cell && typeof cell === "object" && typeof cell.value === "string" && cell.value.trim()) {
 
-.replace(/ş/g, "s")
-
-.replace(/ı/g, "i")
-
-.replace(/i̇/g, "i")
-
-.replace(/ö/g, "o")
-
-.replace(/ç/g, "c")
-
-.replace(/á|à|â|ã|ä/g, "a")
-
-.replace(/é|è|ê|ë/g, "e")
-
-.replace(/í|ì|î|ï/g, "i")
-
-.replace(/ó|ò|ô|õ|ö/g, "o")
-
-.replace(/ú|ù|û|ü/g, "u")
-
-.replace(/[^a-z0-9\s]/g, " ")
-
-.replace(/\s+/g, " ")
-
-.trim();
+return cell.value.trim();
 
 }
 
+if (typeof cell === "string" && cell.trim()) {
 
-
-function extractClubNamesFromJson(data) {
-
-const names = [];
-
-const pushName = (val) => {
-
-if (typeof val === "string") {
-
-const clean = val.trim();
-
-if (clean) names.push(clean);
-
-}
-
-};
-
-
-
-if (Array.isArray(data)) {
-
-for (const item of data) {
-
-if (typeof item === "string") {
-
-pushName(item);
-
-} else if (item && typeof item === "object") {
-
-pushName(
-
-item.name || item.team || item.teamLabel || item.club ||
-
-item.clubLabel || item.label || item.title || item.club_name
-
-);
+return cell.trim();
 
 }
 
 }
 
-} else if (data && typeof data === "object") {
-
-if (Array.isArray(data?.results?.bindings)) {
-
-for (const b of data.results.bindings) {
-
-const val = b?.teamLabel?.value || b?.clubLabel?.value || b?.label?.value || b?.name?.value;
-
-pushName(val);
-
-}
-
-} else {
-
-const arr = data.teams || data.clubs || data.items || data.data || [];
-
-if (Array.isArray(arr)) return extractClubNamesFromJson(arr);
-
-}
+return "";
 
 }
 
 
 
-const seen = new Set();
+async function loadLogoClubsDatabase() {
 
-const unique = [];
-
-for (const n of names) {
-
-const key = normalizeClubSearch(n);
-
-if (!key || seen.has(key)) continue;
-
-seen.add(key);
-
-unique.push(n);
-
-}
-
-return unique;
-
-}
+if (logoClubsLoaded && logoClubsList.length > 0) return logoClubsList;
 
 
 
-async function loadQuery1Clubs() {
+const urls = [`./${LOGO_JSON_URL}?v=${Date.now()}`, `${LOGO_JSON_URL}?v=${Date.now()}`];
 
-if (logoClubsLoaded) return logoClubsList;
-
-const statusEl = document.getElementById("logo-clubs-status");
+let data = null;
 
 
+
+for (const url of urls) {
 
 try {
 
-const res = await fetch(`./query1.json?v=${Date.now()}`, { cache: "no-store" });
+const res = await fetch(url, { cache: "no-store" });
 
-if (!res.ok) throw new Error("query1.json not found");
+if (!res.ok) continue;
 
-const data = await res.json();
+data = await res.json();
 
-const extracted = extractClubNamesFromJson(data);
-
-if (extracted.length > 0) {
-
-logoClubsList = extracted;
-
-logoClubsLoaded = true;
-
-if (statusEl) statusEl.textContent = `${logoClubsList.length} kulüp yüklendi`;
-
-return logoClubsList;
-
-}
+break;
 
 } catch (e) {}
 
+}
 
 
-logoClubsLoaded = true;
 
-if (statusEl) statusEl.textContent = `Yerel liste (${logoClubsList.length} kulüp)`;
+if (!data) {
+
+logoClubsList = [];
+
+logoClubsLoaded = false;
 
 return logoClubsList;
 
@@ -13592,193 +13396,75 @@ return logoClubsList;
 
 
 
-function setupLogoImage() {
+const uniqueMap = new Map();
 
-const imgEl = document.getElementById("logo-image");
+const pushClub = (name) => {
 
-if (!imgEl) return;
+const clean = String(name || "").trim();
 
-logoImgCandidateIdx = 0;
+const norm = normalizeText(clean);
 
-imgEl.onerror = () => {
+if (clean && norm && !uniqueMap.has(norm)) {
 
-logoImgCandidateIdx++;
-
-if (logoImgCandidateIdx < LOGO_IMAGE_CANDIDATES.length) {
-
-imgEl.src = LOGO_IMAGE_CANDIDATES[logoImgCandidateIdx];
+uniqueMap.set(norm, clean);
 
 }
 
 };
 
-imgEl.src = LOGO_IMAGE_CANDIDATES[0];
+
+
+if (Array.isArray(data?.results?.bindings)) {
+
+data.results.bindings.forEach(b => pushClub(readLogoClubNameFromBinding(b)));
+
+} else {
+
+const arr = Array.isArray(data)
+
+? data
+
+: Array.isArray(data?.clubs)
+
+? data.clubs
+
+: Array.isArray(data?.teams)
+
+? data.teams
+
+: Array.isArray(data?.data)
+
+? data.data
+
+: [];
+
+arr.forEach(item => {
+
+if (typeof item === "string") pushClub(item);
+
+else if (item && typeof item === "object") {
+
+pushClub(item.name || item.club || item.team || item.label || item.clubLabel || item.teamLabel || "");
+
+}
+
+});
 
 }
 
 
 
-function updateLogoMaskVisual(forceFull = false) {
+if (uniqueMap.size > 0) {
 
-const imgEl = document.getElementById("logo-image");
+logoClubsList = Array.from(uniqueMap.values()).sort((a, b) => a.localeCompare(b, "tr"));
 
-const radiusText = document.getElementById("logo-radius-text");
-
-const maskDisplay = document.getElementById("logo-mask-display");
-
-const attemptDisplay = document.getElementById("logo-attempt-display");
-
-const leftText = document.getElementById("logo-left-text");
-
-
-
-const stepIdx = forceFull
-
-? LOGO_RADIUS_STEPS.length - 1
-
-: Math.min(logoWrongCount, LOGO_RADIUS_STEPS.length - 1);
-
-const radius = LOGO_RADIUS_STEPS[stepIdx];
-
-
-
-if (imgEl) {
-
-imgEl.style.clipPath = `circle(${radius}% at 50% 50%)`;
-
-}
-
-if (radiusText) radiusText.textContent = `${radius}%`;
-
-if (maskDisplay) maskDisplay.textContent = `%${radius}`;
-
-if (attemptDisplay) attemptDisplay.textContent = String(Math.min(logoWrongCount + 1, LOGO_MAX_ATTEMPTS));
-
-if (leftText) leftText.textContent = String(Math.max(0, LOGO_MAX_ATTEMPTS - logoWrongCount));
+logoClubsLoaded = true;
 
 }
 
 
 
-function renderLogoWrongGuesses() {
-
-const box = document.getElementById("logo-wrong-list");
-
-if (!box) return;
-
-const list = Array.from(logoWrongGuesses);
-
-if (list.length === 0) {
-
-box.innerHTML = "";
-
-return;
-
-}
-
-box.innerHTML = list.map(name => `<span class="logo-wrong-chip">✕ ${name}</span>`).join("");
-
-}
-
-
-
-function hideLogoDropdown() {
-
-const dd = document.getElementById("logo-dropdown");
-
-if (dd) dd.classList.add("hidden");
-
-}
-
-
-
-function handleLogoSearchInput() {
-
-if (logoGameOver) return;
-
-const input = document.getElementById("logo-search-input");
-
-const dd = document.getElementById("logo-dropdown");
-
-const rawQuery = input.value.trim();
-
-const normQuery = normalizeClubSearch(rawQuery);
-
-
-
-if (normQuery.length < 3) {
-
-dd.classList.add("hidden");
-
-dd.innerHTML = "";
-
-return;
-
-}
-
-
-
-const matches = logoClubsList
-
-.filter(club => normalizeClubSearch(club).includes(normQuery))
-
-.slice(0, 25);
-
-
-
-if (matches.length === 0) {
-
-dd.classList.add("hidden");
-
-dd.innerHTML = "";
-
-return;
-
-}
-
-
-
-dd.innerHTML = matches.map(club => {
-
-const isUsed = logoWrongGuesses.has(normalizeClubSearch(club));
-
-const escaped = club.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
-
-return `
-
-<div class="logo-dropdown-item ${isUsed ? "disabled" : ""}" ${isUsed ? "" : `onclick="selectLogoClub('${escaped}')"`}>
-
-${club}${isUsed ? " (Denendi)" : ""}
-
-</div>
-
-`;
-
-}).join("");
-
-dd.classList.remove("hidden");
-
-}
-
-
-
-function selectLogoClub(clubName) {
-
-if (logoGameOver) return;
-
-const norm = normalizeClubSearch(clubName);
-
-if (logoWrongGuesses.has(norm)) return;
-
-
-
-const input = document.getElementById("logo-search-input");
-
-input.value = clubName;
-
-hideLogoDropdown();
-
-submitLogoGuess();
+return logoClubsList;
 
 }
 
@@ -13908,8 +13594,6 @@ if (!isCloudEnabled()) return;
 
 
 
-const feedbackEl = document.getElementById("logo-feedback");
-
 try {
 
 const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.logoTable}`;
@@ -13942,315 +13626,13 @@ attempts: entry.attempts
 
 });
 
-const responseText = await res.text();
-
-if (!res.ok) {
-
-if (feedbackEl) {
-
-feedbackEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Supabase Kayıt Hatası (${res.status}): ${responseText}</span>`;
-
-}
-
-return;
-
-}
+if (!res.ok) return;
 
 await fetchLogoLeaderboard();
 
 renderLogoLeaderboard();
 
-} catch (e) {
-
-if (feedbackEl) {
-
-feedbackEl.innerHTML += `<br><span style="color:#FCA5A5; font-weight:700;">Ağ/İstek Hatası: ${e.message}</span>`;
-
-}
-
-}
-
-}
-
-
-
-async function initLogoGame() {
-
-const badge = document.getElementById("logo-storage-badge");
-
-badge.textContent = isCloudEnabled()
-
-? "Ortak Veritabanı Aktif (Herkes Görür)"
-
-: "Yerel Mod";
-
-
-
-await Promise.all([loadQuery1Clubs(), fetchLogoLeaderboard()]);
-
-renderLogoLeaderboard();
-
-
-
-if (!logoActiveUser) {
-
-document.getElementById("logo-username-step").classList.remove("hidden");
-
-document.getElementById("logo-play-step").classList.add("hidden");
-
-}
-
-}
-
-
-
-async function startLogoGame() {
-
-const input = document.getElementById("logo-username-input");
-
-const errEl = document.getElementById("logo-username-error");
-
-const username = input.value.trim();
-
-
-
-if (!username) {
-
-errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
-
-return;
-
-}
-
-
-
-errEl.textContent = "";
-
-logoActiveUser = username;
-
-logoWrongCount = 0;
-
-logoWrongGuesses = new Set();
-
-logoGameOver = false;
-
-logoScore = 0;
-
-logoSubmitted = false;
-
-
-
-document.getElementById("logo-username-step").classList.add("hidden");
-
-document.getElementById("logo-play-step").classList.remove("hidden");
-
-document.getElementById("logo-active-user").textContent = logoActiveUser;
-
-document.getElementById("logo-feedback").innerHTML = "";
-
-document.getElementById("logo-finished-actions").classList.add("hidden");
-
-document.getElementById("logo-search-input").value = "";
-
-document.getElementById("logo-search-input").disabled = false;
-
-document.getElementById("logo-guess-btn").disabled = false;
-
-hideLogoDropdown();
-
-renderLogoWrongGuesses();
-
-setupLogoImage();
-
-updateLogoMaskVisual(false);
-
-await loadQuery1Clubs();
-
-document.getElementById("logo-search-input").focus();
-
-}
-
-
-
-async function submitLogoGuess() {
-
-if (logoGameOver || logoSubmitted) return;
-
-
-
-const input = document.getElementById("logo-search-input");
-
-const feedbackEl = document.getElementById("logo-feedback");
-
-const rawGuess = input.value.trim();
-
-const normGuess = normalizeClubSearch(rawGuess);
-
-
-
-if (!normGuess) {
-
-feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">Lütfen bir kulüp adı yaz veya listeden seç.</div>`;
-
-return;
-
-}
-
-
-
-if (logoWrongGuesses.has(normGuess)) {
-
-feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⚠️ "${rawGuess}" zaten yanlış tahmin edildi! Başka bir kulüp seç.</div>`;
-
-return;
-
-}
-
-
-
-hideLogoDropdown();
-
-const normTarget = normalizeClubSearch(LOGO_ANSWER);
-
-const isCorrect = normGuess === normTarget || normGuess === "gaziantep" || normGuess === "gaziantepspor";
-
-
-
-if (isCorrect) {
-
-const attemptNo = logoWrongCount + 1;
-
-logoScore = LOGO_POINTS_BY_ATTEMPT[attemptNo - 1] || 50;
-
-logoGameOver = true;
-
-logoSubmitted = true;
-
-
-
-updateLogoMaskVisual(true);
-
-input.disabled = true;
-
-document.getElementById("logo-guess-btn").disabled = true;
-
-
-
-feedbackEl.innerHTML = `<div class="feedback-banner feedback-success">✅ Tebrikler! Doğru cevap: <strong>${LOGO_ANSWER}</strong> (${attemptNo}. tahminde +${logoScore} Puan)</div>`;
-
-
-
-await persistLogoEntry({
-
-id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-
-username: logoActiveUser,
-
-score: logoScore,
-
-attempts: attemptNo,
-
-timestamp: Date.now()
-
-});
-
-renderLogoLeaderboard();
-
-document.getElementById("logo-finished-actions").classList.remove("hidden");
-
-return;
-
-}
-
-
-
-logoWrongCount++;
-
-logoWrongGuesses.add(normGuess);
-
-input.value = "";
-
-renderLogoWrongGuesses();
-
-
-
-if (logoWrongCount >= LOGO_MAX_ATTEMPTS) {
-
-logoGameOver = true;
-
-logoSubmitted = true;
-
-logoScore = 0;
-
-
-
-updateLogoMaskVisual(true);
-
-input.disabled = true;
-
-document.getElementById("logo-guess-btn").disabled = true;
-
-
-
-feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">⛔ 5 tahmin hakkın doldu! 0 Puan. Doğru cevap: <strong>${LOGO_ANSWER}</strong></div>`;
-
-
-
-await persistLogoEntry({
-
-id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-
-username: logoActiveUser,
-
-score: 0,
-
-attempts: LOGO_MAX_ATTEMPTS,
-
-timestamp: Date.now()
-
-});
-
-renderLogoLeaderboard();
-
-document.getElementById("logo-finished-actions").classList.remove("hidden");
-
-return;
-
-}
-
-
-
-updateLogoMaskVisual(false);
-
-feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">❌ Yanlış tahmin! Maske %${LOGO_RADIUS_STEPS[logoWrongCount]} açıldı. Kalan hak: <strong>${LOGO_MAX_ATTEMPTS - logoWrongCount}</strong></div>`;
-
-input.focus();
-
-}
-
-
-
-function resetLogoForNewPlayer() {
-
-logoActiveUser = "";
-
-logoWrongCount = 0;
-
-logoWrongGuesses = new Set();
-
-logoGameOver = false;
-
-logoScore = 0;
-
-logoSubmitted = false;
-
-document.getElementById("logo-username-input").value = "";
-
-document.getElementById("logo-play-step").classList.add("hidden");
-
-document.getElementById("logo-username-step").classList.remove("hidden");
-
-document.getElementById("logo-username-input").focus();
+} catch (e) {}
 
 }
 
@@ -14270,9 +13652,9 @@ tbody.innerHTML = `
 
 <tr>
 
-<td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+<td colspan="3" style="text-align:center; color:var(--text-muted); padding:20px;">
 
-Henüz kayıt yok. İlk kullanıcı adını yazıp zirveye yerleş!
+Henüz kayıt yok. İlk tahmini yapıp zirveye yerleş!
 
 </td>
 
@@ -14298,15 +13680,401 @@ return `
 
 <td>${entry.username}</td>
 
-<td>${entry.score}</td>
-
-<td>${entry.attempts} / ${LOGO_MAX_ATTEMPTS}</td>
+<td><strong>${entry.score}</strong></td>
 
 </tr>
 
 `;
 
 }).join("");
+
+}
+
+
+
+function updateLogoMaskUI(revealFull = false) {
+
+const img = document.getElementById("logo-image");
+
+const leftEl = document.getElementById("logo-left-text");
+
+const percent = revealFull ? 100 : (LOGO_MASK_STEPS[logoWrongCount] || 45);
+
+
+
+if (revealFull) {
+
+img.style.clipPath = "circle(100% at 50% 50%)";
+
+} else {
+
+img.style.clipPath = `circle(${percent}% at 50% 50%)`;
+
+}
+
+
+
+leftEl.textContent = String(logoAttemptsLeft);
+
+}
+
+
+
+function renderLogoDropdown(queryText) {
+
+const dropdown = document.getElementById("logo-dropdown");
+
+const raw = String(queryText || "").trim();
+
+const normQ = normalizeText(raw);
+
+
+
+if (logoGameOver || normQ.length < 3) {
+
+dropdown.classList.add("hidden");
+
+dropdown.innerHTML = "";
+
+return;
+
+}
+
+
+
+const matches = logoClubsList
+
+.filter(club => normalizeText(club).startsWith(normQ))
+
+.slice(0, 30);
+
+
+
+if (matches.length === 0) {
+
+dropdown.innerHTML = `<div class="logo-dropdown-item disabled">Eşleşen kulüp bulunamadı</div>`;
+
+dropdown.classList.remove("hidden");
+
+return;
+
+}
+
+
+
+dropdown.innerHTML = matches.map(club => {
+
+const normClub = normalizeText(club);
+
+const isDisabled = logoWrongSet.has(normClub);
+
+return `<div class="logo-dropdown-item ${isDisabled ? 'disabled' : ''}" data-club="${club.replace(/"/g, '&quot;')}">${club}</div>`;
+
+}).join("");
+
+
+
+dropdown.querySelectorAll(".logo-dropdown-item:not(.disabled)").forEach(item => {
+
+item.addEventListener("click", () => {
+
+const chosen = item.getAttribute("data-club");
+
+selectLogoClub(chosen);
+
+});
+
+});
+
+
+
+dropdown.classList.remove("hidden");
+
+}
+
+
+
+function selectLogoClub(clubName) {
+
+if (logoGameOver) return;
+
+logoSelectedClub = clubName;
+
+const input = document.getElementById("logo-search-input");
+
+input.value = clubName;
+
+const dropdown = document.getElementById("logo-dropdown");
+
+dropdown.classList.add("hidden");
+
+dropdown.innerHTML = "";
+
+submitLogoGuess();
+
+}
+
+
+
+async function initLogoGame() {
+
+await Promise.all([loadLogoClubsDatabase(), fetchLogoLeaderboard()]);
+
+renderLogoLeaderboard();
+
+
+
+if (!logoActiveUser) {
+
+document.getElementById("logo-username-step").classList.remove("hidden");
+
+document.getElementById("logo-play-step").classList.add("hidden");
+
+}
+
+}
+
+
+
+function startLogoGame() {
+
+const input = document.getElementById("logo-username-input");
+
+const errEl = document.getElementById("logo-username-error");
+
+const username = input.value.trim();
+
+
+
+if (!username) {
+
+errEl.textContent = "Lütfen bir kullanıcı adı yaz.";
+
+return;
+
+}
+
+
+
+errEl.textContent = "";
+
+logoActiveUser = username;
+
+logoAttemptsLeft = 5;
+
+logoWrongCount = 0;
+
+logoWrongSet = new Set();
+
+logoGameOver = false;
+
+logoSelectedClub = "";
+
+
+
+document.getElementById("logo-username-step").classList.add("hidden");
+
+document.getElementById("logo-play-step").classList.remove("hidden");
+
+document.getElementById("logo-feedback").innerHTML = "";
+
+document.getElementById("logo-finished-actions").classList.add("hidden");
+
+
+
+const img = document.getElementById("logo-image");
+
+img.src = LOGO_TARGET.image;
+
+
+
+const searchInput = document.getElementById("logo-search-input");
+
+searchInput.value = "";
+
+searchInput.disabled = false;
+
+
+
+document.getElementById("logo-dropdown").classList.add("hidden");
+
+
+
+updateLogoMaskUI(false);
+
+searchInput.focus();
+
+}
+
+
+
+async function submitLogoGuess() {
+
+if (logoGameOver) return;
+
+
+
+const input = document.getElementById("logo-search-input");
+
+const feedbackEl = document.getElementById("logo-feedback");
+
+const rawGuess = String(logoSelectedClub || input.value || "").trim();
+
+const normGuess = normalizeText(rawGuess);
+
+
+
+if (normGuess.length < 3) {
+
+return;
+
+}
+
+
+
+if (logoWrongSet.has(normGuess)) {
+
+input.value = "";
+
+logoSelectedClub = "";
+
+return;
+
+}
+
+
+
+const validTargetNorms = [normalizeText(LOGO_TARGET.display), ...LOGO_TARGET.aliases.map(normalizeText)];
+
+const isCorrect = validTargetNorms.includes(normGuess);
+
+
+
+input.value = "";
+
+logoSelectedClub = "";
+
+document.getElementById("logo-dropdown").classList.add("hidden");
+
+
+
+if (isCorrect) {
+
+logoGameOver = true;
+
+const usedAttempts = logoWrongCount + 1;
+
+const earnedScore = LOGO_POINTS_BY_ATTEMPT[logoWrongCount] || 20;
+
+updateLogoMaskUI(true);
+
+input.disabled = true;
+
+feedbackEl.innerHTML = `<div class="feedback-banner feedback-success">TEBRİKLER ! Doğru cevap : ${LOGO_TARGET.display}</div>`;
+
+document.getElementById("logo-finished-actions").classList.remove("hidden");
+
+
+
+await persistLogoEntry({
+
+id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+
+username: logoActiveUser,
+
+score: earnedScore,
+
+attempts: usedAttempts,
+
+timestamp: Date.now()
+
+});
+
+renderLogoLeaderboard();
+
+return;
+
+}
+
+
+
+logoWrongSet.add(normGuess);
+
+logoWrongCount++;
+
+logoAttemptsLeft--;
+
+
+
+if (logoAttemptsLeft <= 0) {
+
+logoGameOver = true;
+
+updateLogoMaskUI(true);
+
+input.disabled = true;
+
+feedbackEl.innerHTML = `<div class="feedback-banner feedback-error">Hakların bitti! Doğru cevap: ${LOGO_TARGET.display}</div>`;
+
+document.getElementById("logo-finished-actions").classList.remove("hidden");
+
+
+
+await persistLogoEntry({
+
+id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+
+username: logoActiveUser,
+
+score: 0,
+
+attempts: 5,
+
+timestamp: Date.now()
+
+});
+
+renderLogoLeaderboard();
+
+return;
+
+}
+
+
+
+updateLogoMaskUI(false);
+
+input.focus();
+
+}
+
+
+
+function resetLogoForNewPlayer() {
+
+logoActiveUser = "";
+
+logoAttemptsLeft = 5;
+
+logoWrongCount = 0;
+
+logoWrongSet = new Set();
+
+logoGameOver = false;
+
+logoSelectedClub = "";
+
+document.getElementById("logo-username-input").value = "";
+
+document.getElementById("logo-feedback").innerHTML = "";
+
+document.getElementById("logo-finished-actions").classList.add("hidden");
+
+document.getElementById("logo-play-step").classList.add("hidden");
+
+document.getElementById("logo-username-step").classList.remove("hidden");
+
+document.getElementById("logo-username-input").focus();
 
 }
 
@@ -14326,11 +14094,19 @@ startLogoGame();
 
 
 
-document.getElementById("logo-search-input").addEventListener("input", handleLogoSearchInput);
+const logoSearchInputEl = document.getElementById("logo-search-input");
 
-document.getElementById("logo-search-input").addEventListener("focus", handleLogoSearchInput);
+logoSearchInputEl.addEventListener("input", () => {
 
-document.getElementById("logo-search-input").addEventListener("keypress", (e) => {
+logoSelectedClub = "";
+
+renderLogoDropdown(logoSearchInputEl.value);
+
+});
+
+
+
+logoSearchInputEl.addEventListener("keypress", (e) => {
 
 if (e.key === "Enter") {
 
@@ -14348,9 +14124,11 @@ document.addEventListener("click", (e) => {
 
 const area = document.querySelector(".logo-search-area");
 
-if (area && !area.contains(e.target)) {
+const dropdown = document.getElementById("logo-dropdown");
 
-hideLogoDropdown();
+if (area && dropdown && !area.contains(e.target)) {
+
+dropdown.classList.add("hidden");
 
 }
 
