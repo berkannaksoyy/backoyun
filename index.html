@@ -4340,9 +4340,7 @@ fastTable: "fast_attack_leaderboard",
 
 wordleTable: "wordle_leaderboard",
 
-enlerTable: "enler_leaderboard",
-
-enlerFunction: "verify-enler-player"
+enlerTable: "enler_leaderboard"
 
 };
 
@@ -9916,7 +9914,7 @@ handleWordleKey(upper);
 
 // ==========================================
 
-// 11. OYUN 9: FUTBOLUN ENLERİ 🔝 (query.json + 120 YEREL + GEMİNİ)
+// 11. OYUN 9: FUTBOLUN ENLERİ 🔝 (query.json bindings + 120 YEREL, EDGE FUNCTION YOK)
 
 // ==========================================
 
@@ -9948,7 +9946,7 @@ const ENLER_SLOTS = [
 
 
 
-// 120 kişilik doğrulanmış yerel futbolcu veri tabanı (yedek + mevki/ekstra temel)
+// 120 kişilik doğrulanmış yerel futbolcu veri tabanı
 
 const ENLER_TURKEY_PLAYERS = [
 
@@ -10218,6 +10216,34 @@ let enlerChecking = false;
 
 
 
+function readBindingValue(binding, keys) {
+
+if (!binding || typeof binding !== "object") return "";
+
+for (const k of keys) {
+
+const cell = binding[k];
+
+if (cell && typeof cell === "object" && typeof cell.value === "string" && cell.value.trim()) {
+
+return cell.value.trim();
+
+}
+
+if (typeof cell === "string" && cell.trim()) {
+
+return cell.trim();
+
+}
+
+}
+
+return "";
+
+}
+
+
+
 function parseHeightToCm(val) {
 
 if (typeof val === "number" && Number.isFinite(val)) {
@@ -10232,9 +10258,11 @@ return 0;
 
 if (typeof val === "string") {
 
-const cleaned = val.trim().replace(",", ".");
+const match = val.replace(",", ".").match(/\d+(?:\.\d+)?/);
 
-const num = parseFloat(cleaned);
+if (!match) return 0;
+
+const num = parseFloat(match[0]);
 
 if (!Number.isFinite(num) || num <= 0) return 0;
 
@@ -10362,15 +10390,99 @@ const statusEl = document.getElementById("enler-data-status");
 
 
 
+const urls = [`./${ENLER_JSON_URL}?v=${Date.now()}`, `${ENLER_JSON_URL}?v=${Date.now()}`];
+
+let data = null;
+
+
+
+for (const url of urls) {
+
 try {
 
-const res = await fetch(`${ENLER_JSON_URL}?v=${Date.now()}`, { cache: "no-store" });
+const res = await fetch(url, { cache: "no-store" });
 
-if (!res.ok) throw new Error(`HTTP ${res.status}`);
+if (!res.ok) continue;
 
-const data = await res.json();
+data = await res.json();
+
+break;
+
+} catch (e) {}
+
+}
 
 
+
+if (!data) {
+
+enlerQueryLoaded = false;
+
+enlerQueryCount = 0;
+
+if (statusEl) {
+
+statusEl.textContent = "Havuz: 120 yerel oyuncu (query.json okunamadı)";
+
+}
+
+return enlerQueryPlayersMap;
+
+}
+
+
+
+const map = new Map();
+
+
+
+const bindings = Array.isArray(data?.results?.bindings) ? data.results.bindings : null;
+
+if (bindings) {
+
+for (const b of bindings) {
+
+const name = readBindingValue(b, ["playerLabel", "name", "label", "player"]);
+
+const norm = normalizeText(name);
+
+if (!norm) continue;
+
+
+
+const heightRaw = readBindingValue(b, ["height", "heightCm", "cm", "boy"]);
+
+const height = parseHeightToCm(heightRaw);
+
+const posRaw = readBindingValue(b, ["positionLabel", "position", "pos", "role"]);
+
+const groups = mapPositionLabelToGroups(posRaw);
+
+
+
+const existing = map.get(norm);
+
+if (!existing) {
+
+map.set(norm, { name, height, groups });
+
+} else {
+
+if (!existing.height && height) existing.height = height;
+
+if (height && existing.height && height < existing.height) existing.height = height;
+
+groups.forEach(g => {
+
+if (!existing.groups.includes(g)) existing.groups.push(g);
+
+});
+
+}
+
+}
+
+} else {
 
 const records = Array.isArray(data)
 
@@ -10392,10 +10504,6 @@ const records = Array.isArray(data)
 
 
 
-const map = new Map();
-
-
-
 for (const rec of records) {
 
 const name = extractPlayerNameFromRecord(rec);
@@ -10410,25 +10518,13 @@ const height = extractHeightFromRecord(rec);
 
 const groups = extractGroupsFromRecord(rec);
 
-const positionLabel = rec.positionLabel || rec.position_label || rec.position || "";
-
 
 
 const existing = map.get(norm);
 
 if (!existing) {
 
-map.set(norm, {
-
-name,
-
-height,
-
-groups,
-
-positionLabels: positionLabel ? [positionLabel] : []
-
-});
+map.set(norm, { name, height, groups });
 
 } else {
 
@@ -10441,10 +10537,6 @@ groups.forEach(g => {
 if (!existing.groups.includes(g)) existing.groups.push(g);
 
 });
-
-if (positionLabel && !existing.positionLabels.includes(positionLabel)) {
-
-existing.positionLabels.push(positionLabel);
 
 }
 
@@ -10465,20 +10557,6 @@ enlerQueryLoaded = true;
 if (statusEl) {
 
 statusEl.textContent = `Havuz: query.json (${enlerQueryCount} kayıt) + 120 yerel`;
-
-}
-
-} catch (e) {
-
-enlerQueryLoaded = false;
-
-enlerQueryCount = 0;
-
-if (statusEl) {
-
-statusEl.textContent = "Havuz: 120 yerel oyuncu (query.json okunamadı)";
-
-}
 
 }
 
@@ -10592,13 +10670,21 @@ return partial ? { ...partial, source: "local-120" } : null;
 
 
 
-// Sadece query.json ve 120 kişilik yerel listede YOKSA Edge Function'a git
+// Edge Function silindiği için yalnızca query.json ve 120 kişilik yerel havuz kullanılır
 
-async function verifyPlayerWithGemini(playerName, slot) {
+async function verifyPlayerLocalOnly(playerName, slot) {
 
-if (!isCloudEnabled()) {
+await loadQueryJsonDatabase();
+
+const hit = findLocalTurkeyPlayer(playerName);
+
+
+
+if (!hit) {
 
 return {
+
+ok: false,
 
 name: playerName,
 
@@ -10618,157 +10704,59 @@ reason: "Oyuncu query.json ve 120 kişilik yerel listede bulunamadı."
 
 
 
-try {
+const hasGroupInfo = Array.isArray(hit.groups) && hit.groups.length > 0;
 
-const fnUrl = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/functions/v1/${CLOUD_CONFIG.enlerFunction}`;
+const positionOk = hasGroupInfo ? hit.groups.includes(slot.group) : true;
 
-const res = await fetch(fnUrl, {
-
-method: "POST",
-
-headers: {
-
-"Content-Type": "application/json",
-
-"apikey": CLOUD_CONFIG.anonKey,
-
-"Authorization": `Bearer ${CLOUD_CONFIG.anonKey}`
-
-},
-
-body: JSON.stringify({
-
-playerName,
-
-slotLabel: slot.label,
-
-topic: ENLER_TOPIC,
-
-source: "html"
-
-})
-
-});
+const hasHeight = Number(hit.height) > 0;
 
 
 
-const raw = await res.json().catch(() => ({}));
-
-const data = raw?.data && typeof raw.data === "object" ? raw.data : raw;
-
-
-
-if (res.ok && data && typeof data === "object" && !data.error) {
+if (!hasHeight) {
 
 return {
 
-ok: data.ok,
+ok: false,
 
-name: String(data.canonicalName ?? data.name ?? playerName),
-
-height: parseHeightToCm(data.heightCm ?? data.height ?? 0) || 0,
-
-playedInTurkey: Boolean(data.playedInTurkey ?? data.inTurkey ?? data.valid),
-
-positionOk: Boolean(data.positionOk ?? true),
-
-source: "gemini",
-
-reason: String(data.reason ?? (data.playedInTurkey ? "Doğrulandı" : "Türkiye geçmişi bulunamadı"))
-
-};
-
-}
-
-
-
-return {
-
-name: playerName,
+name: hit.name,
 
 height: 0,
-
-playedInTurkey: false,
-
-positionOk: false,
-
-source: "gemini-error",
-
-reason: `Sunucu hatası (${res.status}): ${data?.error || data?.reason || "Tekrar dene."}`
-
-};
-
-} catch (e) {
-
-return {
-
-name: playerName,
-
-height: 0,
-
-playedInTurkey: false,
-
-positionOk: false,
-
-source: "network-error",
-
-reason: `Bağlantı hatası: ${e.message}`
-
-};
-
-}
-
-}
-
-
-
-// HİBRİT DOĞRULAMA: Önce query.json -> 120 yerel liste -> Gemini Edge Function fallback
-
-async function verifyPlayerHybrid(playerName, slot) {
-
-await loadQueryJsonDatabase();
-
-const localHit = findLocalTurkeyPlayer(playerName);
-
-if (localHit) {
-
-const hasGroupInfo = Array.isArray(localHit.groups) && localHit.groups.length > 0;
-
-const positionOk = hasGroupInfo ? localHit.groups.includes(slot.group) : true;
-
-const hasHeight = Number(localHit.height) > 0;
-
-
-
-if (hasHeight) {
-
-return {
-
-name: localHit.name,
-
-height: Number(localHit.height),
 
 playedInTurkey: true,
 
 positionOk,
 
-source: localHit.source || "local",
+source: hit.source || "local",
 
-reason: positionOk
-
-? `${localHit.source === "query.json" ? "query.json" : "120 kişilik liste"} üzerinden doğrulandı`
-
-: `Mevki uyuşmuyor (${slot.label}). Tekrar dene.`
+reason: "Bu oyuncu için boy bilgisi bulunamadı."
 
 };
 
 }
 
-}
 
 
+return {
 
-return verifyPlayerWithGemini(playerName, slot);
+ok: positionOk,
+
+name: hit.name,
+
+height: Number(hit.height),
+
+playedInTurkey: true,
+
+positionOk,
+
+source: hit.source || "local",
+
+reason: positionOk
+
+? "Doğrulandı"
+
+: `Mevki uyuşmuyor (${slot.label}). Tekrar dene.`
+
+};
 
 }
 
@@ -11400,7 +11388,7 @@ return;
 
 enlerChecking = true;
 
-const result = await verifyPlayerHybrid(rawName, slot);
+const result = await verifyPlayerLocalOnly(rawName, slot);
 
 enlerChecking = false;
 
