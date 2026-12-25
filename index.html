@@ -284,12 +284,10 @@
   
 
 <div class="game-card" onclick="openGame('ikilem')"> 
-<div>
-<spanclass="gameicon">⚖️<span>
-<h3>İKİLEM</h3> 
-<p>Biliyorsan kazanırsın, bilmiyorsan şansın zaten %50!</p> 
+<div> 
+<h3 class="ikilem-card-title"><span class="ikilem-emoji">⚖️</span><span>İKİLEM</span></h3> <p>Biliyorsan kazanırsın, bilmiyorsan şansın zaten %50!</p> 
 </div>
-<button class="btn-primary">Şansını dene</button> 
+<button class="btn-primary">Şansını dene</button>
 
 </div>
 
@@ -1553,62 +1551,71 @@ Gol: <span id="tk-goals-text">0</span> / 5
   </div>
 </section>
 
-<!-- OYUN 12: İKİLEM --> <section id="game-ikilem" class="game-panel hidden"> 
-<div class="panel-header"> 
-<div>
-<h2>⚖️ İKİLEM</h2> 
-<p style="color: var(--text-muted); font-size: 0.9rem;">Biliyorsan kazanırsın, bilmiyorsan şansın zaten %50!</p> 
-</div> 
-<div class="score-pill"> 
-Puan: <span id="ikilem-score">0</span> |Süre: <span id="ikilem-timer">10</span>s | Soru: <span id="ikilem-round">1</span>/10 
-</div> 
-</div> 
-<div id="ikilem-username-step"class="closest-box"> 
-<div class="closest-question-title">kullanıcı adınızı yazınız</div> 
-<div class="guess-controls">
-<input type="text" id="ikilem-username-input" placeholder="kullanıcı adınızı yazınız" autocomplete="off" /> 
-<buttonclass="btn-primary" onclick="startIkilemGame()">Başla</button> </div> 
-<div id="ikilem-username-error" class="error-msg"></div> 
-</div> 
+<!-- OYUN 12: İKİLEM -->
+<section id="game-ikilem" class="game-panel hidden">
+  <div class="panel-header">
+    <div>
+      <h2 class="ikilem-panel-title"><span class="ikilem-emoji">⚖️</span><span>İKİLEM</span></h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Biliyorsan kazanırsın, bilmiyorsan şansın zaten %50!</p>
+    </div>
+  </div>
 
-<div id="ikilem-play-step" class="closest-box hidden"> 
-<div class="match-meta">
-<span>OYUNCU: <strong id="ikilem-active-user"></strong></span> 
-<span>KALAN SÜRE: <strong id="ikilem-timer-badge">10</strong> sn</span> 
-</div> 
+  <div id="ikilem-username-step" class="closest-box">
+    <div class="closest-question-title">Kullanıcı adınızı yazınız</div>
+    <div class="ikilem-login-form">
+      <input type="text" id="ikilem-username-input" placeholder="Kullanıcı adınız..." autocomplete="off" />
+      <button type="button" class="btn-primary" onclick="startIkilemGame()">Başla</button>
+    </div>
+    <div id="ikilem-username-error" class="error-msg"></div>
+  </div>
 
-<div class="ikilem-grid"> 
-<button type="button" class="ikilem-card" id="ikilem-card-0" onclick="selectIkilemOption(0)"> 
-<span class="ikilem-player-name" id="ikilem-name-0"></span> 
-<spanclass="ikilem-goals hidden" id="ikilem-goals-0"></span> 
-</button> 
+  <div id="ikilem-play-step" class="ikilem-arena hidden">
+    <div class="match-meta">
+      <span>OYUNCU: <strong id="ikilem-active-user"></strong></span>
+      <span>KALAN SÜRE: <strong id="ikilem-timer-badge">10</strong> sn</span>
+    </div>
 
-<button type="button" class="ikilem-card"id="ikilem-card-1" onclick="selectIkilemOption(1)"> 
-<span class="ikilem-player-name" id="ikilem-name-1"></span>
-<span class="ikilem-goals hidden" id="ikilem-goals-1"></span> 
-</button> 
-</div>
+    <div class="ikilem-stage">
+      <div class="ikilem-grid">
+        <button type="button" class="ikilem-card" id="ikilem-card-0" onclick="selectIkilemOption(0)">
+          <span class="ikilem-player-name" id="ikilem-name-0"></span>
+          <span class="ikilem-goals-pill hidden" id="ikilem-goals-0"></span>
+        </button>
 
-<div id="ikilem-feedback"class="ikilem-feedback"></div> 
-<div id="ikilem-finished-box" class="ikilem-finish-banner hidden"> 
-<div id="ikilem-final-text"></div> 
-<button type="button" class="btn-primary" style="margin-top: 16px;"onclick="resetIkilemForNewPlayer()">Yeni Oyuncu</button> 
-</div> 
-</div> 
+        <button type="button" class="ikilem-card" id="ikilem-card-1" onclick="selectIkilemOption(1)">
+          <span class="ikilem-player-name" id="ikilem-name-1"></span>
+          <span class="ikilem-goals-pill hidden" id="ikilem-goals-1"></span>
+        </button>
+      </div>
 
-<div class="leaderboard-card"> <divclass="leaderboard-title">Liderlik Tablosu</div> 
-<div style="overflow-x:auto;"> 
-<table class="leaderboard-table">
-<thead> 
-<tr> 
-<th>Kullanıcı Adı</th> 
-<th>Puan</th> 
-</tr> 
-</thead>
-<tbody id="ikilem-leaderboard-body"></tbody>
-</table> 
-</div> 
-</div> 
+      <div id="ikilem-finished-overlay" class="ikilem-finish-overlay hidden">
+        <div class="ikilem-finish-card">
+          <div class="ikilem-finish-badge">⚖️ İKİLEM</div>
+          <div id="ikilem-final-text" class="ikilem-finish-title"></div>
+          <button type="button" class="btn-primary" onclick="resetIkilemForNewPlayer()">Yeni Oyuncu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ikilem-feedback" class="ikilem-feedback"></div>
+  </div>
+
+  <div class="leaderboard-card">
+    <div class="leaderboard-title">Liderlik Tablosu</div>
+    <div style="overflow-x:auto;">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Kullanıcı Adı</th>
+            <th>Puan</th>
+            <th>Doğru</th>
+          </tr>
+        </thead>
+        <tbody id="ikilem-leaderboard-body"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 
