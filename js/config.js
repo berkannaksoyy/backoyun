@@ -30,6 +30,8 @@ enlerTable: "enler_leaderboard",
 
 penaltyTable: "ters_kose_leaderboard"
 
+logomotifTable: "logomotif_leaderboard"
+
 };
 
 
