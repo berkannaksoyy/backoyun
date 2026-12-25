@@ -3803,3 +3803,64 @@ gap: 14px;
 }
 
 }
+/* OYUN 12: İKİLEM — 4. Fotoğraf Kart Görünümü */
+#game-ikilem .ikilem-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  width: 100%;
+}
+
+#game-ikilem .ikilem-card {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 240px;
+  padding: 26px 16px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(253, 224, 71, 0.35);
+  background: linear-gradient(180deg, rgba(64, 15, 28, 0.94) 0%, rgba(36, 8, 16, 0.98) 100%);
+  color: #FFFBEB;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+#game-ikilem .ikilem-player-name {
+  display: block;
+  font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #FFFBEB;
+}
+
+#game-ikilem .ikilem-goals-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  background: rgba(15, 3, 7, 0.68);
+  color: #FDE047;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  font-weight: 800;
+}
+
+#game-ikilem .ikilem-goals-pill.hidden {
+  display: none !important;
+}
+
+#game-ikilem .ikilem-card.correct {
+  border-color: #10B981;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.38) 0%, rgba(6, 78, 59, 0.94) 100%);
+}
+
+#game-ikilem .ikilem-card.wrong {
+  border-color: #EF4444;
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.38) 0%, rgba(127, 29, 29, 0.94) 100%);
+}
