@@ -39,7 +39,7 @@ const IKILEM_QUESTIONS = [
   },
   {
     players: [
-      { name: "Zlatan İbrahimovic", goals: 62 },
+      { name: "Zlatan Ibrahimovic", goals: 62 },
       { name: "Robbie Keane", goals: 68 }
     ],
     correctIndex: 1
@@ -94,6 +94,18 @@ function cleanupIkilemGame() {
   clearTimeout(ikilemAdvanceTimeoutId);
   ikilemTimerId = null;
   ikilemAdvanceTimeoutId = null;
+}
+
+function setIkilemOverlayVisible(visible) {
+  const overlay = document.getElementById("ikilem-finished-overlay");
+  if (!overlay) return;
+  if (visible) {
+    overlay.classList.remove("hidden");
+    overlay.style.display = "flex";
+  } else {
+    overlay.classList.add("hidden");
+    overlay.style.display = "none";
+  }
 }
 
 function sortIkilemEntries(list) {
@@ -225,7 +237,7 @@ async function initIkilemGame() {
   if (!ikilemActiveUser) {
     document.getElementById("ikilem-username-step").classList.remove("hidden");
     document.getElementById("ikilem-play-step").classList.add("hidden");
-    document.getElementById("ikilem-finished-overlay").classList.add("hidden");
+    setIkilemOverlayVisible(false);
   }
 }
 
@@ -249,7 +261,7 @@ function startIkilemGame() {
 
   document.getElementById("ikilem-username-step").classList.add("hidden");
   document.getElementById("ikilem-play-step").classList.remove("hidden");
-  document.getElementById("ikilem-finished-overlay").classList.add("hidden");
+  setIkilemOverlayVisible(false);
   document.getElementById("ikilem-active-user").textContent = ikilemActiveUser;
 
   loadIkilemQuestion();
@@ -341,10 +353,11 @@ async function finishIkilemGame() {
   cleanupIkilemGame();
   document.getElementById("ikilem-feedback").innerHTML = "";
 
-document.getElementById("ikilem-final-text").innerHTML = `
-  <div class="ikilem-finish-heading">Tebrikler! Oyun Bitti</div>
-  <div class="ikilem-finish-score">${ikilemActiveUser} için Toplam Puan: <strong>${ikilemScore}</strong></div>
-`;
+  document.getElementById("ikilem-final-text").innerHTML = `
+    <div class="ikilem-finish-heading">Tebrikler! Oyun Bitti</div>
+    <div class="ikilem-finish-score">${ikilemActiveUser} için Toplam Puan: <strong>${ikilemScore}</strong></div>
+  `;
+  setIkilemOverlayVisible(true);
 
   if (!ikilemSubmitted) {
     ikilemSubmitted = true;
@@ -368,7 +381,7 @@ function resetIkilemForNewPlayer() {
   ikilemSubmitted = false;
 
   document.getElementById("ikilem-username-input").value = "";
-  document.getElementById("ikilem-finished-overlay").classList.add("hidden");
+  setIkilemOverlayVisible(false);
   document.getElementById("ikilem-play-step").classList.add("hidden");
   document.getElementById("ikilem-username-step").classList.remove("hidden");
   document.getElementById("ikilem-username-input").focus();
