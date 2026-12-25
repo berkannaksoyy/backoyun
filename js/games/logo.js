@@ -331,5 +331,4 @@
       }
     });
 
-    init();
-window.startLogoGame = init;
+    window.initLogoGame = init;
