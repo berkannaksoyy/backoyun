@@ -1567,13 +1567,17 @@ Gol: <span id="tk-goals-text">0</span> / 5
     <div class="closest-question-title">Kullanıcı adınızı yazınız</div>
     <div class="ikilem-login-form">
       <input type="text" id="ikilem-username-input" placeholder="Kullanıcı adınız..." autocomplete="off" />
-      <button type="button" class="btn-primary ikilem-start-btn" onclick="startIkilemGame()">Başla</button>
+  
+    <button type="button" class="btn-primary ikilem-start-btn" 
+onclick="startIkilemGame()">Başla</button>
     </div>
     <div id="ikilem-username-error" class="error-msg"></div>
   </div>
 
   <div id="ikilem-play-step" class="ikilem-arena hidden">
     <div class="match-meta">
+<div class="ikilem-question-banner">Milli takımlarda kim daha çok gol atmıştır?</div>
+
       <span>OYUNCU: <strong id="ikilem-active-user"></strong></span>
       <span>KALAN SÜRE: <strong id="ikilem-timer-badge">10</strong> sn</span>
     </div>
