@@ -164,9 +164,7 @@ async function persistLogomotifEntry(entry) {
 async function initLogomotifGame() {
   const badge = document.getElementById("lm-storage-badge");
   if (badge) {
-    badge.textContent = isCloudEnabled()
-      ? "Ortak Veritabanı Aktif"
-      : "Yerel Mod";
+    badge.textContent = "";
   }
 
   await fetchLogomotifClubs();
@@ -176,8 +174,10 @@ async function initLogomotifGame() {
   if (!lmActiveUsername) {
     document.getElementById("lm-username-step").classList.remove("hidden");
     document.getElementById("lm-play-step").classList.add("hidden");
-    document.getElementById("lm-attempts-left").textContent = String(LM_MAX_ATTEMPTS);
-    document.getElementById("lm-score").textContent = "0";
+    const attemptsEl = document.getElementById("lm-attempts-left");
+    if (attemptsEl) attemptsEl.textContent = String(LM_MAX_ATTEMPTS);
+    const scoreEl = document.getElementById("lm-score");
+    if (scoreEl) scoreEl.textContent = "0";
   }
 }
 
@@ -201,9 +201,15 @@ function startLogomotifGame() {
   document.getElementById("lm-username-step").classList.add("hidden");
   document.getElementById("lm-play-step").classList.remove("hidden");
   document.getElementById("lm-finished-actions").classList.add("hidden");
-  document.getElementById("lm-guesses-history").innerHTML = "";
-  document.getElementById("lm-attempts-left").textContent = String(LM_MAX_ATTEMPTS);
-  document.getElementById("lm-score").textContent = "0";
+
+  const historyEl = document.getElementById("lm-guesses-history");
+  if (historyEl) historyEl.innerHTML = "";
+
+  const attemptsEl = document.getElementById("lm-attempts-left");
+  if (attemptsEl) attemptsEl.textContent = String(LM_MAX_ATTEMPTS);
+
+  const scoreEl = document.getElementById("lm-score");
+  if (scoreEl) scoreEl.textContent = "0";
 
   const banner = document.getElementById("lm-status-banner");
   banner.className = "lm-status-banner hidden";
@@ -220,9 +226,9 @@ function startLogomotifGame() {
 
 function lmApplyMask(percent) {
   const img = document.getElementById("lm-logo-img");
-  const zoomText = document.getElementById("lm-zoom-text");
   if (img) img.style.clipPath = `circle(${percent}% at 50% 50%)`;
-  if (zoomText) zoomText.textContent = `%${percent}`;
+  const zoomText = document.getElementById("lm-zoom-text");
+  if (zoomText) zoomText.textContent = "";
 }
 
 function lmShowBanner(text, type, blink = false) {
@@ -301,23 +307,17 @@ async function submitLogomotifGuess(clubName) {
     return;
   }
 
-  const historyEl = document.getElementById("lm-guesses-history");
-  const chip = document.createElement("span");
-  chip.textContent = clubName;
-
   if (normGuess === normAnswer) {
     // DOĞRU CEVAP
     const attemptNumber = lmWrongCount + 1;
     const earnedScore = LM_POINTS_TABLE[attemptNumber - 1] ?? 50;
     lmGameOver = true;
 
-    chip.className = "lm-guess-chip correct";
-    historyEl.appendChild(chip);
-
     lmApplyMask(100);
     lmShowBanner(`TEBRİKLER ! Doğru cevap : ${LM_DEFAULT_ANSWER}`, "success", false);
 
-    document.getElementById("lm-score").textContent = String(earnedScore);
+    const scoreEl = document.getElementById("lm-score");
+    if (scoreEl) scoreEl.textContent = String(earnedScore);
     document.getElementById("lm-search-input").disabled = true;
     document.getElementById("lm-finished-actions").classList.remove("hidden");
 
@@ -337,11 +337,9 @@ async function submitLogomotifGuess(clubName) {
   lmTriedNormalized.add(normGuess);
   lmWrongCount += 1;
 
-  chip.className = "lm-guess-chip";
-  historyEl.appendChild(chip);
-
   const remaining = Math.max(0, LM_MAX_ATTEMPTS - lmWrongCount);
-  document.getElementById("lm-attempts-left").textContent = String(remaining);
+  const attemptsEl = document.getElementById("lm-attempts-left");
+  if (attemptsEl) attemptsEl.textContent = String(remaining);
   document.getElementById("lm-search-input").value = "";
 
   const nextMask = LM_MASK_LEVELS[Math.min(lmWrongCount, LM_MASK_LEVELS.length - 1)];
@@ -374,8 +372,10 @@ function resetLogomotifForNewPlayer() {
   document.getElementById("lm-username-input").value = "";
   document.getElementById("lm-play-step").classList.add("hidden");
   document.getElementById("lm-username-step").classList.remove("hidden");
-  document.getElementById("lm-attempts-left").textContent = String(LM_MAX_ATTEMPTS);
-  document.getElementById("lm-score").textContent = "0";
+  const attemptsEl = document.getElementById("lm-attempts-left");
+  if (attemptsEl) attemptsEl.textContent = String(LM_MAX_ATTEMPTS);
+  const scoreEl = document.getElementById("lm-score");
+  if (scoreEl) scoreEl.textContent = "0";
   document.getElementById("lm-username-input").focus();
 }
 
@@ -387,7 +387,7 @@ function renderLogomotifLeaderboard() {
   if (board.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+        <td colspan="3" style="text-align:center; color:var(--text-muted); padding:20px;">
           Henüz kayıt yok. İlk tahmini yapıp zirveye yerleş!
         </td>
       </tr>
@@ -402,7 +402,6 @@ function renderLogomotifLeaderboard() {
         <td>${medal}</td>
         <td>${entry.username}</td>
         <td>${entry.score}</td>
-        <td>${entry.won ? `${entry.attempts}. tahmin` : "Bilemedi"}</td>
       </tr>
     `;
   }).join("");
