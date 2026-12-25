@@ -28,7 +28,7 @@ wordleTable: "wordle_leaderboard",
 
 enlerTable: "enler_leaderboard",
 
-penaltyTable: "ters_kose_leaderboard"
+penaltyTable: "ters_kose_leaderboard",
 
 logomotifTable: "logomotif_leaderboard"
 
