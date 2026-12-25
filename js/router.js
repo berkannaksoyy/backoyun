@@ -24,6 +24,8 @@ const ALL_GAME_PANELS = [
 
 "game-terskose"
 
+"game-logomotif"
+
 ];
 
 
