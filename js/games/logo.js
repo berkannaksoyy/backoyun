@@ -332,3 +332,4 @@
     });
 
     init();
+window.startLogoGame = init;
