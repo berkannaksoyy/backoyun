@@ -74,13 +74,14 @@ const IKILEM_QUESTIONS = [
   }
 ];
 
-const IKILEM_STORAGE_KEY = "backoyun_ikilem_leaderboard_v1";
+const IKILEM_STORAGE_KEY = "backoyun_ikilem_leaderboard_v2";
 const IKILEM_POINTS_PER_QUESTION = 10;
 const IKILEM_QUESTION_SECONDS = 10;
 
 let ikilemActiveUser = "";
 let ikilemIndex = 0;
 let ikilemScore = 0;
+let ikilemCorrectCount = 0;
 let ikilemTimeLeft = IKILEM_QUESTION_SECONDS;
 let ikilemTimerId = null;
 let ikilemAdvanceTimeoutId = null;
@@ -98,6 +99,9 @@ function cleanupIkilemGame() {
 function sortIkilemEntries(list) {
   return [...list].sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
+    if ((b.correctCount || 0) !== (a.correctCount || 0)) {
+      return (b.correctCount || 0) - (a.correctCount || 0);
+    }
     return (b.timestamp || 0) - (a.timestamp || 0);
   });
 }
@@ -125,7 +129,7 @@ async function fetchIkilemLeaderboard() {
 
   try {
     const table = CLOUD_CONFIG.ikilemTable || "ikilem_leaderboard";
-    const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${table}?select=*&order=score.desc,created_at.desc`;
+    const endpoint = `${CLOUD_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${table}?select=*&order=score.desc,correct_count.desc,created_at.desc`;
     const res = await fetch(endpoint, {
       headers: {
         "apikey": CLOUD_CONFIG.anonKey,
@@ -137,7 +141,8 @@ async function fetchIkilemLeaderboard() {
     const normalized = rows.map(r => ({
       id: r.id,
       username: r.username,
-      score: Number(r.score),
+      score: Number(r.score) || 0,
+      correctCount: Number(r.correct_count) || 0,
       timestamp: r.created_at ? new Date(r.created_at).getTime() : Date.now()
     }));
     ikilemLeaderboardCache = sortIkilemEntries(normalized);
@@ -169,7 +174,8 @@ async function persistIkilemEntry(entry) {
       },
       body: JSON.stringify({
         username: entry.username,
-        score: entry.score
+        score: entry.score,
+        correct_count: entry.correctCount
       })
     });
     if (res.ok) {
@@ -191,7 +197,7 @@ function renderIkilemLeaderboard() {
   if (board.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="2" style="text-align:center; color:var(--text-muted); padding:18px;">
+        <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
           Henüz kayıt yok.
         </td>
       </tr>
@@ -199,12 +205,17 @@ function renderIkilemLeaderboard() {
     return;
   }
 
-  tbody.innerHTML = board.map((entry, idx) => `
-    <tr class="${idx === 0 ? "rank-1" : ""}">
-      <td>${entry.username}</td>
-      <td>${entry.score}</td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = board.map((entry, idx) => {
+    const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+    return `
+      <tr class="${idx === 0 ? "rank-1" : ""}">
+        <td>${medal}</td>
+        <td>${entry.username}</td>
+        <td>${entry.score}</td>
+        <td>${entry.correctCount || 0} / ${IKILEM_QUESTIONS.length}</td>
+      </tr>
+    `;
+  }).join("");
 }
 
 async function initIkilemGame() {
@@ -215,9 +226,7 @@ async function initIkilemGame() {
   if (!ikilemActiveUser) {
     document.getElementById("ikilem-username-step").classList.remove("hidden");
     document.getElementById("ikilem-play-step").classList.add("hidden");
-    document.getElementById("ikilem-score").textContent = "0";
-    document.getElementById("ikilem-timer").textContent = String(IKILEM_QUESTION_SECONDS);
-    document.getElementById("ikilem-round").textContent = "1";
+    document.getElementById("ikilem-finished-overlay").classList.add("hidden");
   }
 }
 
@@ -236,13 +245,13 @@ function startIkilemGame() {
   ikilemActiveUser = username;
   ikilemIndex = 0;
   ikilemScore = 0;
+  ikilemCorrectCount = 0;
   ikilemSubmitted = false;
 
   document.getElementById("ikilem-username-step").classList.add("hidden");
   document.getElementById("ikilem-play-step").classList.remove("hidden");
-  document.getElementById("ikilem-finished-box").classList.add("hidden");
+  document.getElementById("ikilem-finished-overlay").classList.add("hidden");
   document.getElementById("ikilem-active-user").textContent = ikilemActiveUser;
-  document.getElementById("ikilem-score").textContent = "0";
 
   loadIkilemQuestion();
 }
@@ -252,7 +261,6 @@ function loadIkilemQuestion() {
   ikilemLocked = false;
 
   const q = IKILEM_QUESTIONS[ikilemIndex];
-  document.getElementById("ikilem-round").textContent = String(ikilemIndex + 1);
   document.getElementById("ikilem-feedback").innerHTML = "";
 
   [0, 1].forEach(i => {
@@ -281,8 +289,8 @@ function loadIkilemQuestion() {
 }
 
 function updateIkilemTimerUI() {
-  document.getElementById("ikilem-timer").textContent = String(Math.max(0, ikilemTimeLeft));
-  document.getElementById("ikilem-timer-badge").textContent = String(Math.max(0, ikilemTimeLeft));
+  const badge = document.getElementById("ikilem-timer-badge");
+  if (badge) badge.textContent = String(Math.max(0, ikilemTimeLeft));
 }
 
 function selectIkilemOption(choiceIndex) {
@@ -309,7 +317,7 @@ function resolveIkilemQuestion(choiceIndex) {
 
   if (choiceIndex === q.correctIndex) {
     ikilemScore += IKILEM_POINTS_PER_QUESTION;
-    document.getElementById("ikilem-score").textContent = String(ikilemScore);
+    ikilemCorrectCount += 1;
     document.getElementById(`ikilem-card-${choiceIndex}`).classList.add("correct");
     feedbackEl.innerHTML = `<div class="feedback-banner feedback-success" style="margin-top:0;">DOĞRU ✅ +10</div>`;
   } else {
@@ -334,7 +342,7 @@ async function finishIkilemGame() {
   cleanupIkilemGame();
   document.getElementById("ikilem-feedback").innerHTML = "";
   document.getElementById("ikilem-final-text").textContent = `BİTTİ ! TOPLAM PUAN : ${ikilemScore}`;
-  document.getElementById("ikilem-finished-box").classList.remove("hidden");
+  document.getElementById("ikilem-finished-overlay").classList.remove("hidden");
 
   if (!ikilemSubmitted) {
     ikilemSubmitted = true;
@@ -342,6 +350,7 @@ async function finishIkilemGame() {
       id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       username: ikilemActiveUser,
       score: ikilemScore,
+      correctCount: ikilemCorrectCount,
       timestamp: Date.now()
     });
     renderIkilemLeaderboard();
@@ -353,9 +362,11 @@ function resetIkilemForNewPlayer() {
   ikilemActiveUser = "";
   ikilemIndex = 0;
   ikilemScore = 0;
+  ikilemCorrectCount = 0;
   ikilemSubmitted = false;
 
   document.getElementById("ikilem-username-input").value = "";
+  document.getElementById("ikilem-finished-overlay").classList.add("hidden");
   document.getElementById("ikilem-play-step").classList.add("hidden");
   document.getElementById("ikilem-username-step").classList.remove("hidden");
   document.getElementById("ikilem-username-input").focus();
