@@ -24,7 +24,9 @@ const ALL_GAME_PANELS = [
 
 "game-terskose",
 
-"game-logomotif"
+"game-logomotif",
+
+"game-ikilem"
 
 ];
 
@@ -117,6 +119,12 @@ initTersKoseGame();
 document.getElementById("game-logomotif").classList.remove("hidden");
 
 initLogomotifGame();
+
+} else if (gameName === "ikilem") {
+
+document.getElementById("game-ikilem").classList.remove("hidden");
+
+initIkilemGame();
   
 }
 
