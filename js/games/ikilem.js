@@ -269,7 +269,7 @@ function loadIkilemQuestion() {
 
     card.disabled = false;
     card.classList.remove("correct", "wrong");
-    nameEl.textContent = q.players[i].name;
+    nameEl.innerHTML = q.players[i].name.replace(" ", "<br>");
     goalsEl.textContent = `${q.players[i].goals} Gol`;
     goalsEl.classList.add("hidden");
   });
