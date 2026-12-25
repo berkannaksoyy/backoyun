@@ -112,6 +112,12 @@ document.getElementById("game-terskose").classList.remove("hidden");
 
 initTersKoseGame();
 
+} else if (gameName === "logomotif") {
+
+document.getElementById("game-logomotif").classList.remove("hidden");
+
+initLogomotifGame();
+  
 }
 
 }
