@@ -22,7 +22,7 @@ const ALL_GAME_PANELS = [
 
 "game-enler",
 
-"game-terskose"
+"game-terskose",
 
 "game-logomotif"
 
