@@ -3864,3 +3864,37 @@ gap: 14px;
   border-color: #EF4444;
   background: linear-gradient(180deg, rgba(239, 68, 68, 0.38) 0%, rgba(127, 29, 29, 0.94) 100%);
 }
+/* İKİLEM: Soru Satırı ve Sütun Üstü Bitiş Ekranı */
+#game-ikilem .ikilem-question-banner {
+  margin: 12px 0 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 800;
+  color: #FDE047;
+  background: rgba(24, 6, 12, 0.85);
+  border: 1px solid rgba(253, 224, 71, 0.35);
+}
+
+#game-ikilem .ikilem-stage {
+  position: relative;
+  min-height: 260px;
+}
+
+#game-ikilem .ikilem-finish-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 40 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(18, 4, 9, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+#game-ikilem .ikilem-finish-overlay.hidden {
+  display: none !important;
+}
