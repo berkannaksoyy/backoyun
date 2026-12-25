@@ -1484,71 +1484,62 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 <!-- OYUN 11: LOGOMOTİF -->
 <section id="game-logomotif" class="game-panel hidden">
-<div class="panel-header">
-<div>
-<h2>🛡️ LOGOMOTİF</h2>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Logoları nerde görsem tanırım diyenler buraya !</p>
-</div>
-<div class="score-pill">Hak: <span id="lm-attempts-left">5</span>/5 | Puan: <span id="lm-score">0</span></div>
-</div>
+  <div class="panel-header">
+    <div>
+      <h2>🛡️ LOGOMOTİF</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Logoları nerde görsem tanırım diyenler buraya !</p>
+    </div>
+  </div>
 
-<div id="lm-username-step" class="closest-box">
-<div class="match-meta">
-<span>KULLANICI GİRİŞİ</span>
-<span>5 HAK • 100 PUAN</span>
-</div>
-<div class="closest-question-title">Başlamadan önce sıralamada görünecek kullanıcı adını yaz:</div>
-<div class="guess-controls">
-<input type="text" id="lm-username-input" placeholder="Kullanıcı adın..." autocomplete="off" />
-<button class="btn-primary" onclick="startLogomotifGame()">Oyuna Başla</button>
-</div>
-<div id="lm-username-error" class="error-msg"></div>
-</div>
+  <div id="lm-username-step" class="closest-box">
+    <div class="closest-question-title">Kullanıcı adınızı yazınız</div>
+    <div class="guess-controls">
+      <input type="text" id="lm-username-input" placeholder="Kullanıcı adınız..." autocomplete="off" />
+      <button class="btn-primary" onclick="startLogomotifGame()">Oyuna Başla</button>
+    </div>
+    <div id="lm-username-error" class="error-msg"></div>
+  </div>
 
-<div id="lm-play-step" class="closest-box hidden">
-<div class="match-meta">
-<span>OYUNCU: <strong id="lm-active-user"></strong></span>
-<span>PENCERE: <strong id="lm-zoom-text">%7</strong></span>
-</div>
+  <div id="lm-play-step" class="closest-box hidden">
+    <div class="match-meta">
+      <span>OYUNCU: <strong id="lm-active-user"></strong></span>
+    </div>
 
-<div class="lm-stage-wrap">
-<div id="lm-status-banner" class="lm-status-banner hidden"></div>
-<div class="lm-logo-box">
-<img id="lm-logo-img" src="assets/logo1.PNG" alt="Tahmin edilecek kulüp logosu" />
-</div>
-</div>
+    <div class="lm-stage-wrap">
+      <div id="lm-status-banner" class="lm-status-banner hidden"></div>
+      <div class="lm-logo-box">
+        <img id="lm-logo-img" src="assets/logo1.PNG" alt="Tahmin edilecek kulüp logosu" />
+      </div>
+      <div id="lm-remaining-label" class="lm-remaining-label">Kalan Tahmin: <strong id="lm-attempts-left">5</strong></div>
+    </div>
 
-<div class="lm-autocomplete-wrap">
-<input type="text" id="lm-search-input" placeholder="Takım adı yaz (en az 3 harf)..." autocomplete="off" />
-<div id="lm-dropdown" class="lm-dropdown hidden"></div>
-</div>
+    <div class="lm-autocomplete-wrap">
+      <input type="text" id="lm-search-input" placeholder="Tahmininizi yazınız" autocomplete="off" />
+      <div id="lm-dropdown" class="lm-dropdown hidden"></div>
+    </div>
 
-<div id="lm-guesses-history" class="lm-guesses-history"></div>
+    <div id="lm-finished-actions" class="hidden" style="margin-top: 20px; text-align: center;">
+      <button class="btn-primary" onclick="resetLogomotifForNewPlayer()">Yeni Oyuncu / Tekrar Oyna</button>
+    </div>
+  </div>
 
-<div id="lm-finished-actions" class="hidden" style="margin-top: 20px; text-align: center;">
-<button class="btn-primary" onclick="resetLogomotifForNewPlayer()">Yeni Oyuncu / Tekrar Oyna</button>
-</div>
-</div>
-
-<div class="leaderboard-card">
-<div class="leaderboard-title">
-<span>🏆 LOGOMOTİF Liderlik Sıralaması</span>
-<span style="font-size:0.82rem; color:var(--text-muted);" id="lm-storage-badge"></span>
-</div>
-<div style="overflow-x:auto;">
-<table class="leaderboard-table">
-<thead>
-<tr>
-<th>#</th>
-<th>Kullanıcı Adı</th>
-<th>Puan</th>
-<th>Deneme</th>
-</tr>
-</thead>
-<tbody id="lm-leaderboard-body"></tbody>
-</table>
-</div>
-</div>
+  <div class="leaderboard-card">
+    <div class="leaderboard-title">
+      <span>Liderlik Sıralaması</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Kullanıcı Adı</th>
+            <th>Puan</th>
+          </tr>
+        </thead>
+        <tbody id="lm-leaderboard-body"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 
