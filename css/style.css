@@ -3414,7 +3414,140 @@ cursor: not-allowed;
 
 }
 
+/* OYUN 11: LOGOMOTİF */
+.lm-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
 
+.lm-status-banner {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.4px;
+  width: 100%;
+  max-width: 420px;
+  transition: all 0.25s ease;
+}
+
+.lm-status-banner.success {
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid var(--success);
+  color: #A7F3D0;
+}
+
+.lm-status-banner.error {
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid var(--danger);
+  color: #FECACA;
+}
+
+.lm-status-banner.blink {
+  animation: lmBlink 0.55s ease-in-out 5;
+}
+
+@keyframes lmBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.lm-logo-box {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+  background: #120408;
+  border: 2px solid var(--glass-border);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.lm-logo-box img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  clip-path: circle(7% at 50% 50%);
+  transition: clip-path 0.4s ease;
+}
+
+.lm-autocomplete-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.lm-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  background: rgba(24, 6, 12, 0.96);
+  border: 1px solid var(--amber-orange);
+  border-radius: 14px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7);
+  z-index: 30;
+  backdrop-filter: blur(14px);
+}
+
+.lm-dropdown-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--text-main);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(253, 224, 71, 0.12);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lm-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.lm-dropdown-item:hover {
+  background: rgba(245, 158, 11, 0.24);
+  color: var(--gold-light);
+}
+
+.lm-guesses-history {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lm-guess-chip {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #FECACA;
+}
+
+.lm-guess-chip.correct {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--success);
+  color: #A7F3D0;
+}
 
 .leaderboard-card {
 
