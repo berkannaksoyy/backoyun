@@ -283,9 +283,11 @@
 </div>
   
 
-<div class="game-card" onclick="openGame('ikilem')"> 
-<div> 
-<h3 class="ikilem-card-title"><span class="ikilem-emoji">⚖️</span><span>İKİLEM</span></h3> <p>Biliyorsan kazanırsın, bilmiyorsan şansın zaten %50!</p> 
+<div class="game-card" onclick="openGame('ikilem')">
+<div>
+<span class="game-icon">⚖️</span>
+<h3>İKİLEM</h3>
+<p>Biliyorsan kazanırsın, bilmiyorsan şansın zaten %50!</p>
 </div>
 <button class="btn-primary">Şansını dene</button>
 
@@ -1555,7 +1557,8 @@ Gol: <span id="tk-goals-text">0</span> / 5
 <section id="game-ikilem" class="game-panel hidden">
   <div class="panel-header">
     <div>
-      <h2 class="ikilem-panel-title"><span class="ikilem-emoji">⚖️</span><span>İKİLEM</span></h2>
+      <span class="game-icon" style="margin-bottom: 6px; font-size: 2.2rem;">⚖️</span>
+      <h2>İKİLEM</h2>
       <p style="color: var(--text-muted); font-size: 0.9rem;">Biliyorsan kazanırsın, bilmiyorsan şansın zaten %50!</p>
     </div>
   </div>
@@ -1564,7 +1567,7 @@ Gol: <span id="tk-goals-text">0</span> / 5
     <div class="closest-question-title">Kullanıcı adınızı yazınız</div>
     <div class="ikilem-login-form">
       <input type="text" id="ikilem-username-input" placeholder="Kullanıcı adınız..." autocomplete="off" />
-      <button type="button" class="btn-primary" onclick="startIkilemGame()">Başla</button>
+      <button type="button" class="btn-primary ikilem-start-btn" onclick="startIkilemGame()">Başla</button>
     </div>
     <div id="ikilem-username-error" class="error-msg"></div>
   </div>
@@ -1592,7 +1595,7 @@ Gol: <span id="tk-goals-text">0</span> / 5
         <div class="ikilem-finish-card">
           <div class="ikilem-finish-badge">⚖️ İKİLEM</div>
           <div id="ikilem-final-text" class="ikilem-finish-title"></div>
-          <button type="button" class="btn-primary" onclick="resetIkilemForNewPlayer()">Yeni Oyuncu</button>
+          <button type="button" class="btn-primary ikilem-start-btn" onclick="resetIkilemForNewPlayer()">Yeni Oyuncu</button>
         </div>
       </div>
     </div>
@@ -1609,7 +1612,6 @@ Gol: <span id="tk-goals-text">0</span> / 5
             <th>#</th>
             <th>Kullanıcı Adı</th>
             <th>Puan</th>
-            <th>Doğru</th>
           </tr>
         </thead>
         <tbody id="ikilem-leaderboard-body"></tbody>
