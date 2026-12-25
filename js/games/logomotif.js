@@ -48,8 +48,8 @@ function lmWriteLocalLeaderboard(list) {
 async function fetchLogomotifClubs() {
   if (lmClubsLoaded && lmClubs.length > 0) return lmClubs;
   try {
-    const res = await fetch("query1.json");
-    if (!res.ok) throw new Error("query1.json yüklenemedi");
+    const res = await fetch("./query1.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`query1.json yüklenemedi (${res.status})`);
     const data = await res.json();
 
     let extracted = [];
@@ -57,10 +57,16 @@ async function fetchLogomotifClubs() {
       extracted = data.map(item =>
         typeof item === "string"
           ? item
-          : (item?.takimLabel?.value || item?.name || item?.label || "")
+          : (item?.clubLabel?.value || item?.takimLabel?.value || item?.teamLabel?.value || item?.name || item?.label || "")
       );
-    } else if (data?.results?.bindings && Array.isArray(data.results.bindings)) {
-      extracted = data.results.bindings.map(b => b?.takimLabel?.value || "");
+    } else if (Array.isArray(data?.results?.bindings)) {
+      extracted = data.results.bindings.map(b =>
+        b?.clubLabel?.value ||
+        b?.takimLabel?.value ||
+        b?.teamLabel?.value ||
+        b?.label?.value ||
+        ""
+      );
     }
 
     // Benzersizleştir ve boşları temizle
@@ -79,7 +85,7 @@ async function fetchLogomotifClubs() {
     const hasDefault = lmClubs.some(c => lmNormalizeTurkish(c) === lmNormalizeTurkish(LM_DEFAULT_ANSWER));
     if (!hasDefault) lmClubs.push(LM_DEFAULT_ANSWER);
 
-    lmClubsLoaded = true;
+    lmClubsLoaded = lmClubs.length > 1;
     return lmClubs;
   } catch (e) {
     console.error("query1.json okuma hatası:", e);
