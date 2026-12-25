@@ -16,11 +16,11 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css" />
-
 </head>
 
 <body>
+
+
 
 <!-- ŞİFRE EKRANI -->
 
@@ -44,6 +44,8 @@
 
 </div>
 
+
+
 <!-- ANA UYGULAMA -->
 
 <div id="app-container" class="hidden">
@@ -64,6 +66,8 @@
 
 </header>
 
+
+
 <!-- ANA MENÜ -->
 
 <main id="menu-view">
@@ -75,6 +79,8 @@
 <p class="hero-tagline">Kariyer geçmişlerinden eksik kadrolara, nokta atışı gollerden sayısal tahminlere ve quiz masasına kadar hafızanın, sezginin ve şansın çarpıştığı arenaya gir.</p>
 
 </div>
+
+
 
 <div class="games-grid">
 
@@ -94,6 +100,8 @@
 
 </div>
 
+
+
 <div class="game-card" onclick="openGame('goalguess')">
 
 <div>
@@ -109,6 +117,8 @@
 <button class="btn-primary">Gole Git</button>
 
 </div>
+
+
 
 <div class="game-card" onclick="openGame('closest')">
 
@@ -126,6 +136,8 @@
 
 </div>
 
+
+
 <div class="game-card" onclick="openGame('top10')">
 
 <div>
@@ -141,6 +153,8 @@
 <button class="btn-primary">10'u Bul</button>
 
 </div>
+
+
 
 <div class="game-card" onclick="openGame('eksikim')">
 
@@ -158,6 +172,8 @@
 
 </div>
 
+
+
 <div class="game-card" onclick="openGame('fast')">
 
 <div>
@@ -173,6 +189,8 @@
 <button class="btn-primary">Atağa Kalk</button>
 
 </div>
+
+
 
 <div class="game-card" onclick="openGame('quiz')">
 
@@ -190,6 +208,8 @@
 
 </div>
 
+
+
 <div class="game-card" onclick="openGame('wordle')">
 
 <div>
@@ -206,6 +226,8 @@
 
 </div>
 
+
+
 <div class="game-card" onclick="openGame('enler')">
 
 <div>
@@ -221,6 +243,8 @@
 <button class="btn-primary">Kadro Kur</button>
 
 </div>
+
+
 
 <div class="game-card" onclick="openGame('terskose')">
 
@@ -242,6 +266,8 @@
 
 </main>
 
+
+
 <!-- OYUN 1: KİMİN KARİYERİ ? -->
 
 <section id="game-career" class="game-panel hidden">
@@ -260,9 +286,13 @@
 
 </div>
 
+
+
 <div class="career-timeline" id="career-timeline"></div>
 
 <div class="hints-box" id="career-hints"></div>
+
+
 
 <div class="guess-controls">
 
@@ -276,9 +306,13 @@
 
 </div>
 
+
+
 <div id="career-feedback"></div>
 
 </section>
+
+
 
 <!-- OYUN 2: KİM ATTI ? -->
 
@@ -298,11 +332,15 @@
 
 </div>
 
+
+
 <div class="match-scoreboard" id="goal-scoreboard"></div>
 
 <div class="hints-box" id="goal-hints"></div>
 
 <div class="goal-prompt-title" id="goal-prompt"></div>
+
+
 
 <div class="guess-controls">
 
@@ -316,9 +354,13 @@
 
 </div>
 
+
+
 <div id="goal-feedback"></div>
 
 </section>
+
+
 
 <!-- OYUN 3: YAKLAŞAN KAZANIR -->
 
@@ -337,6 +379,8 @@
 <div class="score-pill" id="closest-status-pill">Soru: <span id="closest-q-num">0</span>/11</div>
 
 </div>
+
+
 
 <div id="closest-username-step" class="closest-box">
 
@@ -362,6 +406,8 @@
 
 </div>
 
+
+
 <div id="closest-question-step" class="closest-box hidden">
 
 <div class="match-meta">
@@ -386,6 +432,8 @@
 
 </div>
 
+
+
 <div id="closest-finished-step" class="closest-box hidden" style="text-align:center;">
 
 <h3 style="font-size:1.6rem; color:var(--gold-light); margin-bottom:8px;">🏁 Tahminlerin Kaydedildi!</h3>
@@ -395,6 +443,8 @@
 <button class="btn-primary" onclick="resetClosestForNewPlayer()">Başka Oyuncu Gir</button>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -436,6 +486,8 @@
 
 </section>
 
+
+
 <!-- OYUN 4: 10'U BUL -->
 
 <section id="game-top10" class="game-panel hidden">
@@ -453,6 +505,8 @@
 <div class="score-pill">Puan: <span id="top10-score">0</span> | Kalan Yanlış Hakkı: <span id="top10-attempts">5</span>/5</div>
 
 </div>
+
+
 
 <div id="top10-username-step" class="closest-box">
 
@@ -478,6 +532,8 @@
 
 </div>
 
+
+
 <div id="top10-play-step" class="closest-box hidden">
 
 <div class="match-meta">
@@ -490,7 +546,11 @@
 
 <div class="closest-question-title">2015–2025 arası Süper Lig'de en çok gol atan 10 oyuncu kimlerdir?</div>
 
+
+
 <div class="top10-grid" id="top10-slots"></div>
+
+
 
 <div class="guess-controls">
 
@@ -501,6 +561,8 @@
 <button class="btn-secondary hidden" id="top10-reveal-btn" onclick="revealAllTop10Answers()">Tüm Cevapları Göster</button>
 
 </div>
+
+
 
 <div id="top10-feedback"></div>
 
@@ -513,6 +575,8 @@
 </div>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -554,6 +618,8 @@
 
 </section>
 
+
+
 <!-- OYUN 5: EKSİKİM ? -->
 
 <section id="game-eksikim" class="game-panel hidden">
@@ -575,6 +641,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 </div>
 
 </div>
+
+
 
 <div id="eksikim-username-step" class="closest-box">
 
@@ -600,9 +668,13 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 </div>
 
+
+
 <div id="eksikim-play-step" class="hidden">
 
 <div class="eksikim-tabs" id="eksikim-tabs"></div>
+
+
 
 <div class="pitch-card">
 
@@ -620,6 +692,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 </div>
 
+
+
 <div class="board-stage" id="eksikim-board-stage">
 
 <img id="eksikim-board-img" alt="Maç kadrosu görseli" />
@@ -627,6 +701,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 <div id="eksikim-pins-layer"></div>
 
 </div>
+
+
 
 <div class="guess-dock" id="eksikim-guess-dock">
 
@@ -646,6 +722,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 </div>
 
+
+
 <div id="eksikim-finished-box" class="closest-box hidden" style="margin-top:20px; text-align:center;">
 
 <h3 style="font-size:1.7rem; color:var(--gold-light); margin-bottom:8px;">🏁 EKSİKİM ? Tamamlandı!</h3>
@@ -657,6 +735,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 </div>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -698,6 +778,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 </section>
 
+
+
 <!-- OYUN 6: HIZLI ATAK -->
 
 <section id="game-fast" class="game-panel hidden">
@@ -715,6 +797,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 <div class="score-pill hidden" id="fast-hud-pill">Puan: <span id="fast-score">0</span> | Doğru: <span id="fast-correct-count">0</span></div>
 
 </div>
+
+
 
 <div id="fast-username-step" class="closest-box">
 
@@ -738,6 +822,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 </div>
 
+
+
 <div id="fast-play-step" class="closest-box hidden">
 
 <div class="match-meta">
@@ -747,6 +833,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 </div>
 
 <div class="fast-question-line">Son 20 yılda (2006-2026) dört büyüklerde oynamış Brezilyalılar</div>
+
+
 
 <div class="fast-timer-row">
 
@@ -770,6 +858,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 </div>
 
+
+
 <div class="fast-input-wrap">
 
 <input type="text" id="fast-guess-input" placeholder="Futbolcu adını yaz" autocomplete="off" />
@@ -780,9 +870,13 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 </div>
 
+
+
 <div id="fast-answers-feed" class="fast-answers-feed"></div>
 
 </div>
+
+
 
 <div id="fast-finish-screen" class="fast-finish-screen hidden">
 
@@ -792,6 +886,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 
 <div class="fast-score-hero"><span id="fast-final-score">0</span> PUAN</div>
 
+
+
 <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
 
 <button class="btn-primary" id="fast-reveal-btn" onclick="toggleFastAllAnswers()">Cevapları Göster</button>
@@ -799,6 +895,8 @@ Puan: <span id="eksikim-score">0</span> | Kadro: <span id="eksikim-match-num">1<
 <button class="btn-secondary" onclick="resetFastAttack()">Yeni Oyuncu</button>
 
 </div>
+
+
 
 <div id="fast-all-answers" class="fast-all-answers hidden">
 
@@ -813,6 +911,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 </div>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -852,6 +952,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </section>
 
+
+
 <!-- OYUN 7: QUİZBALL -->
 
 <section id="game-quiz" class="game-panel hidden">
@@ -869,6 +971,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 <div class="score-pill">Soru: <span id="quiz-progress">0/10</span> | Puan: <span id="quiz-score">0</span></div>
 
 </div>
+
+
 
 <div id="quiz-username-step" class="closest-box">
 
@@ -894,7 +998,11 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
+
+
 <div id="quiz-body" class="hidden"></div>
+
+
 
 <div id="quiz-finished-step" class="closest-box hidden" style="text-align:center;">
 
@@ -907,6 +1015,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 <button class="btn-primary" onclick="resetQuizForNewPlayer()">Başka Oyuncu Gir</button>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -948,6 +1058,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </section>
 
+
+
 <!-- OYUN 8: HARF-SPACE -->
 
 <section id="game-wordle" class="game-panel hidden">
@@ -965,6 +1077,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 <div class="score-pill">Tahmin: <span id="wordle-attempt-num">0</span>/6 | Puan: <span id="wordle-score">0</span></div>
 
 </div>
+
+
 
 <div id="wordle-username-step" class="closest-box">
 
@@ -990,6 +1104,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
+
+
 <div id="wordle-play-step" class="closest-box hidden">
 
 <div class="match-meta">
@@ -998,11 +1114,15 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
+
+
 <div id="wordle-board" class="wordle-board"></div>
 
 <div id="wordle-feedback" style="min-height:24px;"></div>
 
 <div id="wordle-keyboard" class="wordle-keyboard"></div>
+
+
 
 <div id="wordle-reveal-screen" class="wordle-reveal-card hidden">
 
@@ -1023,6 +1143,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 </div>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -1058,6 +1180,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </section>
 
+
+
 <!-- OYUN 9: FUTBOLUN ENLERİ -->
 
 <section id="game-enler" class="game-panel hidden">
@@ -1073,6 +1197,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 </div>
 
 </div>
+
+
 
 <div id="enler-username-step" class="closest-box">
 
@@ -1096,6 +1222,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
+
+
 <div id="enler-play-step" class="closest-box hidden">
 
 <div class="enler-bar">
@@ -1112,7 +1240,11 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
+
+
 <input type="text" id="enler-ghost-input" class="ghost-input" autocomplete="off" aria-hidden="true" />
+
+
 
 <div class="enler-pitch-stage" id="enler-pitch-stage">
 
@@ -1124,15 +1256,21 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
+
+
 <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
 
 <button class="btn-secondary" id="enler-new-player-btn" onclick="resetEnlerForNewPlayer()" disabled>Yeni Oyuncu</button>
 
 </div>
 
+
+
 <div id="enler-feedback"></div>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -1170,6 +1308,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </section>
 
+
+
 <!-- OYUN 10: TERS KÖŞE (PENALTI) -->
 
 <section id="game-terskose" class="game-panel hidden">
@@ -1188,6 +1328,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 
 </div>
 
+
+
 <div id="tk-username-step" class="closest-box">
 
 <div class="closest-question-title">Kullanıcı Adınızı yazınız</div>
@@ -1203,6 +1345,8 @@ Doğru Cevaplar (<span id="fast-total-answers-count">0</span> oyuncu)
 <div id="tk-username-error" class="error-msg"></div>
 
 </div>
+
+
 
 <div id="tk-play-step" class="closest-box hidden">
 
@@ -1224,6 +1368,8 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 </div>
 
+
+
 <div class="tk-stage" id="tk-stage">
 
 <div class="tk-goal-targets">
@@ -1236,11 +1382,15 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 </div>
 
+
+
 <img src="assets/kaleci-orta.png" alt="Kaleci" class="tk-keeper" id="tk-keeper" />
 
 <img src="assets/top.png" alt="Top" class="tk-ball" id="tk-ball" />
 
 <img src="assets/oyuncu.png" alt="Oyuncu" class="tk-player" id="tk-player" />
+
+
 
 <div class="tk-banner-overlay">
 
@@ -1249,6 +1399,8 @@ Gol: <span id="tk-goals-text">0</span> / 5
 </div>
 
 </div>
+
+
 
 <div class="tk-controls">
 
@@ -1259,6 +1411,8 @@ Gol: <span id="tk-goals-text">0</span> / 5
 <button class="tk-btn-shoot" data-dir="sag">Sağ Köşe ➡</button>
 
 </div>
+
+
 
 <div id="tk-finished-box" class="hidden" style="margin-top:20px; text-align:center;">
 
@@ -1271,6 +1425,8 @@ Gol: <span id="tk-goals-text">0</span> / 5
 </div>
 
 </div>
+
+
 
 <div class="leaderboard-card">
 
@@ -1306,6 +1462,8 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 </section>
 
+
+
 <!-- FUTBOLUN ENLERİ: KADRO GÖRÜNTÜLEME MODALI -->
 
 <div id="enler-squad-modal" class="enler-modal-backdrop hidden" onclick="closeEnlerSquadModal(event)">
@@ -1332,6 +1490,8 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 </div>
 
+
+
 <footer>
 
 <button class="btn-secondary" onclick="logout()">Çıkış</button>
@@ -1342,9 +1502,7 @@ Gol: <span id="tk-goals-text">0</span> / 5
 
 </div>
 
-<script src="js/data.js"></script>
-<script src="js/leaderboard.js"></script>
-<script src="js/app.js"></script>
+
 
 </body>
 

@@ -28,6 +28,8 @@
 
 }
 
+
+
 * {
 
 box-sizing: border-box;
@@ -39,6 +41,8 @@ padding: 0;
 font-family: 'Outfit', sans-serif;
 
 }
+
+
 
 body {
 
@@ -66,6 +70,8 @@ flex-direction: column;
 
 }
 
+
+
 body::before {
 
 content: "";
@@ -84,11 +90,15 @@ z-index: 0;
 
 }
 
+
+
 .hidden {
 
 display: none !important;
 
 }
+
+
 
 #lock-screen {
 
@@ -112,6 +122,8 @@ background: rgba(35, 5, 14, 0.65);
 
 }
 
+
+
 .lock-box {
 
 width: 100%;
@@ -134,6 +146,8 @@ animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
 }
 
+
+
 @keyframes popIn {
 
 from { opacity: 0; transform: scale(0.92) translateY(15px); }
@@ -141,6 +155,8 @@ from { opacity: 0; transform: scale(0.92) translateY(15px); }
 to { opacity: 1; transform: scale(1) translateY(0); }
 
 }
+
+
 
 .brand-logo {
 
@@ -162,6 +178,8 @@ margin-bottom: 24px;
 
 }
 
+
+
 .input-group {
 
 display: flex;
@@ -171,6 +189,8 @@ flex-direction: column;
 gap: 14px;
 
 }
+
+
 
 input[type="password"], input[type="text"], input[type="number"] {
 
@@ -194,6 +214,8 @@ transition: all 0.25s ease;
 
 }
 
+
+
 input:focus {
 
 border-color: var(--amber-orange);
@@ -201,6 +223,8 @@ border-color: var(--amber-orange);
 box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
 
 }
+
+
 
 .btn-primary {
 
@@ -226,6 +250,8 @@ letter-spacing: 0.5px;
 
 }
 
+
+
 .btn-primary:hover:not(:disabled) {
 
 transform: translateY(-2px);
@@ -236,6 +262,8 @@ filter: brightness(1.06);
 
 }
 
+
+
 .btn-primary:disabled, .btn-secondary:disabled {
 
 opacity: 0.45;
@@ -243,6 +271,8 @@ opacity: 0.45;
 cursor: not-allowed;
 
 }
+
+
 
 .btn-secondary {
 
@@ -264,6 +294,8 @@ transition: all 0.2s;
 
 }
 
+
+
 .btn-secondary:hover:not(:disabled), .btn-secondary.active-tab {
 
 background: rgba(245, 158, 11, 0.28);
@@ -273,6 +305,8 @@ border-color: var(--amber-orange);
 color: var(--gold-light);
 
 }
+
+
 
 .error-msg {
 
@@ -288,11 +322,15 @@ font-weight: 600;
 
 }
 
+
+
 .shake {
 
 animation: shake 0.35s ease-in-out;
 
 }
+
+
 
 @keyframes shake {
 
@@ -305,6 +343,8 @@ animation: shake 0.35s ease-in-out;
 75% { transform: translateX(-6px); }
 
 }
+
+
 
 #app-container {
 
@@ -327,6 +367,8 @@ display: flex;
 flex-direction: column;
 
 }
+
+
 
 header {
 
@@ -360,6 +402,8 @@ flex-wrap: wrap;
 
 }
 
+
+
 .header-left {
 
 display: flex;
@@ -371,6 +415,8 @@ justify-content: center;
 cursor: pointer;
 
 }
+
+
 
 .header-logo {
 
@@ -390,6 +436,8 @@ text-align: center;
 
 }
 
+
+
 .header-actions {
 
 position: absolute;
@@ -404,6 +452,8 @@ align-items: center;
 
 }
 
+
+
 @media (max-width: 600px) {
 
 header {
@@ -414,6 +464,8 @@ padding: 14px 16px;
 
 }
 
+
+
 .header-actions {
 
 position: static;
@@ -423,6 +475,8 @@ width: 100%;
 justify-content: center;
 
 }
+
+
 
 .header-actions .btn-secondary {
 
@@ -436,6 +490,8 @@ font-size: 0.9rem;
 
 }
 
+
+
 .hero-banner {
 
 text-align: center;
@@ -443,6 +499,8 @@ text-align: center;
 margin-bottom: 36px;
 
 }
+
+
 
 .hero-banner h1 {
 
@@ -465,6 +523,8 @@ background: linear-gradient(135deg, #FFFBEB 10%, #FDE047 52%, #F59E0B 92%);
 text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 
 }
+
+
 
 .hero-tagline {
 
@@ -490,6 +550,8 @@ opacity: 0.95;
 
 }
 
+
+
 .games-grid {
 
 display: grid;
@@ -499,6 +561,8 @@ grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
 gap: 22px;
 
 }
+
+
 
 .game-card {
 
@@ -528,6 +592,8 @@ overflow: hidden;
 
 }
 
+
+
 .game-card:hover {
 
 transform: translateY(-6px);
@@ -538,6 +604,8 @@ box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 20px rgba(245, 158, 11, 0.22);
 
 }
 
+
+
 .game-icon {
 
 font-size: 2.6rem;
@@ -547,6 +615,8 @@ margin-bottom: 16px;
 display: inline-block;
 
 }
+
+
 
 .game-card h3 {
 
@@ -559,6 +629,8 @@ margin-bottom: 10px;
 color: #FFFBEB;
 
 }
+
+
 
 .game-card p {
 
@@ -573,6 +645,8 @@ margin-bottom: 22px;
 opacity: 0.9;
 
 }
+
+
 
 .game-panel {
 
@@ -591,6 +665,8 @@ box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 animation: popIn 0.3s ease;
 
 }
+
+
 
 .panel-header {
 
@@ -612,6 +688,8 @@ gap: 12px;
 
 }
 
+
+
 .score-pill {
 
 background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(158, 27, 50, 0.6));
@@ -627,6 +705,8 @@ font-weight: 700;
 color: var(--gold-light);
 
 }
+
+
 
 /* OYUN 1: Kariyer */
 
@@ -652,6 +732,8 @@ border: 1px solid rgba(253, 224, 71, 0.15);
 
 }
 
+
+
 .club-step {
 
 background: linear-gradient(135deg, var(--cherry), var(--cherry-deep));
@@ -674,6 +756,8 @@ text-align: center;
 
 }
 
+
+
 .club-years {
 
 font-size: 0.75rem;
@@ -686,6 +770,8 @@ margin-bottom: 3px;
 
 }
 
+
+
 .club-name {
 
 font-size: 0.98rem;
@@ -693,6 +779,8 @@ font-size: 0.98rem;
 font-weight: 700;
 
 }
+
+
 
 .timeline-arrow {
 
@@ -703,6 +791,8 @@ font-weight: 900;
 font-size: 1.2rem;
 
 }
+
+
 
 .hints-box {
 
@@ -715,6 +805,8 @@ flex-wrap: wrap;
 margin-bottom: 20px;
 
 }
+
+
 
 .hint-tag {
 
@@ -734,6 +826,8 @@ font-weight: 600;
 
 }
 
+
+
 .guess-controls {
 
 display: flex;
@@ -744,6 +838,8 @@ flex-wrap: wrap;
 
 }
 
+
+
 .guess-controls input {
 
 flex: 1;
@@ -751,6 +847,8 @@ flex: 1;
 min-width: 220px;
 
 }
+
+
 
 .feedback-banner {
 
@@ -766,6 +864,8 @@ text-align: center;
 
 }
 
+
+
 .feedback-success {
 
 background: rgba(16, 185, 129, 0.2);
@@ -776,6 +876,8 @@ color: #A7F3D0;
 
 }
 
+
+
 .feedback-error {
 
 background: rgba(239, 68, 68, 0.2);
@@ -785,6 +887,8 @@ border: 1px solid var(--danger);
 color: #FECACA;
 
 }
+
+
 
 /* OYUN 7: QUİZBALL */
 
@@ -800,6 +904,8 @@ line-height: 1.45;
 
 }
 
+
+
 .quiz-options {
 
 display: grid;
@@ -809,6 +915,8 @@ grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 gap: 14px;
 
 }
+
+
 
 .quiz-opt-btn {
 
@@ -834,6 +942,8 @@ transition: all 0.2s;
 
 }
 
+
+
 .quiz-opt-btn:hover:not(:disabled) {
 
 background: rgba(245, 158, 11, 0.22);
@@ -843,6 +953,8 @@ border-color: var(--amber-orange);
 transform: translateX(4px);
 
 }
+
+
 
 .quiz-opt-btn.correct {
 
@@ -854,6 +966,8 @@ color: #ECFDF5;
 
 }
 
+
+
 .quiz-opt-btn.wrong {
 
 background: rgba(239, 68, 68, 0.35);
@@ -863,6 +977,8 @@ border-color: var(--danger);
 color: #FEF2F2;
 
 }
+
+
 
 /* OYUN 2: Kim Attı ? */
 
@@ -879,6 +995,8 @@ padding: 20px 22px;
 margin-bottom: 20px;
 
 }
+
+
 
 .match-meta {
 
@@ -902,6 +1020,8 @@ margin-bottom: 12px;
 
 }
 
+
+
 .match-meta.single-line {
 
 justify-content: center;
@@ -916,6 +1036,8 @@ gap: 10px;
 
 }
 
+
+
 .match-scoreline {
 
 font-size: 1.65rem;
@@ -928,6 +1050,8 @@ margin-bottom: 14px;
 
 }
 
+
+
 .goals-board {
 
 display: flex;
@@ -937,6 +1061,8 @@ flex-direction: column;
 gap: 10px;
 
 }
+
+
 
 .goal-row {
 
@@ -960,6 +1086,8 @@ flex-wrap: wrap;
 
 }
 
+
+
 .goal-row.target-goal {
 
 background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(158, 27, 50, 0.65));
@@ -968,6 +1096,8 @@ border: 1px solid var(--amber-orange);
 
 }
 
+
+
 .goal-scorer-known {
 
 font-weight: 700;
@@ -975,6 +1105,8 @@ font-weight: 700;
 color: #FFFBEB;
 
 }
+
+
 
 .goal-scorer-mystery {
 
@@ -985,6 +1117,8 @@ color: var(--gold-light);
 letter-spacing: 0.4px;
 
 }
+
+
 
 .goal-prompt-title {
 
@@ -997,6 +1131,8 @@ color: var(--gold-light);
 margin-bottom: 14px;
 
 }
+
+
 
 /* OYUN 3 & 4: Yaklaşan Kazanır / 10'u Bul */
 
@@ -1014,6 +1150,8 @@ margin-bottom: 22px;
 
 }
 
+
+
 .closest-question-title {
 
 font-size: 1.35rem;
@@ -1029,6 +1167,8 @@ margin-top: 10px;
 margin-bottom: 18px;
 
 }
+
+
 
 .fast-username-prompt {
 
@@ -1052,6 +1192,8 @@ margin-bottom: 18px;
 
 }
 
+
+
 .fast-login-center {
 
 display: flex;
@@ -1068,11 +1210,15 @@ margin: 0 auto;
 
 }
 
+
+
 .fast-login-center input {
 
 text-align: center;
 
 }
+
+
 
 .top10-grid {
 
@@ -1085,6 +1231,8 @@ gap: 12px;
 margin-bottom: 18px;
 
 }
+
+
 
 .top10-slot {
 
@@ -1106,6 +1254,8 @@ gap: 10px;
 
 }
 
+
+
 .top10-slot.found {
 
 background: rgba(16, 185, 129, 0.22);
@@ -1114,6 +1264,8 @@ border-color: var(--success);
 
 }
 
+
+
 .top10-slot.revealed {
 
 background: rgba(245, 158, 11, 0.16);
@@ -1121,6 +1273,8 @@ background: rgba(245, 158, 11, 0.16);
 border-color: var(--amber-orange);
 
 }
+
+
 
 .top10-rank {
 
@@ -1132,6 +1286,8 @@ font-size: 0.92rem;
 
 }
 
+
+
 .top10-name {
 
 font-weight: 800;
@@ -1141,6 +1297,8 @@ color: #FFFBEB;
 flex: 1;
 
 }
+
+
 
 .top10-pts {
 
@@ -1153,6 +1311,8 @@ color: var(--text-muted);
 white-space: nowrap;
 
 }
+
+
 
 /* OYUN 5: EKSİKİM ? Görsel Overlay */
 
@@ -1167,6 +1327,8 @@ flex-wrap: wrap;
 margin-bottom: 18px;
 
 }
+
+
 
 .eksikim-tab {
 
@@ -1188,6 +1350,8 @@ cursor: default;
 
 }
 
+
+
 .eksikim-tab.active {
 
 background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(158, 27, 50, 0.75));
@@ -1197,6 +1361,8 @@ border-color: var(--amber-orange);
 color: #FFFBEB;
 
 }
+
+
 
 .eksikim-tab.locked {
 
@@ -1208,6 +1374,8 @@ color: #FCA5A5;
 
 }
 
+
+
 .eksikim-tab.completed {
 
 border-color: rgba(16, 185, 129, 0.55);
@@ -1215,6 +1383,8 @@ border-color: rgba(16, 185, 129, 0.55);
 color: #A7F3D0;
 
 }
+
+
 
 .pitch-card {
 
@@ -1229,6 +1399,8 @@ overflow: hidden;
 box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 
 }
+
+
 
 .pitch-header {
 
@@ -1250,6 +1422,8 @@ border-bottom: 1px solid rgba(253, 224, 71, 0.25);
 
 }
 
+
+
 .pitch-scoreline {
 
 font-size: 1.35rem;
@@ -1260,6 +1434,8 @@ color: #FFFBEB;
 
 }
 
+
+
 .pitch-sub {
 
 font-size: 0.85rem;
@@ -1269,6 +1445,8 @@ color: var(--gold-light);
 font-weight: 700;
 
 }
+
+
 
 .board-stage {
 
@@ -1292,6 +1470,8 @@ box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
 
 }
 
+
+
 .board-stage img {
 
 width: 100%;
@@ -1303,6 +1483,8 @@ display: block;
 user-select: none;
 
 }
+
+
 
 .board-stage.fallback-mode {
 
@@ -1328,6 +1510,8 @@ to bottom,
 
 }
 
+
+
 #eksikim-pins-layer {
 
 position: absolute;
@@ -1338,11 +1522,15 @@ pointer-events: none;
 
 }
 
+
+
 #eksikim-pins-layer .overlay-pin {
 
 pointer-events: auto;
 
 }
+
+
 
 .overlay-pin {
 
@@ -1388,6 +1576,8 @@ transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 
 }
 
+
+
 .overlay-pin:hover:not(:disabled) {
 
 background: #3d423e;
@@ -1397,6 +1587,8 @@ border-color: rgba(255, 255, 255, 0.55);
 color: #ffffff;
 
 }
+
+
 
 .overlay-pin.selected {
 
@@ -1409,6 +1601,8 @@ border-color: #ffffff;
 box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
 
 }
+
+
 
 .overlay-pin.solved {
 
@@ -1428,6 +1622,8 @@ cursor: default;
 
 }
 
+
+
 .overlay-pin.missed {
 
 min-width: 30px;
@@ -1446,11 +1642,15 @@ cursor: default;
 
 }
 
+
+
 .overlay-pin:disabled {
 
 cursor: default;
 
 }
+
+
 
 .guess-dock {
 
@@ -1468,6 +1668,8 @@ gap: 12px;
 
 }
 
+
+
 .guess-dock-status {
 
 font-size: 0.95rem;
@@ -1477,6 +1679,8 @@ color: #e5e5e5;
 font-weight: 700;
 
 }
+
+
 
 /* OYUN 6: HIZLI ATAK */
 
@@ -1494,6 +1698,8 @@ line-height: 1.35;
 
 }
 
+
+
 .fast-timer-row {
 
 display: flex;
@@ -1507,6 +1713,8 @@ flex-wrap: wrap;
 margin-bottom: 14px;
 
 }
+
+
 
 .fast-ring-wrap {
 
@@ -1526,6 +1734,8 @@ justify-content: center;
 
 }
 
+
+
 .fast-ring-svg {
 
 width: 92px;
@@ -1536,6 +1746,8 @@ transform: rotate(-90deg);
 
 }
 
+
+
 .fast-ring-track {
 
 fill: none;
@@ -1545,6 +1757,8 @@ stroke: rgba(255, 255, 255, 0.12);
 stroke-width: 7;
 
 }
+
+
 
 .fast-ring-progress {
 
@@ -1559,6 +1773,8 @@ stroke-linecap: round;
 transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
 
 }
+
+
 
 .fast-ring-time {
 
@@ -1584,6 +1800,8 @@ line-height: 1;
 
 }
 
+
+
 .fast-ring-time span {
 
 font-size: 0.65rem;
@@ -1597,6 +1815,8 @@ margin-top: 2px;
 letter-spacing: 0.5px;
 
 }
+
+
 
 .fast-input-wrap {
 
@@ -1612,6 +1832,8 @@ flex-wrap: wrap;
 
 }
 
+
+
 .fast-input-wrap input {
 
 flex: 1;
@@ -1619,6 +1841,8 @@ flex: 1;
 min-width: 190px;
 
 }
+
+
 
 .fast-answers-feed {
 
@@ -1644,6 +1868,8 @@ overflow-y: auto;
 
 }
 
+
+
 .fast-chip {
 
 padding: 5px 8px;
@@ -1664,6 +1890,8 @@ text-overflow: ellipsis;
 
 }
 
+
+
 .fast-chip.correct {
 
 background: rgba(16, 185, 129, 0.24);
@@ -1674,6 +1902,8 @@ color: #A7F3D0;
 
 }
 
+
+
 .fast-chip.wrong {
 
 background: rgba(239, 68, 68, 0.24);
@@ -1683,6 +1913,8 @@ border: 1px solid #EF4444;
 color: #FECACA;
 
 }
+
+
 
 .fast-finish-screen {
 
@@ -1700,6 +1932,8 @@ box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
 
 }
 
+
+
 .fast-finish-user {
 
 font-size: 1.25rem;
@@ -1711,6 +1945,8 @@ color: #FFFBEB;
 margin-top: 8px;
 
 }
+
+
 
 .fast-score-hero {
 
@@ -1730,6 +1966,8 @@ background: linear-gradient(135deg, #FFFBEB 10%, #FDE047 55%, #F59E0B 95%);
 
 }
 
+
+
 .fast-all-answers {
 
 margin-top: 18px;
@@ -1746,6 +1984,8 @@ text-align: left;
 
 }
 
+
+
 .fast-all-grid {
 
 display: grid;
@@ -1757,6 +1997,8 @@ gap: 7px;
 margin-top: 12px;
 
 }
+
+
 
 .fast-answer-tag {
 
@@ -1782,6 +2024,8 @@ text-overflow: ellipsis;
 
 }
 
+
+
 .fast-answer-tag.hit {
 
 background: rgba(16, 185, 129, 0.28);
@@ -1791,6 +2035,8 @@ border-color: #10B981;
 color: #ECFDF5;
 
 }
+
+
 
 /* OYUN 8: HARF-SPACE */
 
@@ -1814,6 +2060,8 @@ padding: 4px 0;
 
 }
 
+
+
 .wordle-row {
 
 display: flex;
@@ -1830,6 +2078,8 @@ flex-wrap: nowrap;
 
 }
 
+
+
 .wordle-word-group {
 
 display: flex;
@@ -1839,6 +2089,8 @@ align-items: center;
 gap: clamp(2px, 0.65vw, 6px);
 
 }
+
+
 
 .wordle-tile {
 
@@ -1874,6 +2126,8 @@ transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
 
 }
 
+
+
 .wordle-tile.filled {
 
 border-color: var(--amber-orange);
@@ -1883,6 +2137,8 @@ background: rgba(68, 16, 32, 0.92);
 transform: scale(1.03);
 
 }
+
+
 
 .wordle-tile.correct {
 
@@ -1894,6 +2150,8 @@ color: #ECFDF5;
 
 }
 
+
+
 .wordle-tile.present {
 
 background: #D97706;
@@ -1904,6 +2162,8 @@ color: #FFFBEB;
 
 }
 
+
+
 .wordle-tile.absent {
 
 background: #2C121B;
@@ -1913,6 +2173,8 @@ border-color: rgba(253, 224, 71, 0.14);
 color: #A88A92;
 
 }
+
+
 
 .wordle-keyboard {
 
@@ -1942,6 +2204,8 @@ box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.12), 0 12px 28px rgba(0, 0, 0, 0.
 
 }
 
+
+
 .wordle-key-row {
 
 display: flex;
@@ -1955,6 +2219,8 @@ width: 100%;
 flex-wrap: nowrap;
 
 }
+
+
 
 .wordle-key {
 
@@ -1990,6 +2256,8 @@ user-select: none;
 
 }
 
+
+
 .wordle-key.wide {
 
 flex: 1.65 1 0;
@@ -2010,9 +2278,13 @@ box-shadow: 0 3px 0 #7C2D12, 0 5px 10px rgba(0, 0, 0, 0.28);
 
 }
 
+
+
 .wordle-key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #1E050D; }
 
 .wordle-key:disabled { opacity: 0.72; cursor: default; }
+
+
 
 @media (max-width: 600px) {
 
@@ -2021,6 +2293,8 @@ box-shadow: 0 3px 0 #7C2D12, 0 5px 10px rgba(0, 0, 0, 0.28);
 #game-wordle .closest-box { padding: 16px 10px; }
 
 }
+
+
 
 @media (max-width: 480px) {
 
@@ -2042,6 +2316,8 @@ box-shadow: 0 3px 0 #7C2D12, 0 5px 10px rgba(0, 0, 0, 0.28);
 
 }
 
+
+
 .wordle-key:hover:not(:disabled) {
 
 border-color: var(--gold-light);
@@ -2049,6 +2325,8 @@ border-color: var(--gold-light);
 transform: translateY(-1px);
 
 }
+
+
 
 .wordle-key.correct {
 
@@ -2062,6 +2340,8 @@ box-shadow: 0 3px 0 #0A3D1E;
 
 }
 
+
+
 .wordle-key.present {
 
 background: #D97706;
@@ -2074,6 +2354,8 @@ box-shadow: 0 3px 0 #78350F;
 
 }
 
+
+
 .wordle-key.absent {
 
 background: #220B13;
@@ -2085,6 +2367,8 @@ color: #7D5E67;
 box-shadow: 0 3px 0 #14040A;
 
 }
+
+
 
 .wordle-reveal-card {
 
@@ -2102,6 +2386,8 @@ text-align: center;
 
 }
 
+
+
 .wordle-reveal-name {
 
 font-size: clamp(1.7rem, 5vw, 2.5rem);
@@ -2115,6 +2401,8 @@ letter-spacing: 1.5px;
 margin: 8px 0 14px;
 
 }
+
+
 
 /* OYUN 9: FUTBOLUN ENLERİ */
 
@@ -2140,6 +2428,8 @@ box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
 
 }
 
+
+
 .enler-pitch-stage img {
 
 width: 100%;
@@ -2151,6 +2441,8 @@ display: block;
 user-select: none;
 
 }
+
+
 
 .enler-circle-btn {
 
@@ -2192,6 +2484,8 @@ transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease
 
 }
 
+
+
 .enler-circle-btn:hover:not(:disabled) {
 
 transform: translate(-50%, -50%) scale(1.05);
@@ -2201,6 +2495,8 @@ border-color: #FFFFFF;
 box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.72), 0 10px 22px rgba(0, 0, 0, 0.55);
 
 }
+
+
 
 .enler-circle-btn.active {
 
@@ -2212,6 +2508,8 @@ transform: translate(-50%, -50%) scale(1.07);
 
 }
 
+
+
 .enler-circle-btn.filled {
 
 background: radial-gradient(circle, rgba(254, 240, 138, 0.98) 0%, rgba(234, 88, 12, 0.96) 100%);
@@ -2219,6 +2517,8 @@ background: radial-gradient(circle, rgba(254, 240, 138, 0.98) 0%, rgba(234, 88, 
 border-color: #FFFBEB;
 
 }
+
+
 
 .enler-circle-btn.valid {
 
@@ -2230,6 +2530,8 @@ color: #ECFDF5;
 
 }
 
+
+
 .enler-circle-btn.invalid {
 
 background: radial-gradient(circle, rgba(239, 68, 68, 0.96) 0%, rgba(185, 28, 28, 0.96) 100%);
@@ -2239,6 +2541,8 @@ border-color: #FECACA;
 color: #FEF2F2;
 
 }
+
+
 
 .enler-circle-name {
 
@@ -2264,6 +2568,8 @@ word-break: break-word;
 
 }
 
+
+
 .enler-circle-height {
 
 font-size: clamp(0.62rem, 1.8vw, 0.88rem);
@@ -2275,6 +2581,8 @@ margin-top: 2px;
 letter-spacing: 0.2px;
 
 }
+
+
 
 .enler-pitch-overlay {
 
@@ -2316,6 +2624,8 @@ animation: popIn 0.25s ease;
 
 }
 
+
+
 .ghost-input {
 
 position: fixed;
@@ -2333,6 +2643,8 @@ opacity: 0;
 pointer-events: none;
 
 }
+
+
 
 .enler-bar {
 
@@ -2358,6 +2670,8 @@ margin-bottom: 14px;
 
 }
 
+
+
 .enler-topic-badge {
 
 font-size: 1.05rem;
@@ -2367,6 +2681,8 @@ font-weight: 900;
 color: var(--gold-light);
 
 }
+
+
 
 .enler-status-badge {
 
@@ -2386,6 +2702,8 @@ border-radius: 999px;
 
 }
 
+
+
 .enler-total-box {
 
 font-size: 1.25rem;
@@ -2404,6 +2722,8 @@ border-radius: 10px;
 
 }
 
+
+
 .enler-report-list {
 
 margin-top: 14px;
@@ -2415,6 +2735,8 @@ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
 gap: 10px;
 
 }
+
+
 
 .enler-report-item {
 
@@ -2432,6 +2754,8 @@ background: rgba(15, 3, 7, 0.65);
 
 }
 
+
+
 .enler-report-item.ok {
 
 border-color: #10B981;
@@ -2440,6 +2764,8 @@ color: #A7F3D0;
 
 }
 
+
+
 .enler-report-item.err {
 
 border-color: #EF4444;
@@ -2447,6 +2773,8 @@ border-color: #EF4444;
 color: #FECACA;
 
 }
+
+
 
 .enler-user-link {
 
@@ -2472,11 +2800,15 @@ text-align: left;
 
 }
 
+
+
 .enler-user-link:hover {
 
 color: var(--gold-light);
 
 }
+
+
 
 .enler-modal-backdrop {
 
@@ -2500,6 +2832,8 @@ padding: 18px;
 
 }
 
+
+
 .enler-modal-card {
 
 width: 100%;
@@ -2519,6 +2853,8 @@ box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
 animation: popIn 0.22s ease;
 
 }
+
+
 
 /* OYUN 10: TERS KÖŞE (PENALTI OYUNU) */
 
@@ -2546,6 +2882,8 @@ margin-bottom: 14px;
 
 }
 
+
+
 .tk-shots-dots {
 
 display: flex;
@@ -2555,6 +2893,8 @@ gap: 6px;
 align-items: center;
 
 }
+
+
 
 .tk-shot-dot {
 
@@ -2574,6 +2914,8 @@ transition: all 0.25s ease;
 
 }
 
+
+
 .tk-shot-dot.used-goal {
 
 background: #22C55E;
@@ -2583,6 +2925,8 @@ border-color: #BBF7D0;
 box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
 
 }
+
+
 
 .tk-shot-dot.used-save {
 
@@ -2595,6 +2939,8 @@ box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
 opacity: 0.78;
 
 }
+
+
 
 .tk-stage {
 
@@ -2628,6 +2974,8 @@ overflow: hidden;
 
 }
 
+
+
 @media (max-width: 600px) {
 
 .tk-stage {
@@ -2637,6 +2985,8 @@ aspect-ratio: 4 / 3;
 }
 
 }
+
+
 
 .tk-goal-targets {
 
@@ -2658,6 +3008,8 @@ z-index: 10;
 
 }
 
+
+
 .tk-target-zone {
 
 position: relative;
@@ -2673,6 +3025,8 @@ justify-content: center;
 border-radius: 8px;
 
 }
+
+
 
 .tk-target-zone::after {
 
@@ -2694,6 +3048,8 @@ transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
 
 }
 
+
+
 .tk-target-zone:hover::after,
 
 .tk-target-zone:active::after {
@@ -2706,17 +3062,23 @@ background: rgba(245, 158, 11, 0.38);
 
 }
 
+
+
 .tk-stage.is-animating .tk-target-zone {
 
 pointer-events: none;
 
 }
 
+
+
 .tk-stage.is-animating .tk-target-zone::after {
 
 opacity: 0;
 
 }
+
+
 
 .tk-keeper {
 
@@ -2748,6 +3110,8 @@ filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
 
 }
 
+
+
 .tk-keeper.dive-sol {
 
 left: 41.2%;
@@ -2759,6 +3123,8 @@ width: 18.5%;
 transform: translate(-50%, -50%) rotate(-6deg);
 
 }
+
+
 
 .tk-keeper.dive-sag {
 
@@ -2772,6 +3138,8 @@ transform: translate(-50%, -50%) rotate(6deg);
 
 }
 
+
+
 .tk-keeper.dive-orta {
 
 left: 50%;
@@ -2783,6 +3151,8 @@ width: 17.5%;
 transform: translate(-50%, -50%) scale(1.03);
 
 }
+
+
 
 .tk-ball {
 
@@ -2810,6 +3180,8 @@ filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
 
 }
 
+
+
 .tk-ball.shoot-sol {
 
 left: 34.8%;
@@ -2819,6 +3191,8 @@ top: 35.8%;
 transform: translate(-50%, -50%) rotate(-540deg) scale(0.46);
 
 }
+
+
 
 .tk-ball.shoot-orta {
 
@@ -2830,6 +3204,8 @@ transform: translate(-50%, -50%) rotate(420deg) scale(0.46);
 
 }
 
+
+
 .tk-ball.shoot-sag {
 
 left: 65.2%;
@@ -2840,6 +3216,8 @@ transform: translate(-50%, -50%) rotate(540deg) scale(0.46);
 
 }
 
+
+
 .tk-ball.rebound {
 
 transition: left 0.35s ease-out, top 0.35s ease-out, transform 0.35s ease-out;
@@ -2849,6 +3227,8 @@ top: 49%;
 transform: translate(-50%, -50%) rotate(720deg) scale(0.62);
 
 }
+
+
 
 .tk-player {
 
@@ -2872,6 +3252,8 @@ filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
 
 }
 
+
+
 .tk-player.kicking {
 
 left: 49.2%;
@@ -2881,6 +3263,8 @@ top: 69.8%;
 transform: translate(-50%, -50%) scale(0.95) rotate(-3deg);
 
 }
+
+
 
 .tk-banner-overlay {
 
@@ -2899,6 +3283,8 @@ pointer-events: none;
 z-index: 15;
 
 }
+
+
 
 .tk-banner-text {
 
@@ -2924,6 +3310,8 @@ text-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
 
 }
 
+
+
 .tk-banner-text.show {
 
 opacity: 1;
@@ -2931,6 +3319,8 @@ opacity: 1;
 transform: scale(1);
 
 }
+
+
 
 .tk-banner-text.goal {
 
@@ -2944,6 +3334,8 @@ box-shadow: 0 0 35px rgba(245, 158, 11, 0.6);
 
 }
 
+
+
 .tk-banner-text.save {
 
 color: #FCA5A5;
@@ -2955,6 +3347,8 @@ border: 3px solid var(--danger);
 box-shadow: 0 0 35px rgba(239, 68, 68, 0.55);
 
 }
+
+
 
 .tk-controls {
 
@@ -2969,6 +3363,8 @@ grid-template-columns: repeat(3, 1fr);
 gap: 10px;
 
 }
+
+
 
 .tk-btn-shoot {
 
@@ -2996,6 +3392,8 @@ transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
 
 }
 
+
+
 .tk-btn-shoot:hover:not(:disabled) {
 
 background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
@@ -3006,6 +3404,8 @@ transform: translateY(-2px);
 
 }
 
+
+
 .tk-btn-shoot:disabled {
 
 opacity: 0.45;
@@ -3013,6 +3413,8 @@ opacity: 0.45;
 cursor: not-allowed;
 
 }
+
+
 
 .leaderboard-card {
 
@@ -3027,6 +3429,8 @@ padding: 22px;
 margin-top: 22px;
 
 }
+
+
 
 .leaderboard-title {
 
@@ -3046,6 +3450,8 @@ white-space: nowrap;
 
 }
 
+
+
 .leaderboard-table {
 
 width: 100%;
@@ -3053,6 +3459,8 @@ width: 100%;
 border-collapse: collapse;
 
 }
+
+
 
 .leaderboard-table th,
 
@@ -3068,6 +3476,8 @@ font-size: 0.95rem;
 
 }
 
+
+
 .leaderboard-table th {
 
 color: var(--text-muted);
@@ -3075,6 +3485,8 @@ color: var(--text-muted);
 font-weight: 700;
 
 }
+
+
 
 .leaderboard-table tr.rank-1 td {
 
@@ -3085,6 +3497,8 @@ font-weight: 800;
 background: rgba(245, 158, 11, 0.14);
 
 }
+
+
 
 footer {
 
