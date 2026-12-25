@@ -197,7 +197,7 @@ function renderIkilemLeaderboard() {
   if (board.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">
+        <td colspan="3" style="text-align:center; color:var(--text-muted); padding:20px;">
           Henüz kayıt yok.
         </td>
       </tr>
@@ -212,7 +212,6 @@ function renderIkilemLeaderboard() {
         <td>${medal}</td>
         <td>${entry.username}</td>
         <td>${entry.score}</td>
-        <td>${entry.correctCount || 0} / ${IKILEM_QUESTIONS.length}</td>
       </tr>
     `;
   }).join("");
