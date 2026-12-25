@@ -39,7 +39,7 @@ const IKILEM_QUESTIONS = [
   },
   {
     players: [
-      { name: "Zlatan İbrahimoviç", goals: 62 },
+      { name: "Zlatan İbrahimovic", goals: 62 },
       { name: "Robbie Keane", goals: 68 }
     ],
     correctIndex: 1
@@ -340,8 +340,11 @@ function resolveIkilemQuestion(choiceIndex) {
 async function finishIkilemGame() {
   cleanupIkilemGame();
   document.getElementById("ikilem-feedback").innerHTML = "";
-  document.getElementById("ikilem-final-text").textContent = `BİTTİ ! TOPLAM PUAN : ${ikilemScore}`;
-  document.getElementById("ikilem-finished-overlay").classList.remove("hidden");
+
+document.getElementById("ikilem-final-text").innerHTML = `
+  <div class="ikilem-finish-heading">Tebrikler! Oyun Bitti</div>
+  <div class="ikilem-finish-score">${ikilemActiveUser} için Toplam Puan: <strong>${ikilemScore}</strong></div>
+`;
 
   if (!ikilemSubmitted) {
     ikilemSubmitted = true;
